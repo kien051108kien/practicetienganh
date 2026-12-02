@@ -91,6 +91,7 @@ def normalize_question(raw, chapter_no, number):
         "options": raw.get("opts", raw.get("options", [])),
         "answer": raw.get("a", raw.get("answer")),
         "explanation": str(raw.get("exp", raw.get("explanation", ""))).strip(),
+        "option_explanations": raw.get("optionExp", raw.get("optionExplanations", [])),
         "source": str(raw.get("src", raw.get("source", ""))).strip(),
     }
     if not q["question"] or len(q["options"]) != 4:
@@ -99,6 +100,8 @@ def normalize_question(raw, chapter_no, number):
         raise ValueError(f"Chương {chapter_no}, câu {number}: chỉ số đáp án không hợp lệ")
     if not q["explanation"]:
         raise ValueError(f"Chương {chapter_no}, câu {number}: thiếu giải thích")
+    if not isinstance(q["option_explanations"], list) or len(q["option_explanations"]) != 4:
+        raise ValueError(f"Chương {chapter_no}, câu {number}: phải có giải thích cho đủ 4 lựa chọn")
     if not q["source"]:
         q["source"] = "Nguồn: nội dung câu hỏi trên website ôn tập."
     return q
@@ -203,7 +206,7 @@ p = doc.add_paragraph(style="Title")
 p.alignment = WD_ALIGN_PARAGRAPH.CENTER
 p.paragraph_format.space_before = Pt(12)
 p.paragraph_format.space_after = Pt(12)
-p.add_run("120 CÂU TRẮC NGHIỆM\nVÀ GIẢI THÍCH ĐÁP ÁN")
+p.add_run("120 CÂU TRẮC NGHIỆM KHÓ HƠN (+30%)\nVÀ GIẢI THÍCH 4 PHƯƠNG ÁN")
 p = doc.add_paragraph()
 p.alignment = WD_ALIGN_PARAGRAPH.CENTER
 add_text(p, "Tổng hợp Chương 5 - Chương 6 - Chương 7", bold=True, color=(75, 89, 107), size=13)
@@ -272,6 +275,21 @@ for ci, chapter in enumerate(chapters_data):
         keep(p, together=True, next_paragraph=True)
         add_text(p, "Giải thích: ", bold=True, color=(24, 57, 105))
         add_text(p, q["explanation"])
+
+        p = doc.add_paragraph()
+        p.paragraph_format.space_before = Pt(2)
+        p.paragraph_format.space_after = Pt(2)
+        keep(p, together=True, next_paragraph=True)
+        add_text(p, "Giải thích từng lựa chọn:", bold=True, color=(24, 57, 105), size=9.5)
+
+        for i, option_explanation in enumerate(q["option_explanations"]):
+            p = doc.add_paragraph()
+            p.paragraph_format.left_indent = Inches(0.18)
+            p.paragraph_format.first_line_indent = Inches(-0.18)
+            p.paragraph_format.space_after = Pt(1)
+            keep(p, together=True, next_paragraph=(i < 3))
+            add_text(p, f"{LETTERS[i]}: ", bold=True, color=(49, 68, 92), size=9)
+            add_text(p, str(option_explanation), size=9)
 
         p = doc.add_paragraph()
         p.paragraph_format.space_after = Pt(5)

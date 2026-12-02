@@ -1113,7 +1113,7 @@ function buildOptionReview(item, selectedIndex) {
           '”. Đáp án phù hợp là “' + correctText + '”. ' + item.exp;
       return '<div class="option-explain ' + (correct ? 'is-correct' : 'is-wrong') +
         (chosen ? ' is-selected' : '') + '">' +
-        '<span class="option-mark">LETTERS[i] .</span><p><strong>' + status + '</strong><br>' +
+        '<span class="option-mark">' + LETTERS[i] + '.</span><p><strong>' + status + '</strong><br>' +
         '<span class="choice-text">' + escapeHtml(option) + '</span><br>' +
         '<span class="choice-reason">' + escapeHtml(reason) + '</span></p></div>';
     }).join('') + '</div>';

@@ -55,9 +55,16 @@ button:focus-visible, .option:focus-within { outline: 3px solid #6e9ce5; outline
   .btn-primary:hover { background: #0c2c56; }
 }
 
+
+.chapter-nav{max-width:1080px;margin:10px auto 0;padding:0 16px;display:flex;gap:9px;flex-wrap:wrap}
+.chapter-nav a{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 15px;border-radius:11px;background:#fff;color:#123b73;border:1px solid #dce4ef;text-decoration:none;font-weight:800}
+.chapter-nav a.active{background:#123b73;color:#fff;border-color:#123b73}
+@media(max-width:520px){.chapter-nav a{flex:1}}
+
 </style>
 </head>
 <body>
+<nav class="chapter-nav" aria-label="Chọn chương"><a class="active" href="./">Chương 6 · VB – Lai hoá – MO</a><a href="chapter-7/">Mở Chương 7 · Chất khí →</a></nav>
 <header class="topbar"><div class="topinner">
   <div class="eyebrow">Hóa đại cương 1 · Chương 6</div>
   <h1>30 câu trắc nghiệm: Thuyết VB – Lai hoá – Thuyết MO – Thuyết dãy</h1>

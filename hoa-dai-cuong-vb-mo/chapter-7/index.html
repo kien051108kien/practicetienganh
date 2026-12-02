@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#123b73" />
+<meta name="description" content="30 câu trắc nghiệm Hóa đại cương 1 – Chương 7: Chất khí, có giải thích và tài liệu tham khảo." />
+<title>Hóa đại cương 1 – Chương 7: Chất khí</title>
+<style>
+:root{--navy:#123b73;--blue:#2457a6;--pale:#eaf1fc;--ink:#172235;--muted:#65748a;--line:#dce4ef;--bg:#f4f7fb;--green:#18794e;--greenbg:#eaf7f0;--red:#b42318;--redbg:#fff0ee;--amber:#946200;--white:#fff;--shadow:0 12px 35px rgba(20,45,80,.08)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.55;overflow-x:hidden;padding-bottom:env(safe-area-inset-bottom)}
+button{font:inherit;touch-action:manipulation}
+.site-nav{max-width:1120px;margin:10px auto 0;padding:0 16px;display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+.site-nav a{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 15px;border-radius:11px;background:#fff;color:var(--navy);border:1px solid var(--line);text-decoration:none;font-weight:750}
+.site-nav a.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.topbar{background:linear-gradient(120deg,#102f5c,#2457a6);color:#fff;padding:24px 18px 28px;margin-top:10px}
+.topinner{max-width:1120px;margin:auto}.eyebrow{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;opacity:.85;font-weight:800}
+.topbar h1{margin:7px 0 8px;font-size:clamp(1.5rem,3.2vw,2.25rem);line-height:1.2}.topbar p{margin:0;max-width:800px;color:#e6efff}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.chips span{border:1px solid #ffffff55;background:#ffffff16;border-radius:999px;padding:5px 11px;font-size:.82rem}
+.wrap{max-width:1120px;margin:20px auto 50px;padding:0 16px}
+.panel,.sidecard{background:var(--white);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}.panel{padding:clamp(17px,3vw,29px)}
+.hidden{display:none!important}.intro h2,.result h2{margin:0 0 8px;font-size:1.42rem}.intro p{color:#526176;margin:0 0 16px}
+.howto{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:17px 0 20px}.howto div{background:#f5f8fc;border:1px solid var(--line);padding:13px;border-radius:12px}.howto b{display:block;color:var(--navy);font-size:.94rem}.howto span{display:block;color:var(--muted);font-size:.84rem;margin-top:3px}
+.sourcebox{margin-top:16px;padding:13px 14px;background:#f6f8fb;border:1px solid var(--line);border-radius:12px;color:#526176;font-size:.86rem}
+.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:20px}
+.btn{border:0;border-radius:12px;padding:12px 18px;min-height:48px;font-weight:800;cursor:pointer;font-size:.96rem;transition:transform .12s,background .12s}
+.btn:active{transform:scale(.985)}.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.btn-primary{background:var(--navy);color:#fff}.btn-secondary{background:#edf2f8;color:#30415b}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 285px;gap:18px;align-items:start}
+.mainpanel{min-width:0}.side{display:grid;gap:14px;position:sticky;top:12px;min-width:0}
+.sidecard{padding:17px}.sidecard h3{font-size:.98rem;margin:0 0 12px}
+.meta{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.tag{display:inline-flex;align-items:center;border-radius:999px;padding:5px 10px;font-size:.78rem;font-weight:850;background:#eaf7f0;color:#17633f}
+.level-1{background:#fff5df;color:#8a5a00}.level-2{background:#f2eafe;color:#6535a3}
+.topic{color:var(--muted);font-size:.85rem;font-weight:700}
+.counter{font-size:.85rem;color:var(--muted);font-weight:700;margin-bottom:5px}
+.qtitle{font-size:clamp(1.13rem,2.3vw,1.48rem);font-weight:780;line-height:1.48;margin:0 0 18px;overflow-wrap:anywhere}
+.options{display:grid;gap:10px}
+.option{display:flex;align-items:flex-start;gap:12px;width:100%;min-height:56px;border:1.5px solid var(--line);border-radius:14px;padding:13px 15px;text-align:left;cursor:pointer;background:#fff;color:var(--ink);line-height:1.45}
+.option.selected{border-color:var(--blue);background:var(--pale)}.option.correct{border-color:#7bc49e;background:var(--greenbg)}.option.incorrect{border-color:#e49a93;background:var(--redbg)}.option:disabled{cursor:default;opacity:1}
+.letter{width:31px;height:31px;flex:0 0 31px;border-radius:9px;background:#edf1f7;color:#43536b;display:grid;place-items:center;font-weight:850}
+.option.selected .letter{background:var(--blue);color:#fff}.option.correct .letter{background:var(--green);color:#fff}.option.incorrect .letter{background:var(--red);color:#fff}
+.option-text{padding-top:3px;min-width:0;overflow-wrap:anywhere}
+.feedback{display:none;margin-top:17px;border-radius:14px;padding:16px;border:1px solid}
+.feedback.show{display:block}.feedback.good{background:var(--greenbg);border-color:#b8dfc9}.feedback.bad{background:var(--redbg);border-color:#f1c2bd}
+.feedback h3{margin:0 0 7px;font-size:1rem}.feedback p{margin:7px 0}.answerline{font-weight:850}.explain{font-size:.95rem}.source-ref{font-size:.8rem;color:var(--muted);margin-top:10px!important;border-top:1px solid #00000012;padding-top:8px}
+.footer-actions{display:flex;justify-content:space-between;gap:10px;margin-top:20px}
+.progressline{height:9px;border-radius:99px;background:#e7edf5;overflow:hidden;margin:11px 0 6px}.progressfill{height:100%;width:0;background:linear-gradient(90deg,#2457a6,#4f83d0);transition:width .2s}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:9px}.stat{background:#f5f8fc;border-radius:12px;padding:10px}.stat strong{display:block;font-size:1.35rem;color:var(--navy);font-variant-numeric:tabular-nums}.stat small{color:var(--muted)}.tiny{font-size:.83rem;color:var(--muted)}
+.qnav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}.qnav button{min-height:44px;border:1px solid var(--line);background:#fff;border-radius:9px;font-weight:800;color:#526176;cursor:pointer}
+.qnav button.current{background:var(--navy);border-color:var(--navy);color:#fff}.qnav button.done{background:var(--greenbg);border-color:#b8dfc9;color:var(--green)}.qnav button.wrong{background:var(--redbg);border-color:#f1c2bd;color:var(--red)}
+.result-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:15px 0}.result-grid div{background:#f5f8fc;padding:12px;border-radius:12px}.result-grid strong{display:block;font-size:1.35rem;color:var(--navy)}.reviewlist{display:grid;gap:8px;margin-top:16px}.reviewitem{width:100%;min-height:48px;border:1px solid var(--line);border-radius:11px;padding:11px 13px;background:#fff;text-align:left;cursor:pointer}.reviewitem b{display:block}.reviewitem small{color:var(--muted)}
+.scorecircle{width:118px;height:118px;border-radius:50%;border:9px solid #d9e5f5;display:grid;place-items:center;margin:18px 0;color:var(--navy)}.scorecircle strong{font-size:1.8rem;line-height:1}
+a:focus-visible,button:focus-visible{outline:3px solid #f1b94b;outline-offset:3px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.side{position:static;grid-template-columns:repeat(2,minmax(0,1fr))}.navcard{grid-column:1/-1}.qnav{grid-template-columns:repeat(10,minmax(0,1fr))}}
+@media(max-width:560px){.site-nav a{flex:1;font-size:.83rem;padding:9px}.howto{grid-template-columns:1fr}.side{grid-template-columns:1fr}.qnav{grid-template-columns:repeat(6,minmax(0,1fr))}.footer-actions{flex-direction:column}.footer-actions .btn{width:100%}.actions .btn{flex:1}.result-grid{gap:7px}.result-grid div{padding:9px}}
+@media (pointer:coarse){.btn,.qnav button,.reviewitem{min-height:48px}.option{min-height:58px}}
+@media (orientation:landscape) and (min-width:900px){.layout{grid-template-columns:minmax(0,1fr) 285px}.panel{padding:24px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<nav class="site-nav" aria-label="Chọn chương"><a href="../">← Quay lại Chương 6</a><a class="active" href="../chapter-7/">Chương 7 · Chất khí</a></nav>
+<header class="topbar"><div class="topinner">
+  <div class="eyebrow">Hóa đại cương 1 · Chương 7</div>
+  <h1>30 câu trắc nghiệm: Chất khí (Gases)</h1>
+  <p>Ôn tập tính chất chất khí, phương trình khí lí tưởng, hỗn hợp khí, thuyết động học phân tử, định luật Graham và khí thực. Mỗi câu có đáp án, giải thích và số trang tham khảo trong tài liệu.</p>
+  <div class="chips"><span>30 câu · 4 lựa chọn</span><span>Nhận biết – Thông hiểu – Vận dụng</span><span>Đảo câu khi làm lại</span></div>
+</div></header>
+<main class="wrap">
+  <section id="intro" class="panel intro">
+    <h2>Bắt đầu ôn tập Chương 7</h2>
+    <p>Chọn một đáp án cho mỗi câu rồi nhấn <b>Kiểm tra đáp án</b>. Sau khi kiểm tra, hệ thống hiển thị đáp án đúng, lời giải và trang PDF liên quan.</p>
+    <div class="howto">
+      <div><b>1. Chọn đáp án</b><span>Mỗi câu có 4 phương án. Có thể chuyển câu bằng nút trước/sau hoặc bảng số câu.</span></div>
+      <div><b>2. Xem lời giải</b><span>Giải thích nêu công thức hoặc lập luận chính và chỉ rõ trang tài liệu tham khảo.</span></div>
+      <div><b>3. Ôn lại phần sai</b><span>Kết thúc bài, mở lại câu sai hoặc chưa làm để luyện tập thêm.</span></div>
+    </div>
+    <div class="sourcebox"><b>Nội dung theo PDF:</b> 7.1 Tính chất và đơn vị áp suất (trang 1); 7.2 Phương trình khí lí tưởng (trang 2–3); 7.3 Hỗn hợp khí và Dalton (trang 4); 7.4 Thuyết động học và phân bố tốc độ (trang 5–7); 7.5 Định luật Graham (trang 7–8); 7.6 Khí thực và van der Waals (trang 9–10).</div>
+    <div class="sourcebox"><b>Thêm vào Màn hình chính iPad:</b> Mở bằng Safari → nhấn <b>Chia sẻ</b> → chọn <b>Thêm vào Màn hình chính</b> (Add to Home Screen) → nhấn <b>Thêm</b>.</div>
+    <div class="actions"><button class="btn btn-primary" id="startBtn">Bắt đầu làm bài →</button></div>
+  </section>
+
+  <section id="quiz" class="layout hidden">
+    <div class="panel mainpanel">
+      <div class="meta"><span id="levelTag" class="tag">Nhận biết</span><span id="topic" class="topic">Tính chất chất khí</span></div>
+      <div id="qCounter" class="counter">Câu 1/30</div>
+      <h2 id="question" class="qtitle"></h2>
+      <div id="options" class="options"></div>
+      <div id="feedback" class="feedback" aria-live="polite"></div>
+      <div class="actions"><button id="checkBtn" class="btn btn-primary" disabled>Kiểm tra đáp án</button><button id="clearBtn" class="btn btn-secondary" disabled>Bỏ chọn</button></div>
+      <div class="footer-actions"><button id="prevBtn" class="btn btn-secondary" disabled>← Câu trước</button><button id="nextBtn" class="btn btn-primary">Câu tiếp theo →</button></div>
+    </div>
+    <aside class="side">
+      <div class="sidecard">
+        <h3>Tiến độ làm bài</h3>
+        <div class="stats"><div class="stat"><strong id="answeredCount">0</strong><small>Đã kiểm tra</small></div><div class="stat"><strong id="correctCount">0</strong><small>Trả lời đúng</small></div></div>
+        <div class="progressline"><div id="progressFill" class="progressfill"></div></div>
+        <div id="progressText" class="tiny">0/30 câu đã kiểm tra</div>
+      </div>
+      <div class="sidecard navcard"><h3>Đi đến câu hỏi</h3><div id="qnav" class="qnav"></div><p class="tiny" style="margin:10px 0 0">Xanh: đúng · Đỏ: sai · Xanh đậm: câu hiện tại.</p></div>
+      <div class="sidecard"><h3>Nộp bài</h3><p class="tiny">Bạn có thể nộp bài bất cứ lúc nào. Câu chưa kiểm tra sẽ được tính là chưa làm.</p><button id="finishBtn" class="btn btn-secondary" style="width:100%">Nộp bài & xem kết quả</button></div>
+    </aside>
+  </section>
+
+  <section id="result" class="panel result hidden">
+    <h2>Kết quả ôn tập Chương 7</h2><p id="resultMessage" class="tiny"></p>
+    <div class="scorecircle"><div><strong id="score">0/30</strong><div class="tiny">câu đúng</div></div></div>
+    <div class="result-grid"><div><strong id="rightTotal">0</strong><span class="tiny">Câu đúng</span></div><div><strong id="wrongTotal">0</strong><span class="tiny">Câu sai</span></div><div><strong id="blankTotal">0</strong><span class="tiny">Chưa làm</span></div></div>
+    <h3>Những câu cần ôn lại</h3><div id="reviewList" class="reviewlist"></div>
+    <div class="actions"><button id="restartBtn" class="btn btn-primary">Làm lại · Đảo thứ tự câu</button><button id="backReviewBtn" class="btn btn-secondary">Quay lại bài làm</button><a class="btn btn-secondary" href="../">Về danh mục chương</a></div>
+    <div class="sourcebox">Mỗi lời giải có dẫn trang của PDF UNIT 7 GAS để bạn đối chiếu kiến thức trong tài liệu gốc.</div>
+  </section>
+</main>
+<script>
+const QUESTIONS = [
+  {
+    "id": "g01",
+    "level": "Nhận biết",
+    "topic": "Tính chất chất khí",
+    "q": "Theo tài liệu, các phân tử trong chất khí có đặc điểm phân bố như thế nào?",
+    "opts": [
+      "Nằm sát nhau và sắp xếp có trật tự",
+      "Ở cách xa nhau tương đối",
+      "Cố định tại các vị trí trong bình",
+      "Liên kết thành mạng tinh thể bền"
+    ],
+    "a": 1,
+    "exp": "Các phân tử khí ở khoảng cách khá xa nhau. Vì vậy, chất khí có thể nén được và các phân tử có điều kiện chuyển động, khuếch tán trong không gian chứa khí.",
+    "src": "PDF UNIT 7 GAS, trang 1, mục 7.1."
+  },
+  {
+    "id": "g02",
+    "level": "Nhận biết",
+    "topic": "Tính chất chất khí",
+    "q": "Khi hai chất khí tiếp xúc với nhau và không xảy ra phản ứng hoá học, chúng có xu hướng như thế nào?",
+    "opts": [
+      "Tách thành hai lớp riêng biệt",
+      "Chỉ trộn lẫn theo tỉ lệ thể tích 1:1",
+      "Khuếch tán vào nhau ở bất kì tỉ lệ nào",
+      "Chỉ khuếch tán khi được khuấy trộn"
+    ],
+    "a": 2,
+    "exp": "Tài liệu nêu rằng nếu không có phản ứng hoá học xảy ra, các chất khí khuếch tán vào nhau ở bất kì tỉ lệ nào. Chất khí cũng luôn chiếm đầy bình chứa.",
+    "src": "PDF UNIT 7 GAS, trang 1, mục 7.1."
+  },
+  {
+    "id": "g03",
+    "level": "Nhận biết",
+    "topic": "Thông số trạng thái",
+    "q": "Bốn thông số định lượng dùng để xác định trạng thái của một lượng khí là bộ nào?",
+    "opts": [
+      "Khối lượng, khối lượng riêng, màu sắc và áp suất",
+      "Số mol n, thể tích V, nhiệt độ T và áp suất P",
+      "Số hạt, khối lượng, diện tích và nhiệt độ",
+      "Thể tích, khối lượng riêng, vận tốc và áp suất"
+    ],
+    "a": 1,
+    "exp": "Một lượng khí được xác định bằng bốn thông số: lượng khí (thường biểu diễn bằng số mol n), thể tích V, nhiệt độ T và áp suất P.",
+    "src": "PDF UNIT 7 GAS, trang 1, mục 7.1."
+  },
+  {
+    "id": "g04",
+    "level": "Nhận biết",
+    "topic": "Đơn vị áp suất",
+    "q": "Theo bảng chuyển đổi trong tài liệu, 1 atm tương đương gần đúng với giá trị nào?",
+    "opts": [
+      "760 mmHg",
+      "101,325 mmHg",
+      "100 mmHg",
+      "1 013,25 mmHg"
+    ],
+    "a": 0,
+    "exp": "Bảng đơn vị áp suất ghi 1 atm ≈ 760 mmHg; đồng thời 1 atm = 760 Torr và 101 325 Pa.",
+    "src": "PDF UNIT 7 GAS, trang 1, bảng đơn vị áp suất."
+  },
+  {
+    "id": "g05",
+    "level": "Thông hiểu",
+    "topic": "Điều kiện tiêu chuẩn STP",
+    "q": "Theo quy ước STP được nêu trong tài liệu (IUPAC từ năm 1982), điều kiện tiêu chuẩn của chất khí là gì?",
+    "opts": [
+      "0 °C và 1 atm",
+      "25 °C và 1 bar",
+      "0 °C (273,15 K) và 1 bar",
+      "100 °C và 1 atm"
+    ],
+    "a": 2,
+    "exp": "Tài liệu ghi điều kiện tiêu chuẩn của chất khí là 0 °C = 273,15 K và áp suất 1 bar. Không nhầm với cách dùng 1 atm trong một số quy ước cũ.",
+    "src": "PDF UNIT 7 GAS, trang 2, mục 7.2."
+  },
+  {
+    "id": "g06",
+    "level": "Nhận biết",
+    "topic": "Định luật Boyle",
+    "q": "Ở nhiệt độ và lượng khí không đổi, định luật Boyle mô tả mối quan hệ nào giữa thể tích và áp suất?",
+    "opts": [
+      "V tỉ lệ thuận với P",
+      "V tỉ lệ nghịch với P",
+      "V tỉ lệ thuận với P²",
+      "V không phụ thuộc P"
+    ],
+    "a": 1,
+    "exp": "Định luật Boyle: V ∝ 1/P khi nhiệt độ và lượng khí được giữ không đổi. Vì vậy, áp suất tăng thì thể tích giảm theo tỉ lệ nghịch.",
+    "src": "PDF UNIT 7 GAS, trang 2, mục 7.2."
+  },
+  {
+    "id": "g07",
+    "level": "Nhận biết",
+    "topic": "Định luật Charles",
+    "q": "Ở áp suất và lượng khí không đổi, định luật Charles cho biết thể tích khí phụ thuộc vào đại lượng nào?",
+    "opts": [
+      "Nhiệt độ tuyệt đối T theo tỉ lệ thuận",
+      "Nhiệt độ Celsius t theo tỉ lệ nghịch",
+      "Khối lượng mol M theo tỉ lệ thuận",
+      "Áp suất P theo tỉ lệ thuận"
+    ],
+    "a": 0,
+    "exp": "Định luật Charles: V ∝ T. Trong các phương trình khí, T phải là nhiệt độ tuyệt đối tính bằng kelvin.",
+    "src": "PDF UNIT 7 GAS, trang 2, mục 7.2."
+  },
+  {
+    "id": "g08",
+    "level": "Nhận biết",
+    "topic": "Định luật Avogadro",
+    "q": "Ở cùng nhiệt độ và áp suất, định luật Avogadro mô tả mối quan hệ nào?",
+    "opts": [
+      "V ∝ 1/n",
+      "V ∝ n",
+      "V ∝ n²",
+      "V không phụ thuộc n"
+    ],
+    "a": 1,
+    "exp": "Định luật Avogadro: V ∝ n. Ở nhiệt độ và áp suất không đổi, lượng khí (số mol) tăng thì thể tích tăng tương ứng.",
+    "src": "PDF UNIT 7 GAS, trang 2, mục 7.2."
+  },
+  {
+    "id": "g09",
+    "level": "Nhận biết",
+    "topic": "Phương trình khí lí tưởng",
+    "q": "Phương trình khí lí tưởng thu được khi kết hợp các định luật Boyle, Charles và Avogadro là phương trình nào?",
+    "opts": [
+      "P + V = nRT",
+      "PV = nRT",
+      "P/V = nRT",
+      "PV = RT/n"
+    ],
+    "a": 1,
+    "exp": "Kết hợp ba định luật khí, tài liệu thu được phương trình khí lí tưởng PV = nRT, trong đó R là hằng số khí lí tưởng.",
+    "src": "PDF UNIT 7 GAS, trang 2, mục 7.2."
+  },
+  {
+    "id": "g10",
+    "level": "Thông hiểu",
+    "topic": "Hằng số khí R",
+    "q": "Khi áp suất tính bằng bar và thể tích tính bằng lít, giá trị R nào dưới đây phù hợp với các đơn vị trong phương trình PV = nRT?",
+    "opts": [
+      "8,314 J·K⁻¹·mol⁻¹",
+      "0,082 L·atm·K⁻¹·mol⁻¹",
+      "0,08314 L·bar·K⁻¹·mol⁻¹",
+      "1,987 cal·K⁻¹·mol⁻¹"
+    ],
+    "a": 2,
+    "exp": "Tài liệu liệt kê R = 0,08314 L·bar·K⁻¹·mol⁻¹. Cần chọn R tương thích với đơn vị của P và V để phương trình nhất quán.",
+    "src": "PDF UNIT 7 GAS, trang 2, mục 7.2."
+  },
+  {
+    "id": "g11",
+    "level": "Vận dụng",
+    "topic": "Áp dụng PV = nRT",
+    "q": "Một bình 5,00 L chứa 2,00 mol khí lí tưởng ở 300 K. Tính áp suất của khí. Cho R = 0,08206 L·atm·K⁻¹·mol⁻¹.",
+    "opts": [
+      "4,92 atm",
+      "9,85 atm",
+      "12,3 atm",
+      "24,6 atm"
+    ],
+    "a": 1,
+    "exp": "Áp dụng P = nRT/V = (2,00 × 0,08206 × 300)/5,00 = 9,8472 atm. Làm tròn 3 chữ số có nghĩa: P = 9,85 atm.",
+    "src": "Áp dụng phương trình PV = nRT trong PDF UNIT 7 GAS, trang 2, mục 7.2."
+  },
+  {
+    "id": "g12",
+    "level": "Thông hiểu",
+    "topic": "Phương trình khí tổng quát",
+    "q": "Khi lượng khí có thể thay đổi giữa trạng thái đầu và trạng thái cuối, biểu thức khí tổng quát nào được nêu trong tài liệu?",
+    "opts": [
+      "PᵢVᵢ/Tᵢ = P_fV_f/T_f trong mọi trường hợp",
+      "PᵢVᵢ/(nᵢTᵢ) = P_fV_f/(n_fT_f)",
+      "PᵢTᵢ/(nᵢVᵢ) = P_fT_f/(n_fV_f)",
+      "PᵢVᵢnᵢTᵢ = P_fV_fn_fT_f"
+    ],
+    "a": 1,
+    "exp": "Trang 3 trình bày phương trình khí tổng quát: PᵢVᵢ/(nᵢTᵢ) = P_fV_f/(n_fT_f). Nếu số mol không đổi thì có thể rút gọn thành PᵢVᵢ/Tᵢ = P_fV_f/T_f.",
+    "src": "PDF UNIT 7 GAS, trang 3, phần The general gas equation."
+  },
+  {
+    "id": "g13",
+    "level": "Thông hiểu",
+    "topic": "Khối lượng mol và khối lượng riêng",
+    "q": "Từ phương trình khí lí tưởng, biểu thức liên hệ áp suất P với khối lượng riêng D và khối lượng mol M là gì?",
+    "opts": [
+      "P = (D/M)RT",
+      "P = (M/D)RT",
+      "P = DRTM",
+      "P = RT/(DM)"
+    ],
+    "a": 0,
+    "exp": "Tài liệu viết PV = (m/M)RT. Vì D = m/V nên chia hai vế cho V thu được P = (D/M)RT.",
+    "src": "PDF UNIT 7 GAS, trang 3."
+  },
+  {
+    "id": "g14",
+    "level": "Vận dụng",
+    "topic": "Tính khối lượng riêng khí",
+    "q": "Tính khối lượng riêng của O₂ ở 25 °C và 0,987 bar. Cho M(O₂) = 32,00 g/mol và R = 0,08314 L·bar·K⁻¹·mol⁻¹.",
+    "opts": [
+      "0,637 g/L",
+      "1,27 g/L",
+      "2,55 g/L",
+      "3,82 g/L"
+    ],
+    "a": 1,
+    "exp": "Dùng D = PM/(RT), với T = 25 + 273,15 = 298,15 K. D = (0,987 × 32,00)/(0,08314 × 298,15) = 1,274 g/L ≈ 1,27 g/L.",
+    "src": "Công thức P = (D/M)RT trong PDF UNIT 7 GAS, trang 3; bài tập EX6."
+  },
+  {
+    "id": "g15",
+    "level": "Nhận biết",
+    "topic": "Hỗn hợp khí và định luật Dalton",
+    "q": "Theo định luật Dalton, áp suất toàn phần của hỗn hợp các khí không phản ứng bằng đại lượng nào?",
+    "opts": [
+      "Tích các áp suất riêng phần",
+      "Tổng các áp suất riêng phần",
+      "Hiệu giữa áp suất lớn nhất và nhỏ nhất",
+      "Áp suất riêng phần của khí có số mol lớn nhất"
+    ],
+    "a": 1,
+    "exp": "Định luật Dalton được viết Ptotal = PA + PB + PC + …, tức áp suất toàn phần bằng tổng áp suất riêng phần của từng khí.",
+    "src": "PDF UNIT 7 GAS, trang 4, mục 7.3."
+  },
+  {
+    "id": "g16",
+    "level": "Thông hiểu",
+    "topic": "Phần mol",
+    "q": "Biểu thức nào mô tả đúng phần mol xA của khí A trong hỗn hợp?",
+    "opts": [
+      "xA = ntotal/nA = Ptotal/PA",
+      "xA = nA/ntotal = PA/Ptotal",
+      "xA = nA × ntotal = PA × Ptotal",
+      "xA = Ptotal − PA"
+    ],
+    "a": 1,
+    "exp": "Tài liệu cho xA = nA/ntotal = PA/Ptotal = VA/Vtotal. Tổng phần mol của tất cả khí trong hỗn hợp bằng 1.",
+    "src": "PDF UNIT 7 GAS, trang 4, mục 7.3."
+  },
+  {
+    "id": "g17",
+    "level": "Vận dụng",
+    "topic": "Áp suất riêng phần",
+    "q": "Một hỗn hợp có 0,50 mol khí A và 1,50 mol khí B. Nếu áp suất toàn phần là 4,00 bar, áp suất riêng phần của A bằng bao nhiêu?",
+    "opts": [
+      "0,50 bar",
+      "1,00 bar",
+      "2,00 bar",
+      "3,00 bar"
+    ],
+    "a": 1,
+    "exp": "Phần mol của A: xA = 0,50/(0,50 + 1,50) = 0,25. Áp suất riêng phần PA = xA × Ptotal = 0,25 × 4,00 = 1,00 bar.",
+    "src": "Áp dụng định luật Dalton và phần mol trong PDF UNIT 7 GAS, trang 4, mục 7.3."
+  },
+  {
+    "id": "g18",
+    "level": "Nhận biết",
+    "topic": "Thuyết động học phân tử",
+    "q": "Theo thuyết động học phân tử trong tài liệu, trong mô hình đơn giản, các phân tử khí có thể được xem là gì?",
+    "opts": [
+      "Các quả cầu lớn chiếm gần hết thể tích bình",
+      "Các điểm có khối lượng nhưng không có thể tích",
+      "Các hạt đứng yên tại vị trí cân bằng",
+      "Các hạt có thể tích lớn hơn khoảng cách giữa chúng"
+    ],
+    "a": 1,
+    "exp": "Vì các phân tử khí ở rất xa nhau và kích thước rất nhỏ, tài liệu cho phép xem chúng như các điểm có khối lượng (point mass) nhưng không có thể tích.",
+    "src": "PDF UNIT 7 GAS, trang 5, mục 7.4."
+  },
+  {
+    "id": "g19",
+    "level": "Thông hiểu",
+    "topic": "Va chạm phân tử khí",
+    "q": "Theo mô tả của thuyết động học phân tử, khi nào một phân tử khí tương tác với phân tử khác hoặc với thành bình?",
+    "opts": [
+      "Liên tục trong suốt thời gian chuyển động",
+      "Chỉ khi xảy ra va chạm",
+      "Chỉ khi nhiệt độ giảm xuống 0 K",
+      "Chỉ khi phân tử chuyển động cùng hướng"
+    ],
+    "a": 1,
+    "exp": "Tài liệu cho biết tương tác xảy ra khi phân tử va chạm với phân tử khác hoặc thành bình. Thời gian va chạm rất nhỏ so với thời gian giữa các va chạm, nên phần lớn thời gian không có lực tương tác giữa các phân tử.",
+    "src": "PDF UNIT 7 GAS, trang 5, mục 7.4."
+  },
+  {
+    "id": "g20",
+    "level": "Nhận biết",
+    "topic": "Phân bố tốc độ phân tử",
+    "q": "Theo tài liệu, thứ tự tăng dần của ba tốc độ phân tử khí là gì?",
+    "opts": [
+      "uᵣₘₛ < uₐᵥ < uₘ",
+      "uₘ < uₐᵥ < uᵣₘₛ",
+      "uₐᵥ < uₘ < uᵣₘₛ",
+      "uₘ = uₐᵥ = uᵣₘₛ"
+    ],
+    "a": 1,
+    "exp": "Tài liệu trang 6 nêu trực tiếp: um < uav < urms. Trong đó um là tốc độ có tỉ lệ phân tử cao nhất, uav là tốc độ trung bình, urms là tốc độ trung bình phương.",
+    "src": "PDF UNIT 7 GAS, trang 5–6, mục 7.4."
+  },
+  {
+    "id": "g21",
+    "level": "Thông hiểu",
+    "topic": "Tốc độ trung bình phương",
+    "q": "Biểu thức tính tốc độ trung bình phương urms của khí lí tưởng là gì? (M là khối lượng mol theo kg/mol khi dùng đơn vị SI.)",
+    "opts": [
+      "uᵣₘₛ = √(RT/M)",
+      "uᵣₘₛ = √(3RT/M)",
+      "uᵣₘₛ = 3RT/M",
+      "uᵣₘₛ = √(M/3RT)"
+    ],
+    "a": 1,
+    "exp": "Công thức trên trang 6 là urms = √(3RT/M). Công thức cho thấy urms tăng theo căn bậc hai của nhiệt độ tuyệt đối và giảm khi khối lượng mol tăng.",
+    "src": "PDF UNIT 7 GAS, trang 6, mục 7.4."
+  },
+  {
+    "id": "g22",
+    "level": "Thông hiểu",
+    "topic": "Ảnh hưởng khối lượng mol",
+    "q": "Ở cùng một nhiệt độ, hai khí H₂ và Cl₂ có tốc độ trung bình phương khác nhau chủ yếu do đặc điểm nào?",
+    "opts": [
+      "H₂ có khối lượng mol nhỏ hơn nên urms lớn hơn",
+      "Cl₂ có khối lượng mol lớn hơn nên urms lớn hơn",
+      "H₂ có nhiều nguyên tử hơn nên urms nhỏ hơn",
+      "Tốc độ trung bình phương không phụ thuộc khối lượng mol"
+    ],
+    "a": 0,
+    "exp": "Từ urms = √(3RT/M), ở cùng T thì urms tỉ lệ nghịch với căn bậc hai của M. H₂ nhẹ hơn nhiều so với Cl₂ nên H₂ có urms lớn hơn.",
+    "src": "PDF UNIT 7 GAS, trang 6, mục 7.4; đồ thị phân bố tốc độ."
+  },
+  {
+    "id": "g23",
+    "level": "Vận dụng",
+    "topic": "Đồ thị Maxwell",
+    "q": "Một mẫu khí được làm lạnh, các phân tử vẫn giữ nguyên bản chất hoá học. Theo đồ thị phân bố tốc độ Maxwell ở trang 7, đường cong phân bố sẽ thay đổi theo xu hướng nào?",
+    "opts": [
+      "Đỉnh thấp hơn và dịch sang phải",
+      "Đỉnh cao hơn, hẹp hơn và dịch sang trái",
+      "Đỉnh giữ nguyên, chỉ kéo dài sang phải",
+      "Đường cong phẳng hoàn toàn"
+    ],
+    "a": 1,
+    "exp": "Khi nhiệt độ giảm, tốc độ đặc trưng của các phân tử giảm và phân bố tập trung hơn quanh vùng tốc độ thấp: đường cong cao hơn, hẹp hơn và dịch sang trái. Điều này tương ứng với đường nét đứt trong sơ đồ ở trang 7.",
+    "src": "PDF UNIT 7 GAS, trang 7, hình EX14 về phân bố tốc độ CH₄ khi làm lạnh."
+  },
+  {
+    "id": "g24",
+    "level": "Nhận biết",
+    "topic": "Định luật Graham",
+    "q": "Định luật Graham trong tài liệu dùng để mô tả định lượng hiện tượng nào?",
+    "opts": [
+      "Sự khuếch tán của mọi khí trong mọi điều kiện",
+      "Sự thoát khí qua một lỗ rất nhỏ (effusion)",
+      "Sự hoá lỏng của khí khi tăng áp suất",
+      "Sự nén khí trong bình kín"
+    ],
+    "a": 1,
+    "exp": "Định luật Graham được giới thiệu cho sự thoát khí qua lỗ nhỏ (effusion). Tài liệu lưu ý không dùng định luật này để định lượng sự khuếch tán vì các phân tử có thể khuếch tán ngược dòng.",
+    "src": "PDF UNIT 7 GAS, trang 7–8, mục 7.5."
+  },
+  {
+    "id": "g25",
+    "level": "Thông hiểu",
+    "topic": "Tỷ lệ tốc độ thoát khí",
+    "q": "Theo định luật Graham, tỷ lệ tốc độ thoát khí của A so với B được biểu diễn bằng công thức nào?",
+    "opts": [
+      "rA/rB = √(MA/MB)",
+      "rA/rB = MB/MA",
+      "rA/rB = √(MB/MA)",
+      "rA/rB = MA × MB"
+    ],
+    "a": 2,
+    "exp": "Công thức trong tài liệu: rate A/rate B = rA/rB = √(MB/MA). Tốc độ thoát khí tỉ lệ nghịch với căn bậc hai của khối lượng mol.",
+    "src": "PDF UNIT 7 GAS, trang 8, mục 7.5."
+  },
+  {
+    "id": "g26",
+    "level": "Vận dụng",
+    "topic": "Bài tập định luật Graham",
+    "q": "So sánh tốc độ thoát khí H₂ và N₂ qua cùng một lỗ nhỏ trong cùng điều kiện. Cho M(H₂) = 2,016 g/mol và M(N₂) = 28,014 g/mol. Tỷ lệ rH₂/rN₂ xấp xỉ bằng bao nhiêu?",
+    "opts": [
+      "0,072",
+      "1,87",
+      "3,73",
+      "13,9"
+    ],
+    "a": 2,
+    "exp": "Theo Graham: rH₂/rN₂ = √(M(N₂)/M(H₂)) = √(28,014/2,016) ≈ 3,73. Vì H₂ nhẹ hơn nên thoát khí nhanh hơn N₂.",
+    "src": "Áp dụng định luật Graham trong PDF UNIT 7 GAS, trang 8, mục 7.5."
+  },
+  {
+    "id": "g27",
+    "level": "Nhận biết",
+    "topic": "Khí thực và hệ số nén",
+    "q": "Hệ số nén Z được định nghĩa trong tài liệu bằng biểu thức nào? Giá trị của Z đối với khí lí tưởng là bao nhiêu?",
+    "opts": [
+      "Z = nRT/PV; khí lí tưởng Z = 0",
+      "Z = PV/nRT; khí lí tưởng Z = 1",
+      "Z = PV/nRT; khí lí tưởng Z = 0",
+      "Z = P/nRTV; khí lí tưởng Z = 1"
+    ],
+    "a": 1,
+    "exp": "Tài liệu định nghĩa hệ số nén là PV/nRT. Đối với khí lí tưởng, giá trị này bằng 1; đối với khí thực, giá trị có thể khác 1.",
+    "src": "PDF UNIT 7 GAS, trang 9, mục 7.6."
+  },
+  {
+    "id": "g28",
+    "level": "Thông hiểu",
+    "topic": "Nguyên nhân khí thực",
+    "q": "Hai nguyên nhân chính khiến khí thực lệch khỏi mô hình khí lí tưởng theo tài liệu là gì?",
+    "opts": [
+      "Phân tử có tương tác với nhau và bản thân phân tử có thể tích",
+      "Phân tử không chuyển động và không có khối lượng",
+      "Áp suất luôn bằng 1 bar và nhiệt độ luôn bằng 0 °C",
+      "Các phân tử luôn cách đều nhau và không va chạm"
+    ],
+    "a": 0,
+    "exp": "Tài liệu trang 9 nêu hai nguyên nhân: (1) phân tử khí thực có lực tương tác với nhau; (2) phân tử có thể tích riêng, nên thể tích khí không thể giảm về 0 khi tăng áp suất và giảm nhiệt độ.",
+    "src": "PDF UNIT 7 GAS, trang 9, mục 7.6."
+  },
+  {
+    "id": "g29",
+    "level": "Thông hiểu",
+    "topic": "Điều kiện khí lí tưởng",
+    "q": "Theo kết luận của tài liệu, khí biểu hiện gần đúng như khí lí tưởng nhất trong điều kiện nào?",
+    "opts": [
+      "Nhiệt độ thấp và áp suất cao",
+      "Nhiệt độ cao và áp suất thấp",
+      "Nhiệt độ thấp và áp suất thấp tuyệt đối",
+      "Nhiệt độ cao và áp suất cao"
+    ],
+    "a": 1,
+    "exp": "Trang 10 kết luận khí biểu hiện như khí lí tưởng khi ở nhiệt độ khá cao và áp suất khá thấp. Ở áp suất cao hoặc nhiệt độ thấp, sai lệch so với mô hình khí lí tưởng tăng lên.",
+    "src": "PDF UNIT 7 GAS, trang 9–10, mục 7.6."
+  },
+  {
+    "id": "g30",
+    "level": "Vận dụng",
+    "topic": "Phương trình van der Waals",
+    "q": "Dùng phương trình van der Waals để tính áp suất của 1,00 mol Cl₂ trong bình 2,00 L ở 273 K. Cho a = 6,34 bar·L²·mol⁻², b = 0,0542 L·mol⁻¹ và R = 0,08314 L·bar·K⁻¹·mol⁻¹. Kết quả gần nhất là bao nhiêu?",
+    "opts": [
+      "8,49 bar",
+      "10,08 bar",
+      "11,66 bar",
+      "22,68 bar"
+    ],
+    "a": 1,
+    "exp": "Phương trình: (P + n²a/V²)(V − nb) = nRT. Suy ra P = nRT/(V − nb) − n²a/V². Thay số: P = (1,00×0,08314×273)/(2,00−1,00×0,0542) − (1,00²×6,34)/(2,00²) ≈ 10,08 bar.",
+    "src": "PDF UNIT 7 GAS, trang 10, phương trình van der Waals và bài tập EX15."
+  }
+];
+let order = [];
+let current = 0;
+let state = {};
+const $ = (id) => document.getElementById(id);
+const LETTERS = ['A','B','C','D'];
+function shuffle(items) {
+  const copy = [...items];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+function resetQuiz() {
+  order = shuffle(QUESTIONS);
+  state = Object.fromEntries(QUESTIONS.map(q => [q.id, {selected:null, checked:false, correct:null}]));
+  current = 0;
+}
+function start() {
+  resetQuiz();
+  $('intro').classList.add('hidden'); $('result').classList.add('hidden'); $('quiz').classList.remove('hidden');
+  render();
+}
+function render() {
+  const item = order[current];
+  const answerState = state[item.id];
+  $('qCounter').textContent = `Câu ${current + 1}/${order.length}`;
+  $('topic').textContent = item.topic;
+  $('question').textContent = item.q;
+  $('levelTag').textContent = item.level;
+  $('levelTag').className = 'tag' + (item.level === 'Thông hiểu' ? ' level-1' : item.level === 'Vận dụng' ? ' level-2' : '');
+  $('options').innerHTML = '';
+  item.opts.forEach((opt, i) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'option' + (answerState.selected === i ? ' selected' : '');
+    if (answerState.checked) {
+      if (i === item.a) button.classList.add('correct');
+      else if (answerState.selected === i) button.classList.add('incorrect');
+    }
+    button.disabled = answerState.checked;
+    const letter = document.createElement('span'); letter.className = 'letter'; letter.textContent = LETTERS[i];
+    const text = document.createElement('span'); text.className = 'option-text'; text.textContent = opt;
+    button.append(letter, text);
+    button.addEventListener('click', () => { if (!answerState.checked) { answerState.selected = i; render(); } });
+    $('options').appendChild(button);
+  });
+  const feedback = $('feedback');
+  if (answerState.checked) {
+    feedback.className = 'feedback show ' + (answerState.correct ? 'good' : 'bad');
+    feedback.innerHTML = `<h3>${answerState.correct ? '✓ Chính xác!' : '✕ Chưa chính xác'}</h3><p class="answerline">Đáp án đúng: ${LETTERS[item.a]}. ${escapeHtml(item.opts[item.a])}</p><p class="explain">${escapeHtml(item.exp)}</p><p class="source-ref">📖 ${escapeHtml(item.src)}</p>`;
+  } else { feedback.className = 'feedback'; feedback.innerHTML = ''; }
+  $('checkBtn').disabled = answerState.checked || answerState.selected === null;
+  $('checkBtn').textContent = answerState.checked ? 'Đã kiểm tra' : 'Kiểm tra đáp án';
+  $('clearBtn').disabled = answerState.checked || answerState.selected === null;
+  $('prevBtn').disabled = current === 0;
+  $('nextBtn').textContent = current === order.length - 1 ? 'Xem kết quả →' : 'Câu tiếp theo →';
+  $('nextBtn').disabled = current < order.length - 1 && !answerState.checked;
+  updateStats(); renderNav();
+}
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function checkAnswer() {
+  const item = order[current]; const s = state[item.id];
+  if (s.selected === null || s.checked) return;
+  s.checked = true; s.correct = s.selected === item.a; render();
+}
+function updateStats() {
+  const values = Object.values(state);
+  const checked = values.filter(s => s.checked).length;
+  const correct = values.filter(s => s.checked && s.correct).length;
+  $('answeredCount').textContent = checked; $('correctCount').textContent = correct;
+  $('progressFill').style.width = `${checked / QUESTIONS.length * 100}%`;
+  $('progressText').textContent = `${checked}/${QUESTIONS.length} câu đã kiểm tra`;
+}
+function renderNav() {
+  const nav = $('qnav'); nav.innerHTML = '';
+  order.forEach((item, i) => {
+    const button = document.createElement('button'); button.type = 'button'; button.textContent = i + 1;
+    if (i === current) button.classList.add('current');
+    else if (state[item.id].checked) button.classList.add(state[item.id].correct ? 'done' : 'wrong');
+    button.setAttribute('aria-label', `Đi đến câu ${i + 1}`);
+    button.addEventListener('click', () => { current = i; render(); });
+    nav.appendChild(button);
+  });
+}
+function finish() {
+  const values = Object.values(state);
+  const right = values.filter(s => s.checked && s.correct).length;
+  const wrong = values.filter(s => s.checked && !s.correct).length;
+  const blank = QUESTIONS.length - values.filter(s => s.checked).length;
+  $('quiz').classList.add('hidden'); $('intro').classList.add('hidden'); $('result').classList.remove('hidden');
+  $('score').textContent = `${right}/${QUESTIONS.length}`;
+  $('rightTotal').textContent = right; $('wrongTotal').textContent = wrong; $('blankTotal').textContent = blank;
+  const pct = Math.round(right / QUESTIONS.length * 100);
+  $('resultMessage').textContent = `Bạn đạt ${pct}%. ` + (pct >= 85 ? 'Rất tốt! Hãy xem lại những câu còn sai để củng cố kiến thức.' : pct >= 65 ? 'Bạn đã nắm được một phần nội dung. Hãy tập trung ôn những câu sai.' : 'Hãy đọc lời giải và đối chiếu lại các trang tài liệu được dẫn.');
+  const list = $('reviewList'); list.innerHTML = '';
+  let hasReview = false;
+  order.forEach((item, i) => {
+    const s = state[item.id];
+    if (!s.checked || !s.correct) {
+      hasReview = true;
+      const button = document.createElement('button'); button.type = 'button'; button.className = 'reviewitem';
+      const title = document.createElement('b'); title.textContent = `Câu ${i + 1} · ${s.checked ? 'Trả lời sai' : 'Chưa làm'}`;
+      const sub = document.createElement('small'); sub.textContent = item.topic;
+      button.append(title, sub); button.addEventListener('click', () => { current = i; $('result').classList.add('hidden'); $('quiz').classList.remove('hidden'); render(); });
+      list.appendChild(button);
+    }
+  });
+  if (!hasReview) list.textContent = 'Bạn đã trả lời đúng toàn bộ 30 câu. Rất tốt!';
+}
+$('startBtn').addEventListener('click', start);
+$('checkBtn').addEventListener('click', checkAnswer);
+$('clearBtn').addEventListener('click', () => { const s = state[order[current].id]; if (!s.checked) { s.selected = null; render(); } });
+$('prevBtn').addEventListener('click', () => { if (current > 0) { current--; render(); } });
+$('nextBtn').addEventListener('click', () => { if (current === order.length - 1) finish(); else if (state[order[current].id].checked) { current++; render(); } });
+$('finishBtn').addEventListener('click', finish);
+$('restartBtn').addEventListener('click', start);
+$('backReviewBtn').addEventListener('click', () => { $('result').classList.add('hidden'); $('quiz').classList.remove('hidden'); render(); });
+</script>
+</body>
+</html>

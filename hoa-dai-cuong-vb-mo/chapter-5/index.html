@@ -1076,7 +1076,7 @@ function render() {
   const feedback = $('feedback');
   if (answerState.checked) {
     feedback.className = 'feedback show ' + (answerState.correct ? 'good' : 'bad');
-    feedback.innerHTML = `<h3>${answerState.correct ? '✓ Chính xác!' : '✕ Chưa chính xác'}</h3><p class="answerline">Đáp án đúng: ${LETTERS[item.a]}. ${escapeHtml(item.opts[item.a])}</p><p class="explain">${escapeHtml(item.exp)}</p><p class="source-ref">📖 ${escapeHtml(item.src)}</p>`; + buildOptionReview(item)
+    feedback.innerHTML = `<h3>${answerState.correct ? '✓ Chính xác!' : '✕ Chưa chính xác'}</h3><p class="answerline">Đáp án đúng: ${LETTERS[item.a]}. ${escapeHtml(item.opts[item.a])}</p><p class="explain">${escapeHtml(item.exp)}</p><p class="source-ref">📖 ${escapeHtml(item.src)}</p>` + buildOptionReview(item);
   } else { feedback.className = 'feedback'; feedback.innerHTML = ''; }
   $('checkBtn').disabled = answerState.checked || answerState.selected === null;
   $('checkBtn').textContent = answerState.checked ? 'Đã kiểm tra' : 'Kiểm tra đáp án';

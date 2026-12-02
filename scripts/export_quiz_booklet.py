@@ -160,6 +160,8 @@ if total != 120 or [len(c["questions"]) for c in chapters_data] != [60, 30, 30]:
 
 doc = Document()
 sec = doc.sections[0]
+sec.page_width = Inches(8.27)
+sec.page_height = Inches(11.69)
 sec.top_margin = Inches(0.68)
 sec.bottom_margin = Inches(0.68)
 sec.left_margin = Inches(0.78)

@@ -67,6 +67,10 @@ a:focus-visible,button:focus-visible{outline:3px solid #f1b94b;outline-offset:3p
 .option-explain.is-wrong{border-color:#f1c2bd;background:var(--redbg)}
 .option-explain .option-mark{font-weight:850;min-width:28px}
 .option-explain p{margin:0;font-size:.9rem}
+.option-explain.is-selected{box-shadow:inset 4px 0 0 var(--blue)}
+.option-explain .choice-text{font-weight:750}
+.option-explain .choice-reason{display:inline-block;margin-top:4px}
+.review-intro{font-size:.88rem;color:var(--muted);margin:0 0 10px!important}
 
 </style>
 </head>
@@ -626,7 +630,7 @@ function render() {
   const feedback = $('feedback');
   if (answerState.checked) {
     feedback.className = 'feedback show ' + (answerState.correct ? 'good' : 'bad');
-    feedback.innerHTML = `<h3>${answerState.correct ? '✓ Chính xác!' : '✕ Chưa chính xác'}</h3><p class="answerline">Đáp án đúng: ${LETTERS[item.a]}. ${escapeHtml(item.opts[item.a])}</p><p class="explain">${escapeHtml(item.exp)}</p><p class="source-ref">📖 ${escapeHtml(item.src)}</p>` + buildOptionReview(item);
+    feedback.innerHTML = `<h3>${answerState.correct ? '✓ Chính xác!' : '✕ Chưa chính xác'}</h3><p class="answerline">Đáp án đúng: ${LETTERS[item.a]}. ${escapeHtml(item.opts[item.a])}</p><p class="explain">${escapeHtml(item.exp)}</p><p class="source-ref">📖 ${escapeHtml(item.src)}</p>` + buildOptionReview(item, answerState.selected);
   } else { feedback.className = 'feedback'; feedback.innerHTML = ''; }
   $('checkBtn').disabled = answerState.checked || answerState.selected === null;
   $('checkBtn').textContent = answerState.checked ? 'Đã kiểm tra' : 'Kiểm tra đáp án';
@@ -640,19 +644,28 @@ function escapeHtml(value) {
   return String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
 
-function buildOptionReview(item) {
-  return '<div class="option-review"><h4>Giải thích cả 4 phương án</h4>' +
+function buildOptionReview(item, selectedIndex) {
+  const correctText = item.opts[item.a];
+  return '<div class="option-review" aria-label="Giải thích cả bốn đáp án"><h4>Giải thích cả 4 phương án</h4>' +
+    '<p class="review-intro">Đối chiếu từng lựa chọn để thấy vì sao đáp án đúng phù hợp và các phương án còn lại chưa phù hợp.</p>' +
     item.opts.map((option, i) => {
       const correct = i === item.a;
-      const letter = LETTERS[i];
-      const status = correct ? 'ĐÚNG – đáp án chính xác' : 'CHƯA ĐÚNG – không chọn phương án này';
+      const chosen = i === selectedIndex;
+      let status;
+      if (chosen && correct) status = 'BẠN CHỌN · CHÍNH XÁC';
+      else if (chosen && !correct) status = 'BẠN CHỌN · CHƯA CHÍNH XÁC';
+      else if (correct) status = 'ĐÁP ÁN ĐÚNG';
+      else status = 'PHƯƠNG ÁN CHƯA ĐÚNG';
       const reason = correct
-        ? item.exp
-        : 'Phương án này không phù hợp với yêu cầu của câu hỏi. Đối chiếu kiến thức: ' + item.exp +
-          ' Vì vậy, đáp án phù hợp nhất là ' + LETTERS[item.a] + '.';
-      return '<div class="option-explain ' + (correct ? 'is-correct' : 'is-wrong') + '">' +
-        '<span class="option-mark">' + letter + '.</span><p><strong>' + status + '</strong>' +
-        escapeHtml(option) + '<br>' + escapeHtml(reason) + '</p></div>';
+        ? 'Vì sao đúng: ' + item.exp
+        : 'Vì sao không chọn: phương án này nêu “' + option +
+          '”, nhưng nội dung cần phù hợp với câu hỏi “' + item.q +
+          '”. Đáp án phù hợp là “' + correctText + '”. ' + item.exp;
+      return '<div class="option-explain ' + (correct ? 'is-correct' : 'is-wrong') +
+        (chosen ? ' is-selected' : '') + '">' +
+        '<span class="option-mark">LETTERS[i] .</span><p><strong>' + status + '</strong><br>' +
+        '<span class="choice-text">' + escapeHtml(option) + '</span><br>' +
+        '<span class="choice-reason">' + escapeHtml(reason) + '</span></p></div>';
     }).join('') + '</div>';
 }
 function checkAnswer() {

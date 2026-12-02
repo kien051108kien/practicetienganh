@@ -1,0 +1,70 @@
+name: Export three chemistry quiz chapters
+
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - "scripts/export_quiz_booklet.py"
+      - ".github/workflows/export-quiz-booklet.yml"
+      - "hoa-dai-cuong-vb-mo/index.html"
+      - "hoa-dai-cuong-vb-mo/chapter-5/index.html"
+      - "hoa-dai-cuong-vb-mo/chapter-7/index.html"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: chemistry-quiz-booklet-export
+  cancel-in-progress: true
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install document tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libreoffice-writer
+          python -m pip install --upgrade pip
+          python -m pip install python-docx json5
+
+      - name: Build Word and PDF
+        run: python scripts/export_quiz_booklet.py
+
+      - name: Verify the generated documents
+        run: |
+          test -s downloads/Hoa_dai_cuong_1_120_cau_3_chuong.docx
+          test -s downloads/Hoa_dai_cuong_1_120_cau_3_chuong.pdf
+          pdfinfo downloads/Hoa_dai_cuong_1_120_cau_3_chuong.pdf | grep -E 'Pages:|Page size:|File size:'
+
+      - name: Save generated documents to the website
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add downloads/Hoa_dai_cuong_1_120_cau_3_chuong.docx downloads/Hoa_dai_cuong_1_120_cau_3_chuong.pdf
+          if git diff --cached --quiet; then
+            echo "No generated-document changes to commit."
+          else
+            git commit -m "Publish three-chapter chemistry quiz booklet"
+            git push origin HEAD:main
+          fi
+
+      - name: Upload downloadable workflow copies
+        uses: actions/upload-artifact@v4
+        with:
+          name: Hoa-dai-cuong-1-120-cau-3-chuong
+          path: |
+            downloads/Hoa_dai_cuong_1_120_cau_3_chuong.docx
+            downloads/Hoa_dai_cuong_1_120_cau_3_chuong.pdf
+          if-no-files-found: error

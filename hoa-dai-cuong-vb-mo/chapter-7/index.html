@@ -130,202 +130,280 @@ a:focus-visible,button:focus-visible{outline:3px solid #f1b94b;outline-offset:3p
 <script>
 const QUESTIONS = [
   {
-    "id": "g01",
-    "level": "Nhận biết",
+    "id": "c7_001",
+    "level": "Vận dụng",
     "topic": "Tính chất chất khí",
-    "q": "Theo tài liệu, các phân tử trong chất khí có đặc điểm phân bố như thế nào?",
+    "q": "Vì sao chất khí dễ bị nén hơn nhiều so với chất lỏng và chất rắn?",
     "opts": [
-      "Nằm sát nhau và sắp xếp có trật tự",
-      "Ở cách xa nhau tương đối",
-      "Cố định tại các vị trí trong bình",
-      "Liên kết thành mạng tinh thể bền"
+      "Vì các phân tử khí có khối lượng nhỏ",
+      "Vì khoảng cách giữa các phân tử khí lớn hơn rất nhiều so với kích thước của chúng, nên có nhiều không gian trống để nén",
+      "Vì các phân tử khí liên kết chặt với nhau",
+      "Vì khí có nhiệt độ luôn bằng 0 K"
     ],
     "a": 1,
-    "exp": "Các phân tử khí ở khoảng cách khá xa nhau. Vì vậy, chất khí có thể nén được và các phân tử có điều kiện chuyển động, khuếch tán trong không gian chứa khí.",
-    "src": "PDF UNIT 7 GAS, trang 1, mục 7.1."
+    "exp": "Khoảng cách lớn giữa các phân tử khí tạo không gian trống để thể tích giảm khi nén.",
+    "optionExp": [
+      "Sai. Khối lượng nhỏ không quyết định khả năng nén.",
+      "Đúng.",
+      "Sai. Khí có lực tương tác yếu, không liên kết chặt.",
+      "Sai. Khí không có nhiệt độ 0 K."
+    ],
+    "src": "PDF Hóa đại cương 1 – Bộ câu hỏi khó hơn (+30%), trang 36, Chương 7, câu 1."
   },
   {
-    "id": "g02",
-    "level": "Nhận biết",
+    "id": "c7_002",
+    "level": "Thông hiểu",
     "topic": "Tính chất chất khí",
-    "q": "Khi hai chất khí tiếp xúc với nhau và không xảy ra phản ứng hoá học, chúng có xu hướng như thế nào?",
+    "q": "Hai khí không phản ứng được đặt trong cùng một bình kín và để yên một thời gian dài. Trạng thái cuối cùng sẽ như thế nào?",
     "opts": [
-      "Tách thành hai lớp riêng biệt",
-      "Chỉ trộn lẫn theo tỉ lệ thể tích 1:1",
-      "Khuếch tán vào nhau ở bất kì tỉ lệ nào",
-      "Chỉ khuếch tán khi được khuấy trộn"
+      "Hai khí tách thành hai lớp, khí nặng ở dưới",
+      "Hai khí chỉ trộn đều khi có khuấy",
+      "Hai khí khuếch tán vào nhau và phân bố đều trong toàn bộ bình, theo bất kì tỉ lệ nào",
+      "Một khí chiếm toàn bộ bình, khí kia nằm sát đáy"
     ],
     "a": 2,
-    "exp": "Tài liệu nêu rằng nếu không có phản ứng hoá học xảy ra, các chất khí khuếch tán vào nhau ở bất kì tỉ lệ nào. Chất khí cũng luôn chiếm đầy bình chứa.",
-    "src": "PDF UNIT 7 GAS, trang 1, mục 7.1."
+    "exp": "Khí khuếch tán và phân bố đều do chuyển động hỗn loạn của phân tử.",
+    "optionExp": [
+      "Sai. Khí không tách lớp như chất lỏng.",
+      "Sai. Khí tự khuếch tán mà không cần khuấy.",
+      "Đúng.",
+      "Sai. Mỗi khí đều chiếm toàn bộ bình, không phải một khí chiếm chỗ khí kia."
+    ],
+    "src": "PDF Hóa đại cương 1 – Bộ câu hỏi khó hơn (+30%), trang 36, Chương 7, câu 2."
   },
   {
-    "id": "g03",
-    "level": "Nhận biết",
+    "id": "c7_003",
+    "level": "Thông hiểu",
     "topic": "Thông số trạng thái",
-    "q": "Bốn thông số định lượng dùng để xác định trạng thái của một lượng khí là bộ nào?",
+    "q": "Theo phương trình PV = nRT, có bao nhiêu thông số độc lập để xác định hoàn toàn trạng thái của một lượng khí lí tưởng?",
     "opts": [
-      "Khối lượng, khối lượng riêng, màu sắc và áp suất",
-      "Số mol n, thể tích V, nhiệt độ T và áp suất P",
-      "Số hạt, khối lượng, diện tích và nhiệt độ",
-      "Thể tích, khối lượng riêng, vận tốc và áp suất"
+      "1",
+      "2",
+      "3",
+      "4"
     ],
-    "a": 1,
-    "exp": "Một lượng khí được xác định bằng bốn thông số: lượng khí (thường biểu diễn bằng số mol n), thể tích V, nhiệt độ T và áp suất P.",
-    "src": "PDF UNIT 7 GAS, trang 1, mục 7.1."
+    "a": 2,
+    "exp": "Có 4 thông số (n, V, T, P) nhưng liên kết bởi phương trình trạng thái, nên chỉ cần 3 thông số độc lập.",
+    "optionExp": [
+      "Sai. Một thông số không đủ xác định trạng thái.",
+      "Sai. Hai thông số thường chưa đủ.",
+      "Đúng.",
+      "Sai. Cả 4 đều liên hệ với nhau qua phương trình, nên chỉ 3 là độc lập."
+    ],
+    "src": "PDF Hóa đại cương 1 – Bộ câu hỏi khó hơn (+30%), trang 37, Chương 7, câu 3."
   },
   {
-    "id": "g04",
-    "level": "Nhận biết",
+    "id": "c7_004",
+    "level": "Vận dụng",
     "topic": "Đơn vị áp suất",
-    "q": "Theo bảng chuyển đổi trong tài liệu, 1 atm tương đương gần đúng với giá trị nào?",
+    "q": "Đổi 2,00 atm sang kPa (1 atm = 101,325 kPa). Giá trị gần đúng nhất là bao nhiêu?",
     "opts": [
-      "760 mmHg",
-      "101,325 mmHg",
-      "100 mmHg",
-      "1 013,25 mmHg"
+      "101,3 kPa",
+      "202,7 kPa",
+      "760 kPa",
+      "152,0 kPa"
     ],
-    "a": 0,
-    "exp": "Bảng đơn vị áp suất ghi 1 atm ≈ 760 mmHg; đồng thời 1 atm = 760 Torr và 101 325 Pa.",
-    "src": "PDF UNIT 7 GAS, trang 1, bảng đơn vị áp suất."
+    "a": 1,
+    "exp": "2,00 × 101,325 = 202,65 ≈ 202,7 kPa.",
+    "optionExp": [
+      "Sai. Đây là giá trị của 1 atm.",
+      "Đúng.",
+      "Sai. 760 là số mmHg của 1 atm, không phải kPa.",
+      "Sai. 152 không phải kết quả của phép đổi này."
+    ],
+    "src": "PDF Hóa đại cương 1 – Bộ câu hỏi khó hơn (+30%), trang 37, Chương 7, câu 4."
   },
   {
-    "id": "g05",
-    "level": "Thông hiểu",
+    "id": "c7_005",
+    "level": "Vận dụng",
     "topic": "Điều kiện tiêu chuẩn STP",
-    "q": "Theo quy ước STP được nêu trong tài liệu (IUPAC từ năm 1982), điều kiện tiêu chuẩn của chất khí là gì?",
+    "q": "Ở điều kiện STP (0 °C, 1 bar), thể tích mol của khí lí tưởng là bao nhiêu?",
     "opts": [
-      "0 °C và 1 atm",
-      "25 °C và 1 bar",
-      "0 °C (273,15 K) và 1 bar",
-      "100 °C và 1 atm"
+      "22,4 L/mol",
+      "22,71 L/mol",
+      "24,79 L/mol",
+      "24,47 L/mol"
     ],
-    "a": 2,
-    "exp": "Tài liệu ghi điều kiện tiêu chuẩn của chất khí là 0 °C = 273,15 K và áp suất 1 bar. Không nhầm với cách dùng 1 atm trong một số quy ước cũ.",
-    "src": "PDF UNIT 7 GAS, trang 2, mục 7.2."
+    "a": 1,
+    "exp": "V = RT/P = 0,08314 × 273,15 / 1 ≈ 22,71 L/mol.",
+    "optionExp": [
+      "Sai. 22,4 L/mol là giá trị ở 1 atm và 0 °C.",
+      "Đúng.",
+      "Sai. 24,79 L/mol là giá trị ở 25 °C và 1 bar.",
+      "Sai. 24,47 L/mol là giá trị ở 25 °C và 1 atm."
+    ],
+    "src": "PDF Hóa đại cương 1 – Bộ câu hỏi khó hơn (+30%), trang 37, Chương 7, câu 5."
   },
   {
-    "id": "g06",
-    "level": "Nhận biết",
+    "id": "c7_006",
+    "level": "Vận dụng",
     "topic": "Định luật Boyle",
-    "q": "Ở nhiệt độ và lượng khí không đổi, định luật Boyle mô tả mối quan hệ nào giữa thể tích và áp suất?",
+    "q": "Một bình chứa khí 2,00 L ở áp suất 1,00 atm, nhiệt độ không đổi. Nén đẳng nhiệt xuống còn 0,50 L, áp suất mới là bao nhiêu?",
     "opts": [
-      "V tỉ lệ thuận với P",
-      "V tỉ lệ nghịch với P",
-      "V tỉ lệ thuận với P²",
-      "V không phụ thuộc P"
+      "2,00 atm",
+      "4,00 atm",
+      "0,25 atm",
+      "1,00 atm"
     ],
     "a": 1,
-    "exp": "Định luật Boyle: V ∝ 1/P khi nhiệt độ và lượng khí được giữ không đổi. Vì vậy, áp suất tăng thì thể tích giảm theo tỉ lệ nghịch.",
-    "src": "PDF UNIT 7 GAS, trang 2, mục 7.2."
+    "exp": "P₁V₁ = P₂V₂ → P₂ = 1,00 × 2,00 / 0,50 = 4,00 atm.",
+    "optionExp": [
+      "Sai. Đây là phép nhân sai.",
+      "Đúng.",
+      "Sai. Áp suất phải tăng khi thể tích giảm.",
+      "Sai. Áp suất không đổi là trái với định luật Boyle."
+    ],
+    "src": "PDF Hóa đại cương 1 – Bộ câu hỏi khó hơn (+30%), trang 38, Chương 7, câu 6."
   },
   {
-    "id": "g07",
-    "level": "Nhận biết",
+    "id": "c7_007",
+    "level": "Vận dụng",
     "topic": "Định luật Charles",
-    "q": "Ở áp suất và lượng khí không đổi, định luật Charles cho biết thể tích khí phụ thuộc vào đại lượng nào?",
+    "q": "Khí có thể tích 3,00 L ở 27 °C, áp suất không đổi. Khi nhiệt độ tăng lên 127 °C, thể tích mới là bao nhiêu?",
     "opts": [
-      "Nhiệt độ tuyệt đối T theo tỉ lệ thuận",
-      "Nhiệt độ Celsius t theo tỉ lệ nghịch",
-      "Khối lượng mol M theo tỉ lệ thuận",
-      "Áp suất P theo tỉ lệ thuận"
+      "3,60 L",
+      "4,00 L",
+      "2,25 L",
+      "5,00 L"
     ],
-    "a": 0,
-    "exp": "Định luật Charles: V ∝ T. Trong các phương trình khí, T phải là nhiệt độ tuyệt đối tính bằng kelvin.",
-    "src": "PDF UNIT 7 GAS, trang 2, mục 7.2."
+    "a": 1,
+    "exp": "T₁ = 300 K, T₂ = 400 K; V₂ = 3,00 × 400/300 = 4,00 L.",
+    "optionExp": [
+      "Sai. Dùng nhiệt độ Celsius thay vì kelvin cho ra kết quả sai.",
+      "Đúng.",
+      "Sai. Thể tích phải tăng khi nhiệt độ tăng.",
+      "Sai. Phép tính tỉ lệ cho kết quả 4,00 L."
+    ],
+    "src": "PDF Hóa đại cương 1 – Bộ câu hỏi khó hơn (+30%), trang 38, Chương 7, câu 7."
   },
   {
-    "id": "g08",
-    "level": "Nhận biết",
+    "id": "c7_008",
+    "level": "Vận dụng",
     "topic": "Định luật Avogadro",
-    "q": "Ở cùng nhiệt độ và áp suất, định luật Avogadro mô tả mối quan hệ nào?",
+    "q": "Bình chứa 1,0 mol khí ở T và P không đổi, thể tích 22,4 L. Bơm thêm 0,5 mol khí vào, thể tích mới là bao nhiêu?",
     "opts": [
-      "V ∝ 1/n",
-      "V ∝ n",
-      "V ∝ n²",
-      "V không phụ thuộc n"
+      "22,4 L",
+      "33,6 L",
+      "11,2 L",
+      "44,8 L"
     ],
     "a": 1,
-    "exp": "Định luật Avogadro: V ∝ n. Ở nhiệt độ và áp suất không đổi, lượng khí (số mol) tăng thì thể tích tăng tương ứng.",
-    "src": "PDF UNIT 7 GAS, trang 2, mục 7.2."
-  },
-  {
-    "id": "g09",
-    "level": "Nhận biết",
-    "topic": "Phương trình khí lí tưởng",
-    "q": "Phương trình khí lí tưởng thu được khi kết hợp các định luật Boyle, Charles và Avogadro là phương trình nào?",
-    "opts": [
-      "P + V = nRT",
-      "PV = nRT",
-      "P/V = nRT",
-      "PV = RT/n"
+    "exp": "V ∝ n nên V = 22,4 × 1,5/1,0 = 33,6 L.",
+    "optionExp": [
+      "Sai. Thể tích không giữ nguyên khi số mol thay đổi.",
+      "Đúng.",
+      "Sai. Thể tích giảm là trái với định luật Avogadro.",
+      "Sai. Đây là phép nhân nhầm với số mol 2,0."
     ],
-    "a": 1,
-    "exp": "Kết hợp ba định luật khí, tài liệu thu được phương trình khí lí tưởng PV = nRT, trong đó R là hằng số khí lí tưởng.",
-    "src": "PDF UNIT 7 GAS, trang 2, mục 7.2."
+    "src": "PDF Hóa đại cương 1 – Bộ câu hỏi khó hơn (+30%), trang 39, Chương 7, câu 8."
   },
   {
-    "id": "g10",
+    "id": "c7_009",
     "level": "Thông hiểu",
-    "topic": "Hằng số khí R",
-    "q": "Khi áp suất tính bằng bar và thể tích tính bằng lít, giá trị R nào dưới đây phù hợp với các đơn vị trong phương trình PV = nRT?",
+    "topic": "Phương trình khí lí tưởng",
+    "q": "Đại lượng PV/(nT) đối với khí lí tưởng là hằng số, được gọi là gì?",
     "opts": [
-      "8,314 J·K⁻¹·mol⁻¹",
-      "0,082 L·atm·K⁻¹·mol⁻¹",
-      "0,08314 L·bar·K⁻¹·mol⁻¹",
-      "1,987 cal·K⁻¹·mol⁻¹"
+      "Hằng số Avogadro",
+      "Hằng số khí lí tưởng R",
+      "Hằng số Boltzmann",
+      "Hệ số nén Z"
+    ],
+    "a": 1,
+    "exp": "Hằng số R xuất hiện khi kết hợp ba định luật khí.",
+    "optionExp": [
+      "Sai. Hằng số Avogadro liên quan đến số hạt trong mol.",
+      "Đúng.",
+      "Sai. Hằng số Boltzmann liên quan đến năng lượng nhiệt của một hạt.",
+      "Sai. Z là tỉ số, không phải hằng số của khí lí tưởng."
+    ],
+    "src": "PDF Hóa đại cương 1 – Bộ câu hỏi khó hơn (+30%), trang 39, Chương 7, câu 9."
+  },
+  {
+    "id": "c7_010",
+    "level": "Vận dụng",
+    "topic": "Hằng số khí R",
+    "q": "Nếu V tính bằng m³ và n tính bằng mol, thì R = 8,314 J/(mol·K) và áp suất đơn vị nào được dùng trong phương trình?",
+    "opts": [
+      "atm",
+      "bar",
+      "Pa",
+      "mmHg"
     ],
     "a": 2,
-    "exp": "Tài liệu liệt kê R = 0,08314 L·bar·K⁻¹·mol⁻¹. Cần chọn R tương thích với đơn vị của P và V để phương trình nhất quán.",
-    "src": "PDF UNIT 7 GAS, trang 2, mục 7.2."
+    "exp": "J = N·m và Pa = N/m², nên P (Pa) × V (m³) = J, phù hợp với đơn vị của R.",
+    "optionExp": [
+      "Sai. atm không đi kèm với J/(mol·K) của R.",
+      "Sai. bar không phù hợp trực tiếp với hệ SI m³.",
+      "Đúng.",
+      "Sai. mmHg không đồng bộ với đơn vị SI của R."
+    ],
+    "src": "PDF Hóa đại cương 1 – Bộ câu hỏi khó hơn (+30%), trang 39, Chương 7, câu 10."
   },
   {
-    "id": "g11",
+    "id": "c7_011",
     "level": "Vận dụng",
     "topic": "Áp dụng PV = nRT",
-    "q": "Một bình 5,00 L chứa 2,00 mol khí lí tưởng ở 300 K. Tính áp suất của khí. Cho R = 0,08206 L·atm·K⁻¹·mol⁻¹.",
+    "q": "Bình 10,0 L chứa khí lí tưởng ở áp suất 2,00 atm, nhiệt độ 300 K. Số mol khí là bao nhiêu? (R = 0,08206 L·atm·K⁻¹·mol⁻¹)",
     "opts": [
-      "4,92 atm",
-      "9,85 atm",
-      "12,3 atm",
-      "24,6 atm"
-    ],
-    "a": 1,
-    "exp": "Áp dụng P = nRT/V = (2,00 × 0,08206 × 300)/5,00 = 9,8472 atm. Làm tròn 3 chữ số có nghĩa: P = 9,85 atm.",
-    "src": "Áp dụng phương trình PV = nRT trong PDF UNIT 7 GAS, trang 2, mục 7.2."
-  },
-  {
-    "id": "g12",
-    "level": "Thông hiểu",
-    "topic": "Phương trình khí tổng quát",
-    "q": "Khi lượng khí có thể thay đổi giữa trạng thái đầu và trạng thái cuối, biểu thức khí tổng quát nào được nêu trong tài liệu?",
-    "opts": [
-      "PᵢVᵢ/Tᵢ = P_fV_f/T_f trong mọi trường hợp",
-      "PᵢVᵢ/(nᵢTᵢ) = P_fV_f/(n_fT_f)",
-      "PᵢTᵢ/(nᵢVᵢ) = P_fT_f/(n_fV_f)",
-      "PᵢVᵢnᵢTᵢ = P_fV_fn_fT_f"
-    ],
-    "a": 1,
-    "exp": "Trang 3 trình bày phương trình khí tổng quát: PᵢVᵢ/(nᵢTᵢ) = P_fV_f/(n_fT_f). Nếu số mol không đổi thì có thể rút gọn thành PᵢVᵢ/Tᵢ = P_fV_f/T_f.",
-    "src": "PDF UNIT 7 GAS, trang 3, phần The general gas equation."
-  },
-  {
-    "id": "g13",
-    "level": "Thông hiểu",
-    "topic": "Khối lượng mol và khối lượng riêng",
-    "q": "Từ phương trình khí lí tưởng, biểu thức liên hệ áp suất P với khối lượng riêng D và khối lượng mol M là gì?",
-    "opts": [
-      "P = (D/M)RT",
-      "P = (M/D)RT",
-      "P = DRTM",
-      "P = RT/(DM)"
+      "0,81 mol",
+      "0,41 mol",
+      "1,63 mol",
+      "0,20 mol"
     ],
     "a": 0,
-    "exp": "Tài liệu viết PV = (m/M)RT. Vì D = m/V nên chia hai vế cho V thu được P = (D/M)RT.",
-    "src": "PDF UNIT 7 GAS, trang 3."
+    "exp": "n = PV/(RT) = (2,00 × 10,0)/(0,08206 × 300) = 20,0/24,618 ≈ 0,81 mol.",
+    "optionExp": [
+      "Đúng.",
+      "Sai. Phép tính đã quên nhân đôi áp suất.",
+      "Sai. Phép tính đảo tử và mẫu.",
+      "Sai. Chia cho 100 không có cơ sở."
+    ],
+    "src": "PDF Hóa đại cương 1 – Bộ câu hỏi khó hơn (+30%), trang 40, Chương 7, câu 11."
   },
   {
-    "id": "g14",
+    "id": "c7_012",
+    "level": "Vận dụng",
+    "topic": "Phương trình khí tổng quát",
+    "q": "Khí A ở P₁ = 2,00 atm, V₁ = 5,00 L, T₁ = 300 K, số mol n. Sau đó số mol tăng gấp đôi, P₂ = 4,00 atm, T₂ = 450 K. Thể tích V₂ là bao nhiêu?",
+    "opts": [
+      "2,50 L",
+      "5,00 L",
+      "7,50 L",
+      "10,0 L"
+    ],
+    "a": 2,
+    "exp": "P₁V₁/(nT₁) = P₂V₂/(n₂T₂) → 10/(300n) = 4V₂/(900n) → V₂ = 7,50 L.",
+    "optionExp": [
+      "Sai. Không tính đúng số mol gấp đôi.",
+      "Sai. Thể tích không giữ nguyên.",
+      "Đúng.",
+      "Sai. Số mol tăng nên thể tích không tăng gấp đôi như vậy."
+    ],
+    "src": "PDF Hóa đại cương 1 – Bộ câu hỏi khó hơn (+30%), trang 40, Chương 7, câu 12."
+  },
+  {
+    "id": "c7_013",
+    "level": "Vận dụng",
+    "topic": "Khối lượng mol và khối lượng riêng",
+    "q": "Khối lượng riêng của CO₂ ở 1,00 atm và 27 °C là bao nhiêu? (M = 44,01 g/mol; R = 0,08206 L·atm·K⁻¹·mol⁻¹)",
+    "opts": [
+      "1,79 g/L",
+      "0,89 g/L",
+      "3,58 g/L",
+      "1,23 g/L"
+    ],
+    "a": 0,
+    "exp": "D = PM/(RT) = (1,00 × 44,01)/(0,08206 × 300) ≈ 1,79 g/L.",
+    "optionExp": [
+      "Đúng.",
+      "Sai. Giá trị này đúng với nhiệt độ cao hơn gần gấp đôi.",
+      "Sai. Đây là giá trị gấp đôi khối lượng riêng đúng.",
+      "Sai. Phép tính sai ở mẫu số."
+    ],
+    "src": "PDF Hóa đại cương 1 – Bộ câu hỏi khó hơn (+30%), trang 40, Chương 7, câu 13."
+  },
+  {
+    "id": "c7_014",
     "level": "Vận dụng",
     "topic": "Tính khối lượng riêng khí",
     "q": "Tính khối lượng riêng của O₂ ở 25 °C và 0,987 bar. Cho M(O₂) = 32,00 g/mol và R = 0,08314 L·bar·K⁻¹·mol⁻¹.",
@@ -336,59 +414,83 @@ const QUESTIONS = [
       "3,82 g/L"
     ],
     "a": 1,
-    "exp": "Dùng D = PM/(RT), với T = 25 + 273,15 = 298,15 K. D = (0,987 × 32,00)/(0,08314 × 298,15) = 1,274 g/L ≈ 1,27 g/L.",
-    "src": "Công thức P = (D/M)RT trong PDF UNIT 7 GAS, trang 3; bài tập EX6."
-  },
-  {
-    "id": "g15",
-    "level": "Nhận biết",
-    "topic": "Hỗn hợp khí và định luật Dalton",
-    "q": "Theo định luật Dalton, áp suất toàn phần của hỗn hợp các khí không phản ứng bằng đại lượng nào?",
-    "opts": [
-      "Tích các áp suất riêng phần",
-      "Tổng các áp suất riêng phần",
-      "Hiệu giữa áp suất lớn nhất và nhỏ nhất",
-      "Áp suất riêng phần của khí có số mol lớn nhất"
+    "exp": "D = PM/(RT) = (0,987 × 32,00)/(0,08314 × 298,15) ≈ 1,27 g/L.",
+    "optionExp": [
+      "Sai. Giá trị này gần gấp đôi phép tính sai khi quên đổi nhiệt độ sang kelvin.",
+      "Đúng.",
+      "Sai. Đây là giá trị gấp đôi, do nhầm mol.",
+      "Sai. Giá trị này không phù hợp với điều kiện đề bài."
     ],
-    "a": 1,
-    "exp": "Định luật Dalton được viết Ptotal = PA + PB + PC + …, tức áp suất toàn phần bằng tổng áp suất riêng phần của từng khí.",
-    "src": "PDF UNIT 7 GAS, trang 4, mục 7.3."
+    "src": "PDF Hóa đại cương 1 – Bộ câu hỏi khó hơn (+30%), trang 41, Chương 7, câu 14."
   },
   {
-    "id": "g16",
+    "id": "c7_015",
     "level": "Thông hiểu",
-    "topic": "Phần mol",
-    "q": "Biểu thức nào mô tả đúng phần mol xA của khí A trong hỗn hợp?",
+    "topic": "Hỗn hợp khí và định luật Dalton",
+    "q": "Trong bình chứa O₂ với áp suất riêng 1,00 atm và N₂ với áp suất riêng 0,60 atm, áp suất toàn phần là bao nhiêu?",
     "opts": [
-      "xA = ntotal/nA = Ptotal/PA",
-      "xA = nA/ntotal = PA/Ptotal",
-      "xA = nA × ntotal = PA × Ptotal",
-      "xA = Ptotal − PA"
+      "0,60 atm",
+      "0,40 atm",
+      "1,60 atm",
+      "0,60 × 1,00 = 0,60 atm"
     ],
-    "a": 1,
-    "exp": "Tài liệu cho xA = nA/ntotal = PA/Ptotal = VA/Vtotal. Tổng phần mol của tất cả khí trong hỗn hợp bằng 1.",
-    "src": "PDF UNIT 7 GAS, trang 4, mục 7.3."
+    "a": 2,
+    "exp": "Theo Dalton, P = P_O₂ + P_N₂ = 1,00 + 0,60 = 1,60 atm.",
+    "optionExp": [
+      "Sai. Chỉ lấy một áp suất riêng.",
+      "Sai. Đây là hiệu, không phải tổng.",
+      "Đúng.",
+      "Sai. Dùng phép nhân thay vì phép cộng là không đúng với định luật Dalton."
+    ],
+    "src": "PDF Hóa đại cương 1 – Bộ câu hỏi khó hơn (+30%), trang 41, Chương 7, câu 15."
   },
   {
-    "id": "g17",
+    "id": "c7_016",
+    "level": "Vận dụng",
+    "topic": "Phần mol",
+    "q": "Hỗn hợp khí có 25% thể tích CH₄ và 75% thể tích N₂ ở tổng áp suất 2,00 atm. Phần mol của CH₄ và áp suất riêng của CH₄ là bao nhiêu?",
+    "opts": [
+      "0,25 và 0,50 atm",
+      "0,75 và 1,50 atm",
+      "0,25 và 2,00 atm",
+      "0,50 và 1,00 atm"
+    ],
+    "a": 0,
+    "exp": "Theo định luật Avogadro, phần mol bằng phần thể tích: x = 0,25; P = 0,25 × 2,00 = 0,50 atm.",
+    "optionExp": [
+      "Đúng.",
+      "Sai. Đây là phần mol của N₂ và áp suất tương ứng.",
+      "Sai. Áp suất riêng không bằng áp suất toàn phần.",
+      "Sai. Phần mol 0,50 không khớp với tỉ lệ thể tích."
+    ],
+    "src": "PDF Hóa đại cương 1 – Bộ câu hỏi khó hơn (+30%), trang 42, Chương 7, câu 16."
+  },
+  {
+    "id": "c7_017",
     "level": "Vận dụng",
     "topic": "Áp suất riêng phần",
-    "q": "Một hỗn hợp có 0,50 mol khí A và 1,50 mol khí B. Nếu áp suất toàn phần là 4,00 bar, áp suất riêng phần của A bằng bao nhiêu?",
+    "q": "Hỗn hợp chứa 0,50 mol khí A, 1,50 mol khí B và 2,00 mol khí C. Áp suất toàn phần là 6,00 bar. Áp suất riêng của A là bao nhiêu?",
     "opts": [
       "0,50 bar",
+      "0,75 bar",
       "1,00 bar",
-      "2,00 bar",
-      "3,00 bar"
+      "1,50 bar"
     ],
     "a": 1,
-    "exp": "Phần mol của A: xA = 0,50/(0,50 + 1,50) = 0,25. Áp suất riêng phần PA = xA × Ptotal = 0,25 × 4,00 = 1,00 bar.",
-    "src": "Áp dụng định luật Dalton và phần mol trong PDF UNIT 7 GAS, trang 4, mục 7.3."
+    "exp": "x_A = 0,50/4,00 = 0,125; P_A = 0,125 × 6,00 = 0,75 bar.",
+    "optionExp": [
+      "Sai. Đây là số mol của A, không phải áp suất riêng.",
+      "Đúng.",
+      "Sai. Phép tính dùng tổng mol sai (3,00 thay vì 4,00).",
+      "Sai. Đây là áp suất riêng của B gần đúng với cách tính sai."
+    ],
+    "src": "PDF Hóa đại cương 1 – Bộ câu hỏi khó hơn (+30%), trang 42, Chương 7, câu 17."
   },
   {
-    "id": "g18",
+    "id": "c7_018",
     "level": "Nhận biết",
     "topic": "Thuyết động học phân tử",
-    "q": "Theo thuyết động học phân tử trong tài liệu, trong mô hình đơn giản, các phân tử khí có thể được xem là gì?",
+    "q": "Theo mô hình khí lí tưởng đơn giản, các phân tử khí được coi là gì?",
     "opts": [
       "Các quả cầu lớn chiếm gần hết thể tích bình",
       "Các điểm có khối lượng nhưng không có thể tích",
@@ -396,89 +498,125 @@ const QUESTIONS = [
       "Các hạt có thể tích lớn hơn khoảng cách giữa chúng"
     ],
     "a": 1,
-    "exp": "Vì các phân tử khí ở rất xa nhau và kích thước rất nhỏ, tài liệu cho phép xem chúng như các điểm có khối lượng (point mass) nhưng không có thể tích.",
-    "src": "PDF UNIT 7 GAS, trang 5, mục 7.4."
+    "exp": "Mô hình bỏ qua kích thước phân tử vì chúng rất nhỏ so với khoảng cách.",
+    "optionExp": [
+      "Sai. Đây là mô tả của khí thực ở áp suất cao.",
+      "Đúng.",
+      "Sai. Phân tử khí chuyển động hỗn loạn không ngừng.",
+      "Sai. Trong khí lí tưởng, thể tích phân tử rất nhỏ so với khoảng cách."
+    ],
+    "src": "PDF Hóa đại cương 1 – Bộ câu hỏi khó hơn (+30%), trang 42, Chương 7, câu 18."
   },
   {
-    "id": "g19",
+    "id": "c7_019",
     "level": "Thông hiểu",
     "topic": "Va chạm phân tử khí",
-    "q": "Theo mô tả của thuyết động học phân tử, khi nào một phân tử khí tương tác với phân tử khác hoặc với thành bình?",
+    "q": "Theo thuyết động học phân tử, khi nào một phân tử khí tương tác với phân tử khác hoặc với thành bình?",
     "opts": [
       "Liên tục trong suốt thời gian chuyển động",
-      "Chỉ khi xảy ra va chạm",
+      "Chỉ khi xảy ra va chạm, vì thời gian va chạm rất ngắn so với thời gian tự do giữa các va chạm",
       "Chỉ khi nhiệt độ giảm xuống 0 K",
-      "Chỉ khi phân tử chuyển động cùng hướng"
+      "Chỉ khi các phân tử chuyển động cùng hướng"
     ],
     "a": 1,
-    "exp": "Tài liệu cho biết tương tác xảy ra khi phân tử va chạm với phân tử khác hoặc thành bình. Thời gian va chạm rất nhỏ so với thời gian giữa các va chạm, nên phần lớn thời gian không có lực tương tác giữa các phân tử.",
-    "src": "PDF UNIT 7 GAS, trang 5, mục 7.4."
+    "exp": "Tương tác chỉ xảy ra khi va chạm, phần lớn thời gian phân tử bay tự do.",
+    "optionExp": [
+      "Sai. Khí lí tưởng không có tương tác liên tục.",
+      "Đúng.",
+      "Sai. Không liên quan đến nhiệt độ 0 K.",
+      "Sai. Hướng chuyển động không quyết định tương tác."
+    ],
+    "src": "PDF Hóa đại cương 1 – Bộ câu hỏi khó hơn (+30%), trang 43, Chương 7, câu 19."
   },
   {
-    "id": "g20",
-    "level": "Nhận biết",
+    "id": "c7_020",
+    "level": "Thông hiểu",
     "topic": "Phân bố tốc độ phân tử",
-    "q": "Theo tài liệu, thứ tự tăng dần của ba tốc độ phân tử khí là gì?",
+    "q": "Ở cùng nhiệt độ, tốc độ đặc trưng nào của phân tử khí là lớn nhất?",
     "opts": [
-      "uᵣₘₛ < uₐᵥ < uₘ",
-      "uₘ < uₐᵥ < uᵣₘₛ",
-      "uₐᵥ < uₘ < uᵣₘₛ",
-      "uₘ = uₐᵥ = uᵣₘₛ"
+      "Tốc độ có tỉ lệ phân tử cao nhất (u_m)",
+      "Tốc độ trung bình (u_av)",
+      "Tốc độ trung bình phương (u_rms)",
+      "Ba tốc độ bằng nhau"
     ],
-    "a": 1,
-    "exp": "Tài liệu trang 6 nêu trực tiếp: um < uav < urms. Trong đó um là tốc độ có tỉ lệ phân tử cao nhất, uav là tốc độ trung bình, urms là tốc độ trung bình phương.",
-    "src": "PDF UNIT 7 GAS, trang 5–6, mục 7.4."
+    "a": 2,
+    "exp": "Theo thứ tự tài liệu, u_m < u_av < u_rms, nên u_rms lớn nhất.",
+    "optionExp": [
+      "Sai. u_m là giá trị nhỏ nhất trong ba tốc độ.",
+      "Sai. u_av đứng giữa.",
+      "Đúng.",
+      "Sai. Ba tốc độ khác nhau do cách lấy trung bình khác nhau."
+    ],
+    "src": "PDF Hóa đại cương 1 – Bộ câu hỏi khó hơn (+30%), trang 43, Chương 7, câu 20."
   },
   {
-    "id": "g21",
-    "level": "Thông hiểu",
+    "id": "c7_021",
+    "level": "Vận dụng",
     "topic": "Tốc độ trung bình phương",
-    "q": "Biểu thức tính tốc độ trung bình phương urms của khí lí tưởng là gì? (M là khối lượng mol theo kg/mol khi dùng đơn vị SI.)",
+    "q": "Tính tốc độ trung bình phương của O₂ ở 300 K. Cho M = 0,032 kg/mol và R = 8,314 J/(mol·K).",
     "opts": [
-      "uᵣₘₛ = √(RT/M)",
-      "uᵣₘₛ = √(3RT/M)",
-      "uᵣₘₛ = 3RT/M",
-      "uᵣₘₛ = √(M/3RT)"
+      "240 m/s",
+      "483 m/s",
+      "966 m/s",
+      "1,45 × 10³ m/s"
     ],
     "a": 1,
-    "exp": "Công thức trên trang 6 là urms = √(3RT/M). Công thức cho thấy urms tăng theo căn bậc hai của nhiệt độ tuyệt đối và giảm khi khối lượng mol tăng.",
-    "src": "PDF UNIT 7 GAS, trang 6, mục 7.4."
+    "exp": "u_rms = √(3RT/M) = √(3 × 8,314 × 300 / 0,032) ≈ 483 m/s.",
+    "optionExp": [
+      "Sai. Giá trị này gần nửa kết quả đúng, do quên một yếu tố.",
+      "Đúng.",
+      "Sai. Gấp đôi kết quả đúng, thường do nhầm căn bậc hai.",
+      "Sai. Giá trị này quá lớn so với kết quả đúng."
+    ],
+    "src": "PDF Hóa đại cương 1 – Bộ câu hỏi khó hơn (+30%), trang 44, Chương 7, câu 21."
   },
   {
-    "id": "g22",
-    "level": "Thông hiểu",
+    "id": "c7_022",
+    "level": "Vận dụng",
     "topic": "Ảnh hưởng khối lượng mol",
-    "q": "Ở cùng một nhiệt độ, hai khí H₂ và Cl₂ có tốc độ trung bình phương khác nhau chủ yếu do đặc điểm nào?",
+    "q": "Ở cùng nhiệt độ, tỉ lệ u_rms(H₂)/u_rms(Cl₂) xấp xỉ bằng bao nhiêu? (M(H₂) = 2,016; M(Cl₂) = 70,90)",
     "opts": [
-      "H₂ có khối lượng mol nhỏ hơn nên urms lớn hơn",
-      "Cl₂ có khối lượng mol lớn hơn nên urms lớn hơn",
-      "H₂ có nhiều nguyên tử hơn nên urms nhỏ hơn",
-      "Tốc độ trung bình phương không phụ thuộc khối lượng mol"
+      "5,93",
+      "0,169",
+      "35,2",
+      "2,42"
     ],
     "a": 0,
-    "exp": "Từ urms = √(3RT/M), ở cùng T thì urms tỉ lệ nghịch với căn bậc hai của M. H₂ nhẹ hơn nhiều so với Cl₂ nên H₂ có urms lớn hơn.",
-    "src": "PDF UNIT 7 GAS, trang 6, mục 7.4; đồ thị phân bố tốc độ."
+    "exp": "Tỉ lệ = √(M(Cl₂)/M(H₂)) = √(70,90/2,016) ≈ 5,93.",
+    "optionExp": [
+      "Đúng.",
+      "Sai. Đây là nghịch đảo của kết quả đúng.",
+      "Sai. Đây là tỉ lệ khối lượng mol, chưa lấy căn.",
+      "Sai. Giá trị này không tương ứng với căn bậc hai của tỉ lệ."
+    ],
+    "src": "PDF Hóa đại cương 1 – Bộ câu hỏi khó hơn (+30%), trang 44, Chương 7, câu 22."
   },
   {
-    "id": "g23",
+    "id": "c7_023",
     "level": "Vận dụng",
     "topic": "Đồ thị Maxwell",
-    "q": "Một mẫu khí được làm lạnh, các phân tử vẫn giữ nguyên bản chất hoá học. Theo đồ thị phân bố tốc độ Maxwell ở trang 7, đường cong phân bố sẽ thay đổi theo xu hướng nào?",
+    "q": "Khi nhiệt độ mẫu khí tăng, tỉ lệ phân tử có tốc độ rất cao thay đổi như thế nào?",
     "opts": [
-      "Đỉnh thấp hơn và dịch sang phải",
-      "Đỉnh cao hơn, hẹp hơn và dịch sang trái",
-      "Đỉnh giữ nguyên, chỉ kéo dài sang phải",
-      "Đường cong phẳng hoàn toàn"
+      "Giảm, vì đường cong dịch sang trái",
+      "Tăng, vì đường cong dịch sang phải và trải rộng hơn",
+      "Không đổi, vì phân bố tốc độ không phụ thuộc nhiệt độ",
+      "Giảm, vì các phân tử đều có cùng tốc độ"
     ],
     "a": 1,
-    "exp": "Khi nhiệt độ giảm, tốc độ đặc trưng của các phân tử giảm và phân bố tập trung hơn quanh vùng tốc độ thấp: đường cong cao hơn, hẹp hơn và dịch sang trái. Điều này tương ứng với đường nét đứt trong sơ đồ ở trang 7.",
-    "src": "PDF UNIT 7 GAS, trang 7, hình EX14 về phân bố tốc độ CH₄ khi làm lạnh."
+    "exp": "Khi nhiệt độ tăng, phân bố dịch sang phải và rộng ra, nên tỉ lệ phân tử tốc độ cao tăng.",
+    "optionExp": [
+      "Sai. Đây là hiện tượng khi nhiệt độ giảm.",
+      "Đúng.",
+      "Sai. Phân bố tốc độ phụ thuộc nhiệt độ.",
+      "Sai. Các phân tử có phân bố tốc độ, không đồng nhất."
+    ],
+    "src": "PDF Hóa đại cương 1 – Bộ câu hỏi khó hơn (+30%), trang 44, Chương 7, câu 23."
   },
   {
-    "id": "g24",
-    "level": "Nhận biết",
+    "id": "c7_024",
+    "level": "Thông hiểu",
     "topic": "Định luật Graham",
-    "q": "Định luật Graham trong tài liệu dùng để mô tả định lượng hiện tượng nào?",
+    "q": "Định luật Graham được dùng để mô tả định lượng hiện tượng nào?",
     "opts": [
       "Sự khuếch tán của mọi khí trong mọi điều kiện",
       "Sự thoát khí qua một lỗ rất nhỏ (effusion)",
@@ -486,74 +624,104 @@ const QUESTIONS = [
       "Sự nén khí trong bình kín"
     ],
     "a": 1,
-    "exp": "Định luật Graham được giới thiệu cho sự thoát khí qua lỗ nhỏ (effusion). Tài liệu lưu ý không dùng định luật này để định lượng sự khuếch tán vì các phân tử có thể khuếch tán ngược dòng.",
-    "src": "PDF UNIT 7 GAS, trang 7–8, mục 7.5."
+    "exp": "Graham áp dụng cho effusion qua lỗ nhỏ; khuếch tán có thể diễn ra ngược dòng nên không được định lượng chính xác bằng Graham.",
+    "optionExp": [
+      "Sai. Graham không áp dụng trong mọi điều kiện khuếch tán.",
+      "Đúng.",
+      "Sai. Đây là hiện tượng hoá lỏng, không liên quan.",
+      "Sai. Nén khí không phải nội dung của định luật Graham."
+    ],
+    "src": "PDF Hóa đại cương 1 – Bộ câu hỏi khó hơn (+30%), trang 45, Chương 7, câu 24."
   },
   {
-    "id": "g25",
+    "id": "c7_025",
     "level": "Thông hiểu",
     "topic": "Tỷ lệ tốc độ thoát khí",
-    "q": "Theo định luật Graham, tỷ lệ tốc độ thoát khí của A so với B được biểu diễn bằng công thức nào?",
+    "q": "Tốc độ thoát khí A so với B qua cùng một lỗ nhỏ được biểu diễn theo định luật Graham như thế nào?",
     "opts": [
-      "rA/rB = √(MA/MB)",
-      "rA/rB = MB/MA",
-      "rA/rB = √(MB/MA)",
-      "rA/rB = MA × MB"
+      "r_A/r_B = √(M_A/M_B)",
+      "r_A/r_B = M_B/M_A",
+      "r_A/r_B = √(M_B/M_A)",
+      "r_A/r_B = M_A × M_B"
     ],
     "a": 2,
-    "exp": "Công thức trong tài liệu: rate A/rate B = rA/rB = √(MB/MA). Tốc độ thoát khí tỉ lệ nghịch với căn bậc hai của khối lượng mol.",
-    "src": "PDF UNIT 7 GAS, trang 8, mục 7.5."
+    "exp": "Tốc độ thoát tỉ lệ nghịch căn bậc hai khối lượng mol: r_A/r_B = √(M_B/M_A).",
+    "optionExp": [
+      "Sai. Tỉ lệ ngược lại với tỉ lệ đúng.",
+      "Sai. Không có căn bậc hai.",
+      "Đúng.",
+      "Sai. Nhân khối lượng mol không đúng."
+    ],
+    "src": "PDF Hóa đại cương 1 – Bộ câu hỏi khó hơn (+30%), trang 45, Chương 7, câu 25."
   },
   {
-    "id": "g26",
+    "id": "c7_026",
     "level": "Vận dụng",
     "topic": "Bài tập định luật Graham",
-    "q": "So sánh tốc độ thoát khí H₂ và N₂ qua cùng một lỗ nhỏ trong cùng điều kiện. Cho M(H₂) = 2,016 g/mol và M(N₂) = 28,014 g/mol. Tỷ lệ rH₂/rN₂ xấp xỉ bằng bao nhiêu?",
+    "q": "Khí A thoát qua lỗ nhỏ nhanh gấp 1,50 lần khí B trong cùng điều kiện. Biết M(B) = 40,0 g/mol. Khối lượng mol M(A) là bao nhiêu?",
     "opts": [
-      "0,072",
-      "1,87",
-      "3,73",
-      "13,9"
+      "60,0 g/mol",
+      "26,7 g/mol",
+      "17,8 g/mol",
+      "9,00 g/mol"
     ],
     "a": 2,
-    "exp": "Theo Graham: rH₂/rN₂ = √(M(N₂)/M(H₂)) = √(28,014/2,016) ≈ 3,73. Vì H₂ nhẹ hơn nên thoát khí nhanh hơn N₂.",
-    "src": "Áp dụng định luật Graham trong PDF UNIT 7 GAS, trang 8, mục 7.5."
+    "exp": "r_A/r_B = 1,50 = √(M_B/M_A) → M_A = 40,0/1,50² ≈ 17,8 g/mol.",
+    "optionExp": [
+      "Sai. Đây là kết quả khi nhầm tỉ lệ thuận.",
+      "Sai. Đây là kết quả khi chỉ chia cho 1,50.",
+      "Đúng.",
+      "Sai. Giá trị này quá nhỏ so với phép tính đúng."
+    ],
+    "src": "PDF Hóa đại cương 1 – Bộ câu hỏi khó hơn (+30%), trang 45, Chương 7, câu 26."
   },
   {
-    "id": "g27",
-    "level": "Nhận biết",
+    "id": "c7_027",
+    "level": "Vận dụng",
     "topic": "Khí thực và hệ số nén",
-    "q": "Hệ số nén Z được định nghĩa trong tài liệu bằng biểu thức nào? Giá trị của Z đối với khí lí tưởng là bao nhiêu?",
+    "q": "Một mol khí thực ở điều kiện nhất định có Z = 0,85. Điều này nói lên điều gì?",
     "opts": [
-      "Z = nRT/PV; khí lí tưởng Z = 0",
-      "Z = PV/nRT; khí lí tưởng Z = 1",
-      "Z = PV/nRT; khí lí tưởng Z = 0",
-      "Z = P/nRTV; khí lí tưởng Z = 1"
+      "Khí có thể tích lớn hơn khí lí tưởng do lực đẩy chiếm ưu thế",
+      "Khí có thể tích nhỏ hơn khí lí tưởng do lực hút giữa các phân tử chiếm ưu thế",
+      "Khí hoàn toàn tuân theo mô hình khí lí tưởng",
+      "Khí không có tương tác giữa các phân tử"
     ],
     "a": 1,
-    "exp": "Tài liệu định nghĩa hệ số nén là PV/nRT. Đối với khí lí tưởng, giá trị này bằng 1; đối với khí thực, giá trị có thể khác 1.",
-    "src": "PDF UNIT 7 GAS, trang 9, mục 7.6."
+    "exp": "Z = PV/(nRT) < 1 cho thấy thể tích thực nhỏ hơn dự đoán của khí lí tưởng, do lực hút.",
+    "optionExp": [
+      "Sai. Z > 1 mới cho thấy thể tích lớn hơn do đẩy/kích thước phân tử.",
+      "Đúng.",
+      "Sai. Z = 1 mới là khí lí tưởng, nhưng Z = 0,85 khác 1.",
+      "Sai. Z lệch khỏi 1 chính vì có tương tác giữa các phân tử."
+    ],
+    "src": "PDF Hóa đại cương 1 – Bộ câu hỏi khó hơn (+30%), trang 46, Chương 7, câu 27."
   },
   {
-    "id": "g28",
+    "id": "c7_028",
     "level": "Thông hiểu",
     "topic": "Nguyên nhân khí thực",
-    "q": "Hai nguyên nhân chính khiến khí thực lệch khỏi mô hình khí lí tưởng theo tài liệu là gì?",
+    "q": "Ở áp suất rất cao, yếu tố nào trong hai nguyên nhân khiến khí thực lệch khỏi khí lí tưởng đóng vai trò lớn hơn?",
     "opts": [
-      "Phân tử có tương tác với nhau và bản thân phân tử có thể tích",
-      "Phân tử không chuyển động và không có khối lượng",
-      "Áp suất luôn bằng 1 bar và nhiệt độ luôn bằng 0 °C",
-      "Các phân tử luôn cách đều nhau và không va chạm"
+      "Lực tương tác giữa các phân tử, vì các phân tử lúc này ở rất xa nhau",
+      "Thể tích riêng của phân tử, vì các phân tử bị ép gần nhau và thể tích thực của chúng không thể bỏ qua",
+      "Không có yếu tố nào, vì áp suất không ảnh hưởng đến khí thực",
+      "Khối lượng phân tử, vì khối lượng không đổi khi nén"
     ],
-    "a": 0,
-    "exp": "Tài liệu trang 9 nêu hai nguyên nhân: (1) phân tử khí thực có lực tương tác với nhau; (2) phân tử có thể tích riêng, nên thể tích khí không thể giảm về 0 khi tăng áp suất và giảm nhiệt độ.",
-    "src": "PDF UNIT 7 GAS, trang 9, mục 7.6."
+    "a": 1,
+    "exp": "Khi ép khí, khoảng cách giảm nên thể tích riêng của phân tử trở nên quan trọng.",
+    "optionExp": [
+      "Sai. Ở áp suất cao các phân tử ở gần nhau, không phải rất xa.",
+      "Đúng.",
+      "Sai. Áp suất ảnh hưởng mạnh đến khí thực.",
+      "Sai. Khối lượng không thay đổi khi nén nên không phải nguyên nhân."
+    ],
+    "src": "PDF Hóa đại cương 1 – Bộ câu hỏi khó hơn (+30%), trang 46, Chương 7, câu 28."
   },
   {
-    "id": "g29",
+    "id": "c7_029",
     "level": "Thông hiểu",
     "topic": "Điều kiện khí lí tưởng",
-    "q": "Theo kết luận của tài liệu, khí biểu hiện gần đúng như khí lí tưởng nhất trong điều kiện nào?",
+    "q": "Khí biểu hiện gần đúng như khí lí tưởng nhất trong điều kiện nào?",
     "opts": [
       "Nhiệt độ thấp và áp suất cao",
       "Nhiệt độ cao và áp suất thấp",
@@ -561,14 +729,20 @@ const QUESTIONS = [
       "Nhiệt độ cao và áp suất cao"
     ],
     "a": 1,
-    "exp": "Trang 10 kết luận khí biểu hiện như khí lí tưởng khi ở nhiệt độ khá cao và áp suất khá thấp. Ở áp suất cao hoặc nhiệt độ thấp, sai lệch so với mô hình khí lí tưởng tăng lên.",
-    "src": "PDF UNIT 7 GAS, trang 9–10, mục 7.6."
+    "exp": "Ở nhiệt độ cao, động năng lớn làm lực tương tác ít ảnh hưởng; ở áp suất thấp, phân tử xa nhau nên thể tích riêng không đáng kể.",
+    "optionExp": [
+      "Sai. Nhiệt độ thấp và áp suất cao làm sai lệch tăng.",
+      "Đúng.",
+      "Sai. Nhiệt độ thấp làm tương tác mạnh hơn, khí lệch khỏi lí tưởng.",
+      "Sai. Áp suất cao làm thể tích riêng ảnh hưởng lớn."
+    ],
+    "src": "PDF Hóa đại cương 1 – Bộ câu hỏi khó hơn (+30%), trang 47, Chương 7, câu 29."
   },
   {
-    "id": "g30",
-    "level": "Vận dụng",
+    "id": "c7_030",
+    "level": "Vận dụng cao",
     "topic": "Phương trình van der Waals",
-    "q": "Dùng phương trình van der Waals để tính áp suất của 1,00 mol Cl₂ trong bình 2,00 L ở 273 K. Cho a = 6,34 bar·L²·mol⁻², b = 0,0542 L·mol⁻¹ và R = 0,08314 L·bar·K⁻¹·mol⁻¹. Kết quả gần nhất là bao nhiêu?",
+    "q": "Dùng phương trình van der Waals để tính áp suất của 1,00 mol Cl₂ trong bình 2,00 L ở 273 K. Cho a = 6,34 bar·L²·mol⁻², b = 0,0542 L·mol⁻¹, R = 0,08314 L·bar·K⁻¹·mol⁻¹. Kết quả gần nhất là bao nhiêu?",
     "opts": [
       "8,49 bar",
       "10,08 bar",
@@ -576,8 +750,14 @@ const QUESTIONS = [
       "22,68 bar"
     ],
     "a": 1,
-    "exp": "Phương trình: (P + n²a/V²)(V − nb) = nRT. Suy ra P = nRT/(V − nb) − n²a/V². Thay số: P = (1,00×0,08314×273)/(2,00−1,00×0,0542) − (1,00²×6,34)/(2,00²) ≈ 10,08 bar.",
-    "src": "PDF UNIT 7 GAS, trang 10, phương trình van der Waals và bài tập EX15."
+    "exp": "P = nRT/(V − nb) − n²a/V² = 22,70/1,9458 − 6,34/4,00 ≈ 11,66 − 1,585 ≈ 10,08 bar.",
+    "optionExp": [
+      "Sai. Giá trị này có được khi trừ quá nhiều hiệu chỉnh lực hút.",
+      "Đúng.",
+      "Sai. 11,66 là kết quả khi bỏ qua hiệu chỉnh lực hút a.",
+      "Sai. Giá trị này có được khi cộng thay vì trừ hiệu chỉnh."
+    ],
+    "src": "PDF Hóa đại cương 1 – Bộ câu hỏi khó hơn (+30%), trang 47, Chương 7, câu 30."
   }
 ];
 let order = [];
@@ -610,7 +790,7 @@ function render() {
   $('topic').textContent = item.topic;
   $('question').textContent = item.q;
   $('levelTag').textContent = item.level;
-  $('levelTag').className = 'tag' + (item.level === 'Thông hiểu' ? ' level-1' : item.level === 'Vận dụng' ? ' level-2' : '');
+  $('levelTag').className = 'tag' + (item.level === 'Thông hiểu' ? ' level-1' : (item.level === 'Vận dụng' || item.level === 'Vận dụng cao') ? ' level-2' : '');
   $('options').innerHTML = '';
   item.opts.forEach((opt, i) => {
     const button = document.createElement('button');
@@ -645,9 +825,8 @@ function escapeHtml(value) {
 }
 
 function buildOptionReview(item, selectedIndex) {
-  const correctText = item.opts[item.a];
   return '<div class="option-review" aria-label="Giải thích cả bốn đáp án"><h4>Giải thích cả 4 phương án</h4>' +
-    '<p class="review-intro">Đối chiếu từng lựa chọn để thấy vì sao đáp án đúng phù hợp và các phương án còn lại chưa phù hợp.</p>' +
+    '<p class="review-intro">Phần giải thích riêng cho từng lựa chọn được lấy từ bộ câu hỏi khó hơn trong PDF.</p>' +
     item.opts.map((option, i) => {
       const correct = i === item.a;
       const chosen = i === selectedIndex;
@@ -656,11 +835,10 @@ function buildOptionReview(item, selectedIndex) {
       else if (chosen && !correct) status = 'BẠN CHỌN · CHƯA CHÍNH XÁC';
       else if (correct) status = 'ĐÁP ÁN ĐÚNG';
       else status = 'PHƯƠNG ÁN CHƯA ĐÚNG';
+      const specific = Array.isArray(item.optionExp) ? (item.optionExp[i] || '') : '';
       const reason = correct
-        ? 'Vì sao đúng: ' + item.exp
-        : 'Vì sao không chọn: phương án này nêu “' + option +
-          '”, nhưng nội dung cần phù hợp với câu hỏi “' + item.q +
-          '”. Đáp án phù hợp là “' + correctText + '”. ' + item.exp;
+        ? 'Vì sao đúng: ' + item.exp + (specific && !/^Đúng\.?$/i.test(specific) ? ' ' + specific : '')
+        : 'Vì sao không chọn: ' + (specific || ('Đáp án phù hợp là “' + item.opts[item.a] + '”.'));
       return '<div class="option-explain ' + (correct ? 'is-correct' : 'is-wrong') +
         (chosen ? ' is-selected' : '') + '">' +
         '<span class="option-mark">' + LETTERS[i] + '.</span><p><strong>' + status + '</strong><br>' +

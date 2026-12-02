@@ -59,6 +59,15 @@ a:focus-visible,button:focus-visible{outline:3px solid #f1b94b;outline-offset:3p
 @media (pointer:coarse){.btn,.qnav button,.reviewitem{min-height:48px}.option{min-height:58px}}
 @media (orientation:landscape) and (min-width:900px){.layout{grid-template-columns:minmax(0,1fr) 285px}.panel{padding:24px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+.option-review{margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}
+.option-review h4{margin:0 0 10px;font-size:.95rem}
+.option-explain{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;margin:8px 0;border:1px solid var(--line);border-radius:11px;background:var(--white)}
+.option-explain.is-correct{border-color:#b8dfc9;background:var(--greenbg)}
+.option-explain.is-wrong{border-color:#f1c2bd;background:var(--redbg)}
+.option-explain .option-mark{font-weight:850;min-width:28px}
+.option-explain p{margin:0;font-size:.9rem}
+
 </style>
 </head>
 <body>
@@ -617,7 +626,7 @@ function render() {
   const feedback = $('feedback');
   if (answerState.checked) {
     feedback.className = 'feedback show ' + (answerState.correct ? 'good' : 'bad');
-    feedback.innerHTML = `<h3>${answerState.correct ? '✓ Chính xác!' : '✕ Chưa chính xác'}</h3><p class="answerline">Đáp án đúng: ${LETTERS[item.a]}. ${escapeHtml(item.opts[item.a])}</p><p class="explain">${escapeHtml(item.exp)}</p><p class="source-ref">📖 ${escapeHtml(item.src)}</p>`;
+    feedback.innerHTML = `<h3>${answerState.correct ? '✓ Chính xác!' : '✕ Chưa chính xác'}</h3><p class="answerline">Đáp án đúng: ${LETTERS[item.a]}. ${escapeHtml(item.opts[item.a])}</p><p class="explain">${escapeHtml(item.exp)}</p><p class="source-ref">📖 ${escapeHtml(item.src)}</p>`; + buildOptionReview(item)
   } else { feedback.className = 'feedback'; feedback.innerHTML = ''; }
   $('checkBtn').disabled = answerState.checked || answerState.selected === null;
   $('checkBtn').textContent = answerState.checked ? 'Đã kiểm tra' : 'Kiểm tra đáp án';
@@ -629,6 +638,22 @@ function render() {
 }
 function escapeHtml(value) {
   return String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function buildOptionReview(item) {
+  return '<div class="option-review"><h4>Giải thích cả 4 phương án</h4>' +
+    item.opts.map((option, i) => {
+      const correct = i === item.a;
+      const letter = LETTERS[i];
+      const status = correct ? 'ĐÚNG – đáp án chính xác' : 'CHƯA ĐÚNG – không chọn phương án này';
+      const reason = correct
+        ? item.exp
+        : 'Phương án này không phù hợp với yêu cầu của câu hỏi. Đối chiếu kiến thức: ' + item.exp +
+          ' Vì vậy, đáp án phù hợp nhất là ' + LETTERS[item.a] + '.';
+      return '<div class="option-explain ' + (correct ? 'is-correct' : 'is-wrong') + '">' +
+        '<span class="option-mark">' + letter + '.</span><p><strong>' + status + '</strong>' +
+        escapeHtml(option) + '<br>' + escapeHtml(reason) + '</p></div>';
+    }).join('') + '</div>';
 }
 function checkAnswer() {
   const item = order[current]; const s = state[item.id];

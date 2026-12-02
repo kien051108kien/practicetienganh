@@ -210,7 +210,7 @@ function render(){
  const fb=$('feedback');
  if(checked[current]){
   const ok=results[current];fb.className='feedback show '+(ok?'good':'bad');
-  fb.innerHTML=`<h3>${ok?'✓ Chính xác!':'✕ Chưa chính xác'}</h3><p class="answerline">Đáp án đúng: ${letters[item.a]}. ${escapeHtml(item.opts[item.a])}</p><p class="explain">${escapeHtml(item.exp)}</p><p class="source-ref">📖 ${escapeHtml(item.src)}</p>`;+buildOptionReview(item)
+  fb.innerHTML=`<h3>${ok?'✓ Chính xác!':'✕ Chưa chính xác'}</h3><p class="answerline">Đáp án đúng: ${letters[item.a]}. ${escapeHtml(item.opts[item.a])}</p><p class="explain">${escapeHtml(item.exp)}</p><p class="source-ref">📖 ${escapeHtml(item.src)}</p>`+buildOptionReview(item);
  }else{fb.className='feedback';fb.innerHTML='';}
  $('checkBtn').disabled=checked[current]||selected[current]===null;
  $('checkBtn').textContent=checked[current]?'Đã kiểm tra':'Kiểm tra đáp án';

@@ -147,36 +147,636 @@ button:focus-visible, .option:focus-within { outline: 3px solid #6e9ce5; outline
 </main>
 <script>
 const questions = [
- {level:0,topic:'Thuyết VB · Nguyên tắc hình thành liên kết',q:'Theo thuyết VB, liên kết cộng hoá trị được hình thành chủ yếu do quá trình nào?',opts:['Sự chuyển hoàn toàn electron từ nguyên tử này sang nguyên tử khác.','Sự xen phủ các orbital hoá trị của những nguyên tử tham gia liên kết.','Sự hút tĩnh điện giữa các ion trái dấu trong mạng tinh thể.','Sự kết hợp các hạt nhân nguyên tử thành một hạt nhân mới.'],a:1,exp:'Thuyết VB xem liên kết hoá học là kết quả của sự xen phủ các orbital của các nguyên tử tham gia liên kết. Khi một liên kết cộng hoá trị hình thành, có 2 electron trong vùng xen phủ. Vì vậy, phương án B nêu đúng bản chất của mô hình VB; các phương án còn lại mô tả những quá trình khác.',src:'Tài liệu “Thuyết VB – Lai hoá”, trang 1.'},
- {level:0,topic:'Thuyết VB · Liên kết σ và π',q:'Hai kiểu xen phủ orbital căn bản và loại liên kết tương ứng được ghép đúng ở phương án nào?',opts:['Xen phủ trục tạo liên kết π; xen phủ bên tạo liên kết σ.','Xen phủ trục tạo liên kết σ; xen phủ bên tạo liên kết π.','Cả xen phủ trục và xen phủ bên đều chỉ tạo liên kết σ.','Cả xen phủ trục và xen phủ bên đều chỉ tạo liên kết π.'],a:1,exp:'Xen phủ trục (axial overlap) tạo liên kết sigma (σ). Xen phủ bên (sideway overlap) tạo liên kết pi (π). Đây là cặp khái niệm cần nhớ chính xác vì rất dễ đảo ngược khi làm trắc nghiệm.',src:'Tài liệu “Thuyết VB – Lai hoá”, trang 1–2 (hình minh hoạ σ và π ở trang 2).'},
- {level:1,topic:'Thuyết VB · Tính bão hoà',q:'Phát biểu nào diễn đạt chính xác nhất tính bão hoà của liên kết cộng hoá trị theo thuyết VB?',opts:['Một nguyên tử luôn tạo được số liên kết bằng số electron của nó.','Số liên kết cộng hoá trị tạo thành tối đa bằng số orbital hoá trị của nguyên tử; số liên kết thực tế còn có thể bị giới hạn bởi các yếu tố khác.','Mỗi nguyên tử luôn tạo được tối đa 8 liên kết cộng hoá trị.','Số liên kết chỉ phụ thuộc vào kích thước nguyên tử, không liên quan đến orbital.'],a:1,exp:'Theo tài liệu, số liên kết cộng hoá trị tạo thành tối đa bằng số orbital hoá trị của nguyên tử. Tuy nhiên, số liên kết quanh nguyên tử trung tâm còn bị giới hạn bởi số electron hoá trị của các nguyên tử tham gia liên kết và không gian chung quanh nguyên tử. Do đó, trong thực tế thường khó đạt tới số orbital hoá trị tối đa. Phương án B giữ đủ cả quy tắc và lưu ý này.',src:'Tài liệu “Thuyết VB – Lai hoá”, trang 2.'},
- {level:0,topic:'Thuyết VB · Tính định hướng',q:'Vì sao liên kết cộng hoá trị có tính định hướng theo thuyết VB?',opts:['Vì orbital chỉ có thể xen phủ cực đại theo một số hướng nhất định trong không gian.','Vì electron luôn chuyển động trên những đường tròn cố định.','Vì mọi liên kết cộng hoá trị đều tạo góc 180°.','Vì các nguyên tử trong phân tử luôn nằm trên cùng một mặt phẳng.'],a:0,exp:'Thuyết VB cho rằng liên kết bền cần sự xen phủ orbital cực đại. Sự xen phủ cực đại chỉ xảy ra theo những hướng nhất định, nên liên kết cộng hoá trị có tính định hướng. Tính định hướng góp phần quyết định dạng hình học xác định của phân tử; không phải mọi phân tử đều có góc 180° hay cùng phẳng.',src:'Tài liệu “Thuyết VB – Lai hoá”, trang 2.'},
- {level:2,topic:'Thuyết VB · Độ bền liên kết',q:'Xét theo các tiêu chí trong tài liệu, liên kết cộng hoá trị sẽ bền hơn khi tập hợp điều kiện nào được thoả mãn?',opts:['Hai orbital có năng lượng chênh lệch lớn, vùng xen phủ nhỏ và mật độ electron thấp.','Hai orbital có năng lượng gần nhau, thể tích vùng xen phủ lớn và mật độ electron trong vùng xen phủ cao.','Hai orbital có năng lượng gần nhau nhưng không cần xen phủ.','Chỉ cần orbital có kích thước giống nhau, không phụ thuộc mật độ electron.'],a:1,exp:'Tài liệu nêu ba yếu tố làm độ bền liên kết cộng hoá trị tăng: (1) năng lượng của hai orbital liên kết càng gần nhau; (2) thể tích vùng xen phủ càng lớn; (3) mật độ electron trong vùng xen phủ càng cao. Có thể ghi nhớ bằng ba từ khoá: đồng năng – xen phủ – mật độ.',src:'Tài liệu “Thuyết VB – Lai hoá”, trang 2.'},
- {level:0,topic:'Lai hoá orbital · Quy tắc số lượng',q:'Một nguyên tử có 4 orbital nguyên tử tham gia lai hoá. Theo thuyết lai hoá, số orbital lai hoá tạo thành là bao nhiêu?',opts:['2 orbital.','3 orbital.','4 orbital.','8 orbital.'],a:2,exp:'Quy tắc của thuyết lai hoá: có bao nhiêu orbital nguyên tử tham gia lai hoá thì có bấy nhiêu orbital lai hoá được tạo thành. Vì có 4 orbital nguyên tử tham gia nên tạo ra 4 orbital lai hoá; số lượng được bảo toàn trong quá trình lai hoá.',src:'Tài liệu “Thuyết VB – Lai hoá”, trang 3.'},
- {level:1,topic:'Lai hoá orbital · Đặc điểm orbital lai hoá',q:'Đặc điểm nào sau đây phù hợp với các orbital lai hoá được tạo thành theo tài liệu?',opts:['Có hình dạng và năng lượng khác nhau hoàn toàn, phân bố ngẫu nhiên.','Có hình dạng và năng lượng giống nhau, phân bố đối xứng trong không gian phù hợp với góc liên kết.','Luôn có năng lượng cao hơn mọi orbital nguyên tử ban đầu.','Chỉ có thể phân bố trên một đường thẳng.'],a:1,exp:'Các orbital lai hoá tạo thành có hình dạng và năng lượng giống nhau. Chúng phân bố đối xứng trong không gian sao cho phù hợp với góc liên kết của phân tử. Không nên nhầm đặc điểm này với các orbital nguyên tử ban đầu vốn có thể khác dạng và khác định hướng.',src:'Tài liệu “Thuyết VB – Lai hoá”, trang 3.'},
- {level:1,topic:'Lai hoá orbital · Bản chất toán học',q:'Về mặt toán học, orbital lai hoá được mô tả như thế nào?',opts:['Là tổng số electron của nguyên tử.','Là tổ hợp tuyến tính của các orbital nguyên tử.','Là một orbital mới được tạo ra từ sự kết hợp của các hạt nhân.','Là orbital phản liên kết của phân tử.'],a:1,exp:'Tài liệu nêu rõ: về mặt toán học, các orbital lai hoá là tổ hợp tuyến tính của các orbital nguyên tử (AO). Lai hoá là sự tổ hợp các AO hoá trị trong cùng một nguyên tử, không phải sự kết hợp hạt nhân và cũng không đồng nghĩa với orbital phản liên kết của thuyết MO.',src:'Tài liệu “Thuyết VB – Lai hoá”, trang 3.'},
- {level:0,topic:'Lai hoá orbital · sp',q:'Bộ thông tin nào mô tả đúng kiểu lai hoá sp theo bảng tổng hợp ở tài liệu?',opts:['Tạo 2 orbital lai hoá, dạng thẳng, góc 180°, ví dụ BeCl₂.','Tạo 3 orbital lai hoá, tam giác phẳng, góc 120°, ví dụ BF₃.','Tạo 4 orbital lai hoá, tứ diện, góc 109,5°, ví dụ CH₄.','Tạo 6 orbital lai hoá, bát diện, góc 90°, ví dụ SF₆.'],a:0,exp:'Lai hoá sp hình thành từ 1 orbital s và 1 orbital p, tạo 2 orbital lai hoá. Chúng phân bố theo dạng thẳng với góc 180°. Tài liệu dùng BeCl₂ làm ví dụ. Các lựa chọn còn lại lần lượt mô tả sp², sp³ và sp³d².',src:'Tài liệu “Thuyết VB – Lai hoá”, trang 4.'},
- {level:1,topic:'Lai hoá orbital · sp²',q:'Nguyên tử trung tâm có trạng thái lai hoá sp² sẽ có đặc trưng nào?',opts:['2 orbital lai hoá, dạng thẳng, 180°.','3 orbital lai hoá, tam giác phẳng, 120°.','4 orbital lai hoá, tứ diện, 109,5°.','5 orbital lai hoá, lưỡng tháp tam giác.'],a:1,exp:'sp² gồm 1 orbital s và 2 orbital p tham gia lai hoá, tạo 3 orbital lai hoá. Theo bảng trang 4, chúng phân bố theo dạng tam giác phẳng với góc 120°; ví dụ minh hoạ là BF₃.',src:'Tài liệu “Thuyết VB – Lai hoá”, trang 4.'},
- {level:1,topic:'Lai hoá orbital · sp³',q:'Cặp thông tin nào đúng với trạng thái lai hoá sp³?',opts:['3 orbital lai hoá – tam giác phẳng – 120° – BF₃.','4 orbital lai hoá – tứ diện – 109,5° – CH₄ hoặc NH₄⁺.','5 orbital lai hoá – lưỡng tháp tam giác – PCl₅.','6 orbital lai hoá – bát diện – SF₆.'],a:1,exp:'sp³ được tạo bởi 1 orbital s và 3 orbital p, tạo thành 4 orbital lai hoá tương đương. Chúng định hướng theo hình tứ diện với góc khoảng 109,5°. Tài liệu nêu CH₄ và NH₄⁺ làm ví dụ. Hãy phân biệt sp³ với sp² (3 orbital, 120°) và sp³d (5 orbital).',src:'Tài liệu “Thuyết VB – Lai hoá”, trang 4.'},
- {level:2,topic:'Lai hoá orbital · sp³d và sp³d²',q:'Phương án nào ghép đúng cả hai kiểu lai hoá mở rộng?',opts:['sp³d: 6 orbital, bát diện, SF₆; sp³d²: 5 orbital, lưỡng tháp tam giác, PCl₅.','sp³d: 5 orbital, lưỡng tháp tam giác, PCl₅; sp³d²: 6 orbital, bát diện, SF₆.','sp³d: 4 orbital, tứ diện, CH₄; sp³d²: 3 orbital, tam giác phẳng, BF₃.','sp³d: 2 orbital, thẳng, BeCl₂; sp³d²: 4 orbital, tứ diện, NH₄⁺.'],a:1,exp:'sp³d có 5 orbital lai hoá, hình lưỡng tháp tam giác; ví dụ PCl₅. sp³d² có 6 orbital lai hoá, hình bát diện; ví dụ SF₆. Chú ý không đảo số lượng 5 và 6 cũng như hai dạng hình học tương ứng.',src:'Tài liệu “Thuyết VB – Lai hoá”, trang 4.'},
- {level:2,topic:'Lai hoá orbital · Nguyên tử trung tâm',q:'Khi xác định trạng thái lai hoá để giải thích góc nối và dạng hình học phân tử, theo tài liệu thông thường cần tập trung vào đâu?',opts:['Tất cả nguyên tử biên, không cần xét nguyên tử trung tâm.','Chỉ các nguyên tử có khối lượng lớn nhất.','Nguyên tử trung tâm, không cần xét dạng lai hoá của nguyên tử biên trong cách xét thông thường này.','Chỉ nguyên tử hydrogen vì có orbital 1s.'],a:2,exp:'Tài liệu lưu ý thông thường chỉ quan tâm trạng thái lai hoá của nguyên tử trung tâm, không quan tâm dạng lai hoá của các nguyên tử biên vì chúng không ảnh hưởng đến góc nối và dạng hình học phân tử theo cách trình bày ở đây. Đây là lưu ý về phạm vi xét lai hoá trong chương.',src:'Tài liệu “Thuyết VB – Lai hoá”, trang 3.'},
- {level:0,topic:'Thuyết MO · Mô hình phân tử',q:'Theo thuyết MO, phân tử được xem như thế nào?',opts:['Là tập hợp các nguyên tử độc lập, electron chỉ thuộc riêng từng nguyên tử.','Là một “hệ nguyên tử phức tạp” gồm các hạt nhân và các electron thuộc về phân tử.','Là một mạng chỉ gồm các ion dương.','Là một hệ chỉ có electron, không có hạt nhân.'],a:1,exp:'Thuyết MO xem phân tử như một hệ nguyên tử phức tạp gồm các hạt nhân và electron thuộc về toàn phân tử. Đây là điểm khác với cách mô tả liên kết định chỗ trong thuyết VB: thuyết MO xét các orbital phân tử và electron thuộc hệ phân tử.',src:'Tài liệu “Thuyết MO – Thuyết dãy”, trang 1.'},
- {level:0,topic:'Thuyết MO · LCAO',q:'Theo nguyên tắc kết hợp tuyến tính các AO để tạo MO, nếu có 5 AO tham gia kết hợp thì có bao nhiêu MO được tạo thành?',opts:['2 MO.','3 MO.','5 MO.','10 MO.'],a:2,exp:'Các MO được tạo thành từ sự kết hợp tuyến tính của các AO. Quy tắc được nêu trực tiếp trong tài liệu: có bao nhiêu AO tham gia kết hợp thì có bấy nhiêu MO tạo thành. Vì vậy 5 AO tạo thành 5 MO.',src:'Tài liệu “Thuyết MO – Thuyết dãy”, trang 1.'},
- {level:1,topic:'Thuyết MO · MO liên kết và phản liên kết',q:'Khi hai AO kết hợp tuyến tính trong trường hợp đơn giản nhất, kết quả nào được mô tả đúng?',opts:['Chỉ tạo một MO liên kết.','Tạo hai MO: một MO liên kết và một MO phản liên kết, ứng với hai hàm sóng ngược nhau.','Tạo ba MO liên kết có năng lượng bằng nhau.','Không tạo MO vì chỉ có hai AO.'],a:1,exp:'Hai AO kết hợp tuyến tính tạo ra hai MO có hai hàm sóng ngược nhau. Sự kết hợp tạo MO⁺ được gọi là xen phủ dương, tạo MO liên kết; sự kết hợp tạo MO⁻ được gọi là xen phủ âm, tạo MO phản liên kết. Đây là cặp MO cơ bản cần phân biệt.',src:'Tài liệu “Thuyết MO – Thuyết dãy”, trang 1.'},
- {level:0,topic:'Thuyết MO · Mức năng lượng',q:'So với các AO ban đầu, mối quan hệ năng lượng nào đúng?',opts:['MO liên kết có năng lượng cao hơn; MO phản liên kết có năng lượng thấp hơn.','Cả MO liên kết và phản liên kết đều có năng lượng bằng AO ban đầu.','MO liên kết có năng lượng thấp hơn; MO phản liên kết có năng lượng cao hơn.','MO liên kết và phản liên kết luôn có cùng năng lượng.'],a:2,exp:'MO liên kết (bonding) có năng lượng thấp hơn các AO ban đầu, còn MO phản liên kết (antibonding) có năng lượng cao hơn các AO ban đầu. Có thể nhớ: liên kết làm hệ ổn định hơn về năng lượng; phản liên kết làm năng lượng tăng.',src:'Tài liệu “Thuyết MO – Thuyết dãy”, trang 1.'},
- {level:2,topic:'Thuyết MO · MO không liên kết',q:'Trường hợp nào có thể dẫn đến sự hình thành MO không liên kết theo tài liệu?',opts:['Các AO tham gia có năng lượng xấp xỉ nhau và xen phủ hiệu quả.','Các AO có năng lượng không phù hợp, không tạo liên kết hiệu quả và có thể chuyển thẳng vào phân tử.','Hai AO luôn kết hợp thành một MO phản liên kết duy nhất.','Các AO phải có số electron giống nhau.'],a:1,exp:'Để tạo liên kết hiệu quả, các AO tham gia xen phủ cần có năng lượng xấp xỉ nhau. Nếu năng lượng không phù hợp, chúng có thể không tạo liên kết và chuyển thẳng vào phân tử; MO này được gọi là MO không liên kết, ký hiệu σ° hoặc π°. Năng lượng của MO không liên kết bằng năng lượng AO ban đầu.',src:'Tài liệu “Thuyết MO – Thuyết dãy”, trang 1.'},
- {level:1,topic:'Thuyết MO · Phân bố electron',q:'Khi viết cấu hình electron theo MO ở trạng thái cơ bản, nguyên tắc điền electron nào phải được tuân thủ?',opts:['Điền vào MO năng lượng cao trước, không cần xét spin.','Điền vào MO năng lượng thấp đến cao để năng lượng phân tử thấp nhất; đồng thời tuân thủ quy tắc Hund và Pauli.','Mỗi MO chỉ chứa tối đa một electron trong mọi trường hợp.','Electron luôn ghép đôi trước khi điền vào các MO suy biến.'],a:1,exp:'Ở trạng thái cơ bản, electron phân bố vào các MO có năng lượng từ thấp đến cao sao cho năng lượng phân tử thấp nhất. Khi điền electron phải tuân thủ quy tắc Hund và nguyên lý Pauli. Vì vậy, không thể chỉ xếp electron tuỳ ý hoặc bỏ qua các quy tắc spin.',src:'Tài liệu “Thuyết MO – Thuyết dãy”, trang 1.'},
- {level:1,topic:'Thuyết MO · Bậc liên kết',q:'Công thức tính bậc liên kết theo thuyết MO là công thức nào? (e: số electron ở MO liên kết; e*: số electron ở MO phản liên kết)',opts:['BO = e + e*.','BO = (e − e*)/2.','BO = 2(e + e*).','BO = e*/e.'],a:1,exp:'Bậc liên kết (bond order) được tính bằng hiệu giữa số electron ở MO liên kết và số electron ở MO phản liên kết, rồi chia 2: BO = (e − e*)/2. Electron ở MO liên kết làm tăng bậc liên kết; electron ở MO phản liên kết làm giảm bậc liên kết.',src:'Tài liệu “Thuyết MO – Thuyết dãy”, trang 1.'},
- {level:0,topic:'Thuyết MO · Ý nghĩa bậc liên kết',q:'Theo tài liệu, nhận định nào đúng về ý nghĩa của bậc liên kết đối với phân tử nhị nguyên tử?',opts:['Bậc liên kết càng cao thì phân tử càng bền; bậc liên kết bằng 0 thì phân tử không tồn tại.','Bậc liên kết càng thấp thì phân tử càng bền.','Bậc liên kết bằng 0 là trạng thái bền nhất.','Bậc liên kết không liên quan đến độ bền phân tử.'],a:0,exp:'Tài liệu dùng bậc liên kết để đánh giá độ bền liên kết của phân tử nhị nguyên tử: bậc liên kết càng cao thì phân tử càng bền; khi bậc liên kết bằng 0 thì phân tử không tồn tại. Do đó, đáp án A đúng.',src:'Tài liệu “Thuyết MO – Thuyết dãy”, trang 1.'},
- {level:2,topic:'Thuyết MO · Thứ tự mức năng lượng H và He',q:'Đối với phân tử nhị nguyên tử mà cả A và B đều thuộc H hoặc He, thứ tự mức năng lượng được nêu trong tài liệu là phương án nào?',opts:['σ₁s < σ₁s*.','σ₁s* < σ₁s.','π₁s < σ₁s < π₁s*.','σ₂s < σ₁s < σ₂s*.'],a:0,exp:'Với A và B thuộc nhóm H, He, tài liệu cho thứ tự đơn giản: σ₁s < σ₁s*. Nghĩa là MO liên kết σ₁s có năng lượng thấp hơn MO phản liên kết σ₁s*. Dấu * biểu thị MO phản liên kết.',src:'Tài liệu “Thuyết MO – Thuyết dãy”, trang 1.'},
- {level:2,topic:'Thuyết MO · Thứ tự mức năng lượng Li đến N',q:'Nếu A hoặc B thuộc Li, Be, B, C, N, thứ tự nào giữa các MO 2p là đúng theo tài liệu?',opts:['σ₂pₓ < π₂pᵧ = π₂p_z.','π₂pᵧ = π₂p_z < σ₂pₓ.','π₂pᵧ* = π₂p_z* < σ₂pₓ < π₂pᵧ.','σ₂pₓ* < π₂pᵧ* = π₂p_z*.'],a:1,exp:'Với trường hợp A hoặc B thuộc Li, Be, B, C, N, thứ tự ở nhóm MO 2p là π₂pᵧ = π₂p_z < σ₂pₓ. Toàn bộ dãy theo tài liệu: σ₁s < σ₁s* < σ₂s < σ₂s* < π₂pᵧ = π₂p_z < σ₂pₓ < π₂pᵧ* = π₂p_z* < σ₂pₓ*.',src:'Tài liệu “Thuyết MO – Thuyết dãy”, trang 1.'},
- {level:2,topic:'Thuyết MO · Thứ tự mức năng lượng O, F, Ne',q:'Nếu cả A và B thuộc O, F, Ne, thứ tự nào giữa các MO 2p là đúng theo tài liệu?',opts:['π₂pᵧ = π₂p_z < σ₂pₓ.','σ₂pₓ < π₂pᵧ = π₂p_z.','σ₂pₓ* < π₂pᵧ* = π₂p_z*.','π₂pᵧ* = π₂p_z* < σ₂pₓ < σ₂pₓ*.'],a:1,exp:'Với A và B thuộc O, F, Ne, thứ tự nhóm MO 2p thay đổi: σ₂pₓ < π₂pᵧ = π₂p_z. Toàn bộ dãy theo tài liệu: σ₁s < σ₁s* < σ₂s < σ₂s* < σ₂pₓ < π₂pᵧ = π₂p_z < π₂pᵧ* = π₂p_z* < σ₂pₓ*.',src:'Tài liệu “Thuyết MO – Thuyết dãy”, trang 1.'},
- {level:2,topic:'Thuyết MO · So sánh hai sơ đồ năng lượng',q:'Điểm khác biệt quan trọng giữa thứ tự MO 2p của nhóm Li–N và nhóm O–Ne trong tài liệu là gì?',opts:['Ở cả hai nhóm, π₂p luôn thấp hơn σ₂pₓ.','Ở cả hai nhóm, σ₂pₓ luôn thấp hơn π₂p.','Nhóm Li–N có π₂p thấp hơn σ₂pₓ, còn nhóm O–Ne có σ₂pₓ thấp hơn π₂p.','Nhóm Li–N không có MO 2p; nhóm O–Ne chỉ có MO phản liên kết.'],a:2,exp:'Đây là điểm phân biệt dễ ra câu hỏi lý thuyết: với Li, Be, B, C, N, mức π₂pᵧ = π₂p_z nằm thấp hơn σ₂pₓ; với O, F, Ne, σ₂pₓ lại nằm thấp hơn cặp π₂p. Vì vậy cần xác định đúng nhóm nguyên tử trước khi điền electron theo MO.',src:'Tài liệu “Thuyết MO – Thuyết dãy”, trang 1.'},
- {level:1,topic:'Thuyết MO · Tính bậc liên kết',q:'Một phân tử có 10 electron ở các MO liên kết và 4 electron ở các MO phản liên kết. Bậc liên kết của phân tử là bao nhiêu?',opts:['2.','3.','5.','7.'],a:1,exp:'Áp dụng BO = (e − e*)/2 = (10 − 4)/2 = 6/2 = 3. Cần trừ số electron phản liên kết khỏi số electron liên kết trước, sau đó mới chia 2. Không lấy tổng hai loại electron để tính bậc liên kết.',src:'Công thức và ý nghĩa bậc liên kết trong tài liệu “Thuyết MO – Thuyết dãy”, trang 1.'},
- {level:2,topic:'Thuyết MO · So sánh độ bền',q:'Hai phân tử X và Y có bậc liên kết lần lượt là 2,5 và 1,5. Chỉ dựa trên tiêu chí bậc liên kết trong tài liệu, kết luận nào phù hợp?',opts:['Y bền hơn X vì bậc liên kết nhỏ hơn.','X bền hơn Y vì bậc liên kết lớn hơn.','X và Y có độ bền bằng nhau vì đều có bậc liên kết dương.','Không thể so sánh vì bậc liên kết không phản ánh độ bền.'],a:1,exp:'Theo tài liệu, bậc liên kết càng cao thì phân tử càng bền. Vì BO(X) = 2,5 lớn hơn BO(Y) = 1,5 nên có thể kết luận X bền hơn Y theo tiêu chí được cung cấp. Lưu ý câu hỏi yêu cầu chỉ xét bậc liên kết, không đưa thêm tiêu chí khác.',src:'Tài liệu “Thuyết MO – Thuyết dãy”, trang 1.'},
- {level:1,topic:'Thuyết dãy · Sự hình thành dải năng lượng',q:'Theo thuyết dãy, vì sao các mức năng lượng của tinh thể có thể được xem như tạo thành một dải năng lượng liên tục?',opts:['Vì tinh thể chỉ chứa một nguyên tử nên chỉ có một mức năng lượng.','Vì rất nhiều nguyên tử ở gần nhau làm các mức năng lượng phân bố rất sát nhau, hiệu năng lượng giữa hai mức kế cận rất nhỏ.','Vì electron trong tinh thể không có năng lượng.','Vì các orbital hoá trị biến mất hoàn toàn khi tạo tinh thể.'],a:1,exp:'Thuyết dãy dựa trên sự xen phủ orbital hoá trị khi các nguyên tử ở gần nhau trong mạng tinh thể. Với số nguyên tử rất lớn, số mức năng lượng phân tử rất nhiều và các mức nằm sát nhau; tài liệu nêu hiệu năng lượng giữa hai mức kế cận khoảng 10⁻²² eV, nên có thể xem như một dải năng lượng liên tục.',src:'Tài liệu “Thuyết MO – Thuyết dãy”, trang 2.'},
- {level:1,topic:'Thuyết dãy · Vùng hoá trị và vùng dẫn',q:'Cách mô tả nào phù hợp với sơ đồ phân loại chất dẫn điện, chất bán dẫn và chất cách điện trong tài liệu?',opts:['Chất dẫn điện có vùng hoá trị và vùng dẫn chồng lấp; chất bán dẫn có vùng cấm hẹp; chất cách điện có vùng cấm rộng.','Chất dẫn điện có vùng cấm rộng nhất; chất cách điện không có vùng hoá trị.','Chất bán dẫn có hai vùng luôn chồng lấp hoàn toàn; chất dẫn điện có vùng cấm lớn.','Cả ba loại đều có vùng cấm bằng nhau.'],a:0,exp:'Sơ đồ ở trang 2 thể hiện: chất dẫn điện có vùng hoá trị và vùng dẫn chồng lấp; chất bán dẫn có vùng cấm nhỏ/hẹp giữa hai vùng; chất cách điện có vùng cấm lớn/rộng. Vì vậy, đáp án A mô tả đúng sự khác nhau chính trong sơ đồ.',src:'Tài liệu “Thuyết MO – Thuyết dãy”, trang 2 (sơ đồ các dải năng lượng).'},
- {level:2,topic:'Thuyết dãy · Bài tập vùng cấm',q:'Tài liệu cho biết vùng cấm của kim cương (C) là 501 kJ/mol và yêu cầu dự đoán vùng cấm của Si, Ge, Sn theo đúng thứ tự. Bộ giá trị nào khớp với đáp án của bài tập?',opts:['104,6; 58,6; 7,5 kJ/mol.','58,6; 104,6; 7,5 kJ/mol.','7,5; 58,6; 104,6 kJ/mol.','104,6; 7,5; 58,6 kJ/mol.'],a:0,exp:'Đối chiếu đúng thứ tự Si, Ge, Sn trong các lựa chọn của bài tập, bộ giá trị phù hợp là 104,6; 58,6; 7,5 kJ/mol (phương án A). Cần chú ý thứ tự nguyên tố được hỏi là Si → Ge → Sn, không phải sắp xếp các số theo thứ tự tăng dần.',src:'Tài liệu “Thuyết MO – Thuyết dãy”, trang 2, câu EX4.'}
+  {
+    "id": "c6_001",
+    "level": "Vận dụng",
+    "topic": "Thuyết VB · Nguyên tắc hình thành liên kết",
+    "q": "Theo thuyết VB, mật độ electron của liên kết cộng hoá trị trong phân tử H₂ tập trung chủ yếu ở đâu?",
+    "opts": [
+      "Trên từng hạt nhân riêng lẻ",
+      "Trong vùng xen phủ giữa hai orbital nguyên tử của hai hạt nhân",
+      "Ngoài phân tử, cách xa hai hạt nhân",
+      "Ở tâm đường thẳng nối hai hạt nhân nhưng bên ngoài vùng xen phủ"
+    ],
+    "a": 1,
+    "exp": "Liên kết VB hình thành do hai electron ở vùng xen phủ hút đồng thời hai hạt nhân.",
+    "optionExp": [
+      "Sai. Electron trên từng hạt nhân riêng lẻ không tạo liên kết.",
+      "Đúng.",
+      "Sai. Electron ở xa hai hạt nhân không gây liên kết.",
+      "Sai. Vùng xen phủ mới là nơi mật độ electron tập trung, không phải vị trí bên ngoài."
+    ],
+    "src": "PDF Hóa đại cương 1 – Bộ câu hỏi khó hơn (+30%), trang 24, Chương 6, câu 1."
+  },
+  {
+    "id": "c6_002",
+    "level": "Nhận biết",
+    "topic": "Thuyết VB · Liên kết σ và π",
+    "q": "Trong phân tử N₂, liên kết ba gồm bao nhiêu liên kết σ và bao nhiêu liên kết π?",
+    "opts": [
+      "3 σ, 0 π",
+      "2 σ, 1 π",
+      "1 σ, 2 π",
+      "0 σ, 3 π"
+    ],
+    "a": 2,
+    "exp": "Mỗi phân tử có đúng một liên kết σ; hai liên kết còn lại là π.",
+    "optionExp": [
+      "Sai. Chỉ có một trục xen phủ σ duy nhất giữa hai nguyên tử.",
+      "Sai. Số σ luôn là 1 trong liên kết bội.",
+      "Đúng.",
+      "Sai. Phải có ít nhất một liên kết σ."
+    ],
+    "src": "PDF Hóa đại cương 1 – Bộ câu hỏi khó hơn (+30%), trang 25, Chương 6, câu 2."
+  },
+  {
+    "id": "c6_003",
+    "level": "Thông hiểu",
+    "topic": "Thuyết VB · Tính bão hoà",
+    "q": "Nguyên tử N trong NH₃ tạo được 3 liên kết cộng hoá trị. Vì sao không thể tạo liên kết thứ 4 trong trạng thái cơ bản của N theo VB?",
+    "opts": [
+      "Vì N có 5 electron hoá trị, trong đó có 2 electron đã ghép đôi ở 2s và 3 electron độc thân ở 2p; chỉ 3 electron độc thân tạo được 3 liên kết",
+      "Vì N không có orbital 2s",
+      "Vì N luôn tạo tối đa 8 liên kết",
+      "Vì N có bán kính quá lớn"
+    ],
+    "a": 0,
+    "exp": "Số liên kết VB bị giới hạn bởi số electron độc thân ở trạng thái cơ bản.",
+    "optionExp": [
+      "Đúng.",
+      "Sai. N có đủ orbital 2s và 2p.",
+      "Sai. Quy tắc bát tử không cho phép tạo 8 liên kết trong trường hợp này.",
+      "Sai. Kích thước không quyết định số liên kết theo VB."
+    ],
+    "src": "PDF Hóa đại cương 1 – Bộ câu hỏi khó hơn (+30%), trang 25, Chương 6, câu 3."
+  },
+  {
+    "id": "c6_004",
+    "level": "Vận dụng",
+    "topic": "Thuyết VB · Tính định hướng",
+    "q": "Theo VB thuần (dùng orbital p vuông góc), góc H–O–H trong H₂O được dự đoán là bao nhiêu, và vì sao thực tế góc khoảng 104,5°?",
+    "opts": [
+      "90°; thực tế lớn hơn vì lực đẩy của các electron ở xa nhau hơn",
+      "180°; thực tế nhỏ hơn vì O có độ âm điện cao",
+      "120°; thực tế nhỏ hơn vì H có electron 1s",
+      "109,5°; thực tế bằng với dự đoán"
+    ],
+    "a": 0,
+    "exp": "VB thuần dự đoán 90° vì xen phủ theo hai orbital p vuông góc; thực tế có lai hoá và lực đẩy làm góc thay đổi.",
+    "optionExp": [
+      "Đúng.",
+      "Sai. 180° là góc của hình thẳng, không phải H₂O.",
+      "Sai. 120° là góc của sp², không phù hợp với H₂O.",
+      "Sai. 109,5° là góc của sp³ lý tưởng, không phải dự đoán VB thuần."
+    ],
+    "src": "PDF Hóa đại cương 1 – Bộ câu hỏi khó hơn (+30%), trang 26, Chương 6, câu 4."
+  },
+  {
+    "id": "c6_005",
+    "level": "Vận dụng",
+    "topic": "Thuyết VB · Độ bền liên kết",
+    "q": "Giữ nguyên vùng xen phủ, nếu tăng năng lượng chênh lệch giữa hai orbital tham gia liên kết, độ bền liên kết VB thay đổi như thế nào?",
+    "opts": [
+      "Tăng, vì năng lượng chênh lệch lớn làm electron ổn định hơn",
+      "Giảm, vì hai orbital có năng lượng càng khác nhau thì xen phủ càng kém hiệu quả",
+      "Không đổi, vì vùng xen phủ không thay đổi",
+      "Tăng, vì mật độ electron tăng khi năng lượng khác nhau"
+    ],
+    "a": 1,
+    "exp": "Ba yếu tố tăng độ bền gồm năng lượng gần nhau, vùng xen phủ lớn và mật độ electron cao; năng lượng chênh lệch lớn làm giảm độ bền.",
+    "optionExp": [
+      "Sai. Chênh lệch năng lượng lớn làm liên kết yếu đi.",
+      "Đúng.",
+      "Sai. Cả ba yếu tố đều ảnh hưởng, không chỉ vùng xen phủ.",
+      "Sai. Mật độ electron không tăng khi chênh lệch năng lượng lớn."
+    ],
+    "src": "PDF Hóa đại cương 1 – Bộ câu hỏi khó hơn (+30%), trang 26, Chương 6, câu 5."
+  },
+  {
+    "id": "c6_006",
+    "level": "Vận dụng",
+    "topic": "Lai hoá orbital · Số lượng orbital",
+    "q": "Nguyên tử C trong etylen CH₂=CH₂ có bao nhiêu orbital lai hoá và thuộc kiểu lai hoá nào?",
+    "opts": [
+      "2 orbital, sp",
+      "3 orbital, sp²",
+      "4 orbital, sp³",
+      "3 orbital, sp³"
+    ],
+    "a": 1,
+    "exp": "Mỗi C có 3 liên kết σ (2 C–H và 1 C–C) nên lai hoá sp², tạo 3 orbital lai hoá.",
+    "optionExp": [
+      "Sai. sp chỉ tạo 2 orbital, không khớp với C có 3 σ.",
+      "Đúng.",
+      "Sai. sp³ chỉ có ở C no như CH₄.",
+      "Sai. Số orbital lai hoá 3 đúng nhưng kiểu sp³ có 4 orbital, không phải trường hợp này."
+    ],
+    "src": "PDF Hóa đại cương 1 – Bộ câu hỏi khó hơn (+30%), trang 26, Chương 6, câu 6."
+  },
+  {
+    "id": "c6_007",
+    "level": "Thông hiểu",
+    "topic": "Lai hoá orbital · Đặc điểm orbital lai hoá",
+    "q": "Vì sao 3 orbital lai hoá sp² phân bố theo góc 120° trong mặt phẳng?",
+    "opts": [
+      "Vì chúng phải có năng lượng khác nhau",
+      "Vì 3 orbital lai hoá có hình dạng và năng lượng giống nhau, phân bố đối xứng trong cùng một mặt phẳng, tạo góc 120°",
+      "Vì chúng luôn nằm trên một đường thẳng",
+      "Vì chúng là orbital phản liên kết"
+    ],
+    "a": 1,
+    "exp": "Ba orbital tương đương phân bố đối xứng tối ưu trong mặt phẳng cách nhau 120°.",
+    "optionExp": [
+      "Sai. Các orbital lai hoá có năng lượng giống nhau.",
+      "Đúng.",
+      "Sai. Ba orbital không thể cùng nằm trên một đường thẳng và tạo góc 120°.",
+      "Sai. Orbital lai hoá là tổ hợp của orbital nguyên tử, không phải phản liên kết."
+    ],
+    "src": "PDF Hóa đại cương 1 – Bộ câu hỏi khó hơn (+30%), trang 27, Chương 6, câu 7."
+  },
+  {
+    "id": "c6_008",
+    "level": "Vận dụng",
+    "topic": "Lai hoá orbital · Bản chất toán học",
+    "q": "Về mặt toán học, orbital lai hoá sp được biểu diễn dưới dạng nào?",
+    "opts": [
+      "ψ = s · p",
+      "ψ = (s + p)/√2 (tổ hợp tuyến tính đã chuẩn hoá của orbital s và p)",
+      "ψ = s/p",
+      "ψ = √(s² + p²)"
+    ],
+    "a": 1,
+    "exp": "Orbital lai hoá là tổ hợp tuyến tính của các orbital nguyên tử, sp dùng 1 s và 1 p.",
+    "optionExp": [
+      "Sai. Tích hai orbital không phải tổ hợp lai hoá.",
+      "Đúng.",
+      "Sai. Phép chia không tạo ra orbital lai hoá.",
+      "Sai. Căn của tổng bình phương không phải dạng tổ hợp tuyến tính."
+    ],
+    "src": "PDF Hóa đại cương 1 – Bộ câu hỏi khó hơn (+30%), trang 27, Chương 6, câu 8."
+  },
+  {
+    "id": "c6_009",
+    "level": "Vận dụng",
+    "topic": "Lai hoá orbital · sp",
+    "q": "Trong phân tử C₂H₂, mỗi nguyên tử C ở trạng thái lai hoá sp. Góc H–C–C là bao nhiêu?",
+    "opts": [
+      "90°",
+      "109,5°",
+      "120°",
+      "180°"
+    ],
+    "a": 3,
+    "exp": "Lai hoá sp cho cấu trúc thẳng, nên H–C≡C thẳng hàng 180°.",
+    "optionExp": [
+      "Sai. 90° không phù hợp với hình thẳng.",
+      "Sai. 109,5° là góc của sp³.",
+      "Sai. 120° là góc của sp².",
+      "Đúng."
+    ],
+    "src": "PDF Hóa đại cương 1 – Bộ câu hỏi khó hơn (+30%), trang 28, Chương 6, câu 9."
+  },
+  {
+    "id": "c6_010",
+    "level": "Vận dụng",
+    "topic": "Lai hoá orbital · sp²",
+    "q": "Trong ion NO₃⁻, nguyên tử N ở trạng thái lai hoá nào và góc O–N–O gần đúng là bao nhiêu?",
+    "opts": [
+      "sp³, 109,5°",
+      "sp², 120°",
+      "sp, 180°",
+      "sp³d, 90°"
+    ],
+    "a": 1,
+    "exp": "N có 3 vùng liên kết phẳng nên sp², góc khoảng 120°.",
+    "optionExp": [
+      "Sai. sp³ có 4 vùng, không phù hợp với NO₃⁻ phẳng.",
+      "Đúng.",
+      "Sai. sp chỉ có 2 vùng.",
+      "Sai. sp³d có 5 orbital, không tương ứng với NO₃⁻."
+    ],
+    "src": "PDF Hóa đại cương 1 – Bộ câu hỏi khó hơn (+30%), trang 28, Chương 6, câu 10."
+  },
+  {
+    "id": "c6_011",
+    "level": "Vận dụng",
+    "topic": "Lai hoá orbital · sp³",
+    "q": "Nguyên tử N trong ion NH₄⁺ ở trạng thái lai hoá nào và góc H–N–H lý tưởng là bao nhiêu?",
+    "opts": [
+      "sp², 120°",
+      "sp³, 109,5°",
+      "sp³d, 90°",
+      "sp, 180°"
+    ],
+    "a": 1,
+    "exp": "NH₄⁺ có 4 liên kết N–H, tương ứng sp³ với góc tứ diện.",
+    "optionExp": [
+      "Sai. sp² có 3 vùng.",
+      "Đúng.",
+      "Sai. sp³d có 5 vùng, không phù hợp.",
+      "Sai. sp có 2 vùng."
+    ],
+    "src": "PDF Hóa đại cương 1 – Bộ câu hỏi khó hơn (+30%), trang 28, Chương 6, câu 11."
+  },
+  {
+    "id": "c6_012",
+    "level": "Vận dụng",
+    "topic": "Lai hoá orbital · sp³d và sp³d²",
+    "q": "Nguyên tử Xe trong XeF₄ có 6 nhóm electron (4 liên kết và 2 lone pair). Kiểu lai hoá là gì?",
+    "opts": [
+      "sp³",
+      "sp³d",
+      "sp³d²",
+      "sp²"
+    ],
+    "a": 2,
+    "exp": "6 vùng electron tương ứng lai hoá sp³d² (6 orbital lai hoá).",
+    "optionExp": [
+      "Sai. sp³ chỉ có 4 orbital.",
+      "Sai. sp³d có 5 orbital.",
+      "Đúng.",
+      "Sai. sp² có 3 orbital."
+    ],
+    "src": "PDF Hóa đại cương 1 – Bộ câu hỏi khó hơn (+30%), trang 29, Chương 6, câu 12."
+  },
+  {
+    "id": "c6_013",
+    "level": "Vận dụng",
+    "topic": "Lai hoá orbital · Nguyên tử trung tâm",
+    "q": "Để giải thích góc C–O–H trong CH₃OH theo lai hoá, cần tập trung xét nguyên tử nào?",
+    "opts": [
+      "Nguyên tử C, vì C là nguyên tử đầu tiên trong công thức",
+      "Nguyên tử O, vì O là nguyên tử trung tâm của góc C–O–H",
+      "Nguyên tử H, vì H có orbital 1s",
+      "Không cần xét lai hoá khi giải thích góc"
+    ],
+    "a": 1,
+    "exp": "Góc C–O–H có đỉnh tại O, nên lai hoá của O là yếu tố quyết định.",
+    "optionExp": [
+      "Sai. C không phải đỉnh của góc C–O–H.",
+      "Đúng.",
+      "Sai. H là đầu mút, không phải đỉnh góc.",
+      "Sai. Lai hoá là công cụ chính để giải thích góc liên kết theo VB."
+    ],
+    "src": "PDF Hóa đại cương 1 – Bộ câu hỏi khó hơn (+30%), trang 29, Chương 6, câu 13."
+  },
+  {
+    "id": "c6_014",
+    "level": "Nhận biết",
+    "topic": "Thuyết MO · Mô hình phân tử",
+    "q": "Trong thuyết MO, electron của ion H₂⁺ được xem là thuộc về đâu?",
+    "opts": [
+      "Riêng một trong hai hạt nhân H",
+      "Toàn bộ hệ phân tử, được mô tả bằng orbital phân tử",
+      "Một lớp vỏ riêng nằm giữa hai hạt nhân và không hút hạt nhân nào",
+      "Không có electron vì đây là ion"
+    ],
+    "a": 1,
+    "exp": "Theo MO, electron thuộc hệ phân tử và được mô tả bằng MO.",
+    "optionExp": [
+      "Sai. Đây là quan điểm của mô hình định xứ, không phải MO.",
+      "Đúng.",
+      "Sai. Electron vẫn hút các hạt nhân trong MO liên kết.",
+      "Sai. H₂⁺ có 1 electron."
+    ],
+    "src": "PDF Hóa đại cương 1 – Bộ câu hỏi khó hơn (+30%), trang 29, Chương 6, câu 14."
+  },
+  {
+    "id": "c6_015",
+    "level": "Vận dụng",
+    "topic": "Thuyết MO · LCAO",
+    "q": "Kết hợp 6 orbital nguyên tử theo phương pháp LCAO tạo ra bao nhiêu orbital phân tử?",
+    "opts": [
+      "3",
+      "6",
+      "12",
+      "36"
+    ],
+    "a": 1,
+    "exp": "Số MO bằng số AO tham gia kết hợp.",
+    "optionExp": [
+      "Sai. Số này không tuân theo bảo toàn số lượng.",
+      "Đúng.",
+      "Sai. 12 là gấp đôi số AO, không đúng quy tắc.",
+      "Sai. 36 là bình phương của 6, không phải số MO."
+    ],
+    "src": "PDF Hóa đại cương 1 – Bộ câu hỏi khó hơn (+30%), trang 30, Chương 6, câu 15."
+  },
+  {
+    "id": "c6_016",
+    "level": "Thông hiểu",
+    "topic": "Thuyết MO · MO liên kết",
+    "q": "Khi hai orbital 1s kết hợp tạo MO liên kết σ₁s, mật độ electron được mô tả như thế nào?",
+    "opts": [
+      "Bằng không giữa hai hạt nhân",
+      "Tập trung giữa hai hạt nhân, làm hệ ổn định",
+      "Tập trung hoàn toàn trên một hạt nhân",
+      "Nằm ở vô cùng"
+    ],
+    "a": 1,
+    "exp": "MO liên kết có mật độ electron tăng giữa hai hạt nhân, hút chúng lại gần nhau.",
+    "optionExp": [
+      "Sai. Mật độ bằng không là đặc điểm của nút trong MO phản liên kết.",
+      "Đúng.",
+      "Sai. Đó là đặc điểm của AO, không phải MO liên kết.",
+      "Sai. Electron không ở vô cùng trong phân tử bền."
+    ],
+    "src": "PDF Hóa đại cương 1 – Bộ câu hỏi khó hơn (+30%), trang 30, Chương 6, câu 16."
+  },
+  {
+    "id": "c6_017",
+    "level": "Thông hiểu",
+    "topic": "Thuyết MO · Mức năng lượng",
+    "q": "So với hai AO ban đầu, năng lượng của MO liên kết và MO phản liên kết được sắp xếp như thế nào?",
+    "opts": [
+      "MO liên kết cao hơn, MO phản liên kết thấp hơn",
+      "Cả hai đều bằng năng lượng AO ban đầu",
+      "MO liên kết thấp hơn, MO phản liên kết cao hơn",
+      "Hai MO luôn có cùng năng lượng"
+    ],
+    "a": 2,
+    "exp": "MO liên kết ổn định hơn (thấp hơn) và MO phản liên kết kém ổn định hơn (cao hơn) so với AO ban đầu.",
+    "optionExp": [
+      "Sai. Ngược với thực tế.",
+      "Sai. Năng lượng của cả hai đều khác với AO.",
+      "Đúng.",
+      "Sai. Hai MO tách ra với năng lượng khác nhau."
+    ],
+    "src": "PDF Hóa đại cương 1 – Bộ câu hỏi khó hơn (+30%), trang 30, Chương 6, câu 17."
+  },
+  {
+    "id": "c6_018",
+    "level": "Vận dụng",
+    "topic": "Thuyết MO · MO không liên kết",
+    "q": "Trong phân tử H₂O, các cặp electron không liên kết (lone pair) của O được mô tả trong thuyết MO bằng loại orbital nào?",
+    "opts": [
+      "MO liên kết σ",
+      "MO phản liên kết σ*",
+      "MO không liên kết, có năng lượng bằng AO ban đầu của O",
+      "MO liên kết π*"
+    ],
+    "a": 2,
+    "exp": "Electron không liên kết nằm trong MO không liên kết có năng lượng bằng AO gốc.",
+    "optionExp": [
+      "Sai. MO liên kết chứa electron tham gia liên kết.",
+      "Sai. MO phản liên kết không chứa lone pair ở trạng thái cơ bản.",
+      "Đúng.",
+      "Sai. Ký hiệu π* là MO phản liên kết π, không phù hợp."
+    ],
+    "src": "PDF Hóa đại cương 1 – Bộ câu hỏi khó hơn (+30%), trang 31, Chương 6, câu 18."
+  },
+  {
+    "id": "c6_019",
+    "level": "Vận dụng",
+    "topic": "Thuyết MO · Phân bố electron",
+    "q": "Ion O₂⁺ có bao nhiêu electron? Khi điền vào MO, nguyên tắc nào phải tuân theo?",
+    "opts": [
+      "16 electron; điền từ MO năng lượng cao xuống thấp",
+      "15 electron; điền từ thấp đến cao, tuân thủ nguyên lý Pauli và quy tắc Hund",
+      "14 electron; mỗi MO chỉ nhận đúng một electron",
+      "17 electron; electron luôn ghép đôi trước"
+    ],
+    "a": 1,
+    "exp": "O₂ có 16 electron, O₂⁺ mất 1 nên còn 15; điền theo thứ tự năng lượng tăng dần và tuân thủ Pauli, Hund.",
+    "optionExp": [
+      "Sai. O₂ có 16 electron, nhưng O₂⁺ chỉ có 15; điền thấp đến cao, không phải cao đến thấp.",
+      "Đúng.",
+      "Sai. Số electron không đúng và MO vẫn có thể chứa 2 electron.",
+      "Sai. O₂⁺ không có 17 electron và electron không luôn ghép đôi trước."
+    ],
+    "src": "PDF Hóa đại cương 1 – Bộ câu hỏi khó hơn (+30%), trang 31, Chương 6, câu 19."
+  },
+  {
+    "id": "c6_020",
+    "level": "Vận dụng",
+    "topic": "Thuyết MO · Bậc liên kết",
+    "q": "Phân tử N₂ có 10 electron ở MO liên kết và 4 electron ở MO phản liên kết. Bậc liên kết của N₂ là bao nhiêu?",
+    "opts": [
+      "1",
+      "2",
+      "2,5",
+      "3"
+    ],
+    "a": 3,
+    "exp": "BO = (10 − 4)/2 = 3.",
+    "optionExp": [
+      "Sai. Bậc 1 là liên kết đơn.",
+      "Sai. Bậc 2 cho liên kết đôi.",
+      "Sai. 2,5 không đúng với phép tính này.",
+      "Đúng."
+    ],
+    "src": "PDF Hóa đại cương 1 – Bộ câu hỏi khó hơn (+30%), trang 32, Chương 6, câu 20."
+  },
+  {
+    "id": "c6_021",
+    "level": "Thông hiểu",
+    "topic": "Thuyết MO · Ý nghĩa bậc liên kết",
+    "q": "Dựa trên bậc liên kết, phân tử O₂ (bậc 2) và ion O₂⁺ (bậc 2,5) phân tử nào bền hơn về mặt liên kết?",
+    "opts": [
+      "O₂, vì bậc liên kết thấp hơn",
+      "O₂⁺, vì bậc liên kết cao hơn",
+      "Hai phân tử bền như nhau, vì cùng có electron liên kết",
+      "Không so sánh được vì bậc liên kết không phản ánh độ bền"
+    ],
+    "a": 1,
+    "exp": "Bậc càng cao, phân tử càng bền, nên O₂⁺ (2,5) bền hơn O₂ (2).",
+    "optionExp": [
+      "Sai. Bậc thấp hơn nghĩa là kém bền hơn.",
+      "Đúng.",
+      "Sai. Bậc khác nhau nên độ bền khác nhau.",
+      "Sai. Theo tài liệu, bậc liên kết là thước đo độ bền."
+    ],
+    "src": "PDF Hóa đại cương 1 – Bộ câu hỏi khó hơn (+30%), trang 32, Chương 6, câu 21."
+  },
+  {
+    "id": "c6_022",
+    "level": "Vận dụng",
+    "topic": "Thuyết MO · Thứ tự mức năng lượng H và He",
+    "q": "Phân tử He₂ có tồn tại không theo thuyết MO? Lý do nào đúng?",
+    "opts": [
+      "Có, vì có 4 electron liên kết",
+      "Không, vì bậc liên kết bằng (2 − 2)/2 = 0, phân tử không tồn tại",
+      "Có, vì He₂ có MO π₁s",
+      "Không, vì He không có electron"
+    ],
+    "a": 1,
+    "exp": "He₂ có 2 electron ở σ₁s và 2 electron ở σ₁s*, BO = 0.",
+    "optionExp": [
+      "Sai. Số electron liên kết bằng số electron phản liên kết nên không có liên kết.",
+      "Đúng.",
+      "Sai. Thứ tự H và He không có MO π₁s.",
+      "Sai. He có 2 electron, không phải không có."
+    ],
+    "src": "PDF Hóa đại cương 1 – Bộ câu hỏi khó hơn (+30%), trang 32, Chương 6, câu 22."
+  },
+  {
+    "id": "c6_023",
+    "level": "Vận dụng",
+    "topic": "Thuyết MO · Thứ tự mức năng lượng Li đến N",
+    "q": "Trong phân tử C₂ (nhóm Li–N), có bao nhiêu electron nằm trên nhóm MO π₂p?",
+    "opts": [
+      "2",
+      "4",
+      "6",
+      "8"
+    ],
+    "a": 1,
+    "exp": "C₂ có 12 electron; cấu hình ...π₂p_y²π₂p_z² nên có 4 electron trong π₂p.",
+    "optionExp": [
+      "Sai. Chỉ có 2 electron khi chỉ tính một orbital π.",
+      "Đúng.",
+      "Sai. 6 là số electron trong các orbital σ₂p và π₂p đầy đủ hơn cấu hình của C₂.",
+      "Sai. 8 vượt quá số electron trong π₂p của C₂."
+    ],
+    "src": "PDF Hóa đại cương 1 – Bộ câu hỏi khó hơn (+30%), trang 33, Chương 6, câu 23."
+  },
+  {
+    "id": "c6_024",
+    "level": "Vận dụng",
+    "topic": "Thuyết MO · Thứ tự mức năng lượng O, F, Ne",
+    "q": "Phân tử O₂ có bao nhiêu electron độc thân ở nhóm MO π₂p*?",
+    "opts": [
+      "0",
+      "1",
+      "2",
+      "4"
+    ],
+    "a": 2,
+    "exp": "Trong O₂, π₂p* có 2 electron, đặt riêng vào π₂p_y* và π₂p_z*, nên có 2 electron độc thân.",
+    "optionExp": [
+      "Sai. O₂ có electron độc thân.",
+      "Sai. Hai electron ở π* được phân bố độc lập, không chỉ 1.",
+      "Đúng.",
+      "Sai. Số 4 không đúng với nhóm π* của O₂."
+    ],
+    "src": "PDF Hóa đại cương 1 – Bộ câu hỏi khó hơn (+30%), trang 33, Chương 6, câu 24."
+  },
+  {
+    "id": "c6_025",
+    "level": "Vận dụng",
+    "topic": "Thuyết MO · So sánh hai sơ đồ năng lượng",
+    "q": "Trong hai phân tử N₂ và O₂, phân tử nào có tính thuận từ và vì sao?",
+    "opts": [
+      "N₂, vì N₂ có electron độc thân",
+      "O₂, vì O₂ có 2 electron độc thân trong MO π₂p*, nên thuận từ",
+      "Cả hai đều nghịch từ hoàn toàn",
+      "Cả hai đều thuận từ vì đều có liên kết ba"
+    ],
+    "a": 1,
+    "exp": "O₂ có hai electron độc thân nên thuận từ, còn N₂ không có electron độc thân nên nghịch từ.",
+    "optionExp": [
+      "Sai. N₂ không có electron độc thân.",
+      "Đúng.",
+      "Sai. O₂ không nghịch từ hoàn toàn.",
+      "Sai. Liên kết ba không quyết định từ tính."
+    ],
+    "src": "PDF Hóa đại cương 1 – Bộ câu hỏi khó hơn (+30%), trang 33, Chương 6, câu 25."
+  },
+  {
+    "id": "c6_026",
+    "level": "Vận dụng",
+    "topic": "Thuyết MO · Tính bậc liên kết",
+    "q": "Ion NO⁺ có cấu hình electron tương đương với N₂. Bậc liên kết của NO⁺ là bao nhiêu?",
+    "opts": [
+      "2",
+      "2,5",
+      "3",
+      "3,5"
+    ],
+    "a": 2,
+    "exp": "NO⁺ có 14 electron như N₂ nên BO = 3.",
+    "optionExp": [
+      "Sai. Bậc 2 là của O₂ hoặc các trường hợp khác.",
+      "Sai. 2,5 là bậc của O₂⁺.",
+      "Đúng.",
+      "Sai. Bậc không thể vượt 3 với cấu hình này."
+    ],
+    "src": "PDF Hóa đại cương 1 – Bộ câu hỏi khó hơn (+30%), trang 34, Chương 6, câu 26."
+  },
+  {
+    "id": "c6_027",
+    "level": "Vận dụng",
+    "topic": "Thuyết MO · So sánh độ bền",
+    "q": "Trong hai tiểu phân N₂ và N₂⁺, tiểu phân nào có bậc liên kết thấp hơn và liên kết dài hơn?",
+    "opts": [
+      "N₂, vì bậc liên kết cao hơn",
+      "N₂⁺, vì bậc liên kết thấp hơn (2,5 so với 3) nên liên kết yếu hơn và dài hơn",
+      "Hai tiểu phân có độ dài bằng nhau",
+      "N₂⁺, vì có thêm electron"
+    ],
+    "a": 1,
+    "exp": "N₂⁺ có BO = 2,5 < 3, nên liên kết yếu hơn và dài hơn.",
+    "optionExp": [
+      "Sai. N₂ có bậc cao hơn nên liên kết ngắn và bền hơn.",
+      "Đúng.",
+      "Sai. Bậc khác nhau nên độ dài khác nhau.",
+      "Sai. N₂⁺ mất đi một electron, không có thêm."
+    ],
+    "src": "PDF Hóa đại cương 1 – Bộ câu hỏi khó hơn (+30%), trang 34, Chương 6, câu 27."
+  },
+  {
+    "id": "c6_028",
+    "level": "Thông hiểu",
+    "topic": "Thuyết dãy · Sự hình thành dải năng lượng",
+    "q": "Vì sao các mức năng lượng trong tinh thể có thể coi như tạo thành một dải liên tục?",
+    "opts": [
+      "Vì tinh thể chỉ chứa một nguyên tử",
+      "Vì số nguyên tử rất lớn làm số mức năng lượng rất nhiều và nằm sát nhau, chênh lệch giữa hai mức kế cận rất nhỏ",
+      "Vì electron trong tinh thể không có năng lượng",
+      "Vì orbital hoá trị biến mất khi tạo tinh thể"
+    ],
+    "a": 1,
+    "exp": "Với số lượng mức rất lớn, khoảng cách giữa các mức trở nên không đáng kể, tạo thành dải.",
+    "optionExp": [
+      "Sai. Một nguyên tử chỉ có một mức, không tạo dải.",
+      "Đúng.",
+      "Sai. Electron có năng lượng xác định.",
+      "Sai. Orbital hoá trị không biến mất, mà kết hợp thành các mức phân tử."
+    ],
+    "src": "PDF Hóa đại cương 1 – Bộ câu hỏi khó hơn (+30%), trang 35, Chương 6, câu 28."
+  },
+  {
+    "id": "c6_029",
+    "level": "Vận dụng",
+    "topic": "Thuyết dãy · Vùng hoá trị và vùng dẫn",
+    "q": "Trong ba loại vật liệu (dẫn điện, bán dẫn, cách điện), mô tả nào đúng nhất về vùng hoá trị và vùng dẫn?",
+    "opts": [
+      "Dẫn điện có vùng hoá trị và vùng dẫn chồng lấp; bán dẫn có vùng cấm hẹp; cách điện có vùng cấm rộng",
+      "Dẫn điện có vùng cấm rộng nhất; cách điện không có vùng hoá trị",
+      "Bán dẫn có hai vùng luôn chồng lấp hoàn toàn; dẫn điện có vùng cấm lớn",
+      "Cả ba loại đều có vùng cấm bằng nhau"
+    ],
+    "a": 0,
+    "exp": "Kim loại không có vùng cấm (vùng chồng lấp), bán dẫn có vùng cấm hẹp, cách điện có vùng cấm rộng.",
+    "optionExp": [
+      "Đúng.",
+      "Sai. Kim loại không có vùng cấm rộng, cách điện vẫn có vùng hoá trị.",
+      "Sai. Bán dẫn không chồng lấp hoàn toàn, và kim loại không có vùng cấm lớn.",
+      "Sai. Vùng cấm khác nhau rõ rệt giữa các loại."
+    ],
+    "src": "PDF Hóa đại cương 1 – Bộ câu hỏi khó hơn (+30%), trang 35, Chương 6, câu 29."
+  },
+  {
+    "id": "c6_030",
+    "level": "Vận dụng cao",
+    "topic": "Thuyết dãy · Bài tập vùng cấm",
+    "q": "Vùng cấm của các nguyên tố nhóm IVA giảm dần khi đi từ Si đến Sn. Theo tài liệu, bộ giá trị đúng theo thứ tự Si, Ge, Sn (kJ/mol) là gì?",
+    "opts": [
+      "104,6; 58,6; 7,5",
+      "58,6; 104,6; 7,5",
+      "7,5; 58,6; 104,6",
+      "104,6; 7,5; 58,6"
+    ],
+    "a": 0,
+    "exp": "Vùng cấm giảm dần khi bán kính nguyên tử tăng và xen phủ orbital yếu đi: Si (104,6) > Ge (58,6) > Sn (7,5).",
+    "optionExp": [
+      "Đúng.",
+      "Sai. Ge không thể có vùng cấm lớn hơn Si.",
+      "Sai. Thứ tự đảo ngược với xu hướng.",
+      "Sai. Sn phải có vùng cấm nhỏ nhất, không phải Ge."
+    ],
+    "src": "PDF Hóa đại cương 1 – Bộ câu hỏi khó hơn (+30%), trang 35, Chương 6, câu 30."
+  }
 ];
 
 function shuffleQuestions(){
@@ -198,9 +798,8 @@ function render(){
  $('qCounter').textContent=`Câu ${current+1}/${questions.length}`;
  $('topic').textContent=item.topic;
  $('question').textContent=item.q;
- const levelNames=['Nhận biết','Thông hiểu','Vận dụng'];
- $('levelTag').textContent=levelNames[item.level];
- $('levelTag').className='tag '+(['level-basic','level-mid','level-hard'][item.level]);
+ $('levelTag').textContent=item.level;
+ $('levelTag').className='tag '+(item.level==='Thông hiểu'?'level-mid':(item.level==='Vận dụng'||item.level==='Vận dụng cao')?'level-hard':'level-basic');
  $('options').innerHTML='';
  item.opts.forEach((opt,i)=>{
   const label=document.createElement('label');
@@ -227,9 +826,8 @@ function render(){
 function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 
 function buildOptionReview(item, selectedIndex) {
-  const correctText = item.opts[item.a];
   return '<div class="option-review" aria-label="Giải thích cả bốn đáp án"><h4>Giải thích cả 4 phương án</h4>' +
-    '<p class="review-intro">Đối chiếu từng lựa chọn để thấy vì sao đáp án đúng phù hợp và các phương án còn lại chưa phù hợp.</p>' +
+    '<p class="review-intro">Phần giải thích riêng cho từng lựa chọn được lấy từ bộ câu hỏi khó hơn trong PDF.</p>' +
     item.opts.map((option, i) => {
       const correct = i === item.a;
       const chosen = i === selectedIndex;
@@ -238,11 +836,10 @@ function buildOptionReview(item, selectedIndex) {
       else if (chosen && !correct) status = 'BẠN CHỌN · CHƯA CHÍNH XÁC';
       else if (correct) status = 'ĐÁP ÁN ĐÚNG';
       else status = 'PHƯƠNG ÁN CHƯA ĐÚNG';
+      const specific = Array.isArray(item.optionExp) ? (item.optionExp[i] || '') : '';
       const reason = correct
-        ? 'Vì sao đúng: ' + item.exp
-        : 'Vì sao không chọn: phương án này nêu “' + option +
-          '”, nhưng nội dung cần phù hợp với câu hỏi “' + item.q +
-          '”. Đáp án phù hợp là “' + correctText + '”. ' + item.exp;
+        ? 'Vì sao đúng: ' + item.exp + (specific && !/^Đúng\.?$/i.test(specific) ? ' ' + specific : '')
+        : 'Vì sao không chọn: ' + (specific || ('Đáp án phù hợp là “' + item.opts[item.a] + '”.'));
       return '<div class="option-explain ' + (correct ? 'is-correct' : 'is-wrong') +
         (chosen ? ' is-selected' : '') + '">' +
         '<span class="option-mark">' + letters[i] + '.</span><p><strong>' + status + '</strong><br>' +

@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-title" content="Ôn tập Hóa 30 câu" />
+<meta name="theme-color" content="#123b73" />
+<title>Ôn tập Hóa đại cương 1 – Thuyết VB, lai hoá, MO & thuyết dãy</title>
+<style>
+:root{--navy:#123b73;--blue:#2457a6;--blue2:#eaf1fc;--ink:#172235;--muted:#65748a;--line:#dce4ef;--bg:#f4f7fb;--green:#18794e;--greenbg:#eaf7f0;--red:#b42318;--redbg:#fff0ee;--amber:#946200;--amberbg:#fff7df;--white:#fff;--shadow:0 12px 35px rgba(20,45,80,.08)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.55}
+.topbar{background:linear-gradient(120deg,#102f5c,#2457a6);color:white;padding:26px 18px 30px}.topinner{max-width:1080px;margin:auto}.eyebrow{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;opacity:.82;font-weight:700}.topbar h1{margin:7px 0 8px;font-size:clamp(1.5rem,3vw,2.25rem);line-height:1.2}.topbar p{margin:0;max-width:760px;color:#e6efff}.sourcechips{display:flex;flex-wrap:wrap;gap:8px;margin-top:17px}.sourcechips span{border:1px solid #ffffff50;background:#ffffff14;border-radius:999px;padding:5px 10px;font-size:.8rem}
+.wrap{max-width:1080px;margin:22px auto 56px;padding:0 16px}.layout{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:18px;align-items:start}.panel,.sidecard{background:var(--white);border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow)}.panel{padding:clamp(17px,3vw,28px)}.side{display:grid;gap:14px;position:sticky;top:14px}.sidecard{padding:17px}.sidecard h3{font-size:.95rem;margin:0 0 12px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:9px}.stat{background:#f5f8fc;border-radius:12px;padding:10px}.stat strong{display:block;font-size:1.35rem;color:var(--navy);font-variant-numeric:tabular-nums}.stat small{color:var(--muted)}
+.progressline{height:9px;border-radius:99px;background:#e7edf5;overflow:hidden;margin:10px 0 6px}.progressfill{height:100%;width:0;background:linear-gradient(90deg,#2457a6,#4f83d0);transition:width .2s}.tiny{font-size:.82rem;color:var(--muted)}.qnav{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}.qnav button{border:1px solid var(--line);background:#fff;border-radius:9px;padding:7px 0;font-weight:700;color:#526176;cursor:pointer}.qnav button.current{background:var(--navy);border-color:var(--navy);color:white}.qnav button.done{background:var(--greenbg);border-color:#b8dfc9;color:var(--green)}.qnav button.wrong{background:var(--redbg);border-color:#f1c2bd;color:var(--red)}
+.meta{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:18px}.tag{display:inline-flex;align-items:center;border-radius:999px;padding:5px 10px;font-size:.77rem;font-weight:800}.level-basic{background:#eaf7f0;color:#17633f}.level-mid{background:#fff5df;color:#8a5a00}.level-hard{background:#f2eafe;color:#6535a3}.topic{color:var(--muted);font-size:.82rem;font-weight:600}.qtitle{font-size:clamp(1.1rem,2.4vw,1.42rem);font-weight:750;line-height:1.45;margin:0 0 19px}.options{display:grid;gap:10px}.option{display:flex;gap:12px;align-items:flex-start;border:1.5px solid var(--line);border-radius:13px;padding:13px 14px;cursor:pointer;transition:.15s;background:#fff}.option:hover{border-color:#8eabd6;background:#f9fbff}.option.selected{border-color:var(--blue);background:var(--blue2)}.option.correct{border-color:#7bc49e;background:var(--greenbg)}.option.incorrect{border-color:#e49a93;background:var(--redbg)}.letter{flex:0 0 27px;height:27px;border-radius:8px;background:#edf1f7;color:#43536b;display:grid;place-items:center;font-weight:800;font-size:.83rem}.option.selected .letter{background:var(--blue);color:white}.option.correct .letter{background:var(--green);color:white}.option.incorrect .letter{background:var(--red);color:white}.option-text{padding-top:1px}.option input{position:absolute;opacity:0;pointer-events:none}
+.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:22px}.btn{border:0;border-radius:11px;padding:11px 17px;font-weight:750;cursor:pointer;font-size:.93rem}.btn-primary{background:var(--navy);color:white}.btn-primary:hover{background:#0c2c56}.btn-secondary{background:#edf2f8;color:#30415b}.btn-secondary:disabled,.btn-primary:disabled{opacity:.45;cursor:not-allowed}.feedback{display:none;margin-top:18px;border-radius:14px;padding:17px;border:1px solid}.feedback.show{display:block}.feedback.good{background:var(--greenbg);border-color:#b8dfc9}.feedback.bad{background:var(--redbg);border-color:#f1c2bd}.feedback h3{margin:0 0 7px;font-size:1rem}.feedback p{margin:7px 0}.answerline{font-weight:800}.explain{font-size:.93rem}.source-ref{font-size:.78rem;color:var(--muted);margin-top:10px!important;border-top:1px solid #00000012;padding-top:8px}.footer-actions{display:flex;justify-content:space-between;gap:10px;margin-top:19px}.hidden{display:none!important}
+.intro h2,.result h2{margin:0 0 8px;font-size:1.4rem}.intro p{color:#526176;margin:0 0 16px}.howto{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:17px 0 20px}.howto div{background:#f5f8fc;border:1px solid var(--line);padding:12px;border-radius:12px}.howto b{display:block;color:var(--navy);font-size:.9rem}.howto span{display:block;color:var(--muted);font-size:.82rem;margin-top:3px}.result{text-align:left}.scorecircle{width:116px;height:116px;border-radius:50%;border:9px solid #d9e5f5;display:grid;place-items:center;margin:18px 0;color:var(--navy)}.scorecircle strong{font-size:1.8rem;line-height:1}.result-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:15px 0}.result-grid div{background:#f5f8fc;padding:12px;border-radius:12px}.result-grid strong{display:block;font-size:1.3rem;color:var(--navy)}.reviewlist{display:grid;gap:8px;margin-top:16px}.reviewitem{border:1px solid var(--line);border-radius:11px;padding:11px 12px;background:#fff;text-align:left;cursor:pointer}.reviewitem b{display:block}.reviewitem small{color:var(--muted)}.sourcebox{margin-top:17px;padding:13px 14px;background:#f6f8fb;border:1px solid var(--line);border-radius:12px;color:#526176;font-size:.82rem}.kbd{font-family:ui-monospace,monospace;background:#edf1f7;border-radius:5px;padding:1px 5px}
+@media(max-width:820px){.layout{grid-template-columns:1fr}.side{position:static;grid-template-columns:1fr 1fr}.navcard{grid-column:1/-1}.qnav{grid-template-columns:repeat(10,1fr)}}
+@media(max-width:520px){.side{grid-template-columns:1fr}.howto{grid-template-columns:1fr}.qnav{grid-template-columns:repeat(6,1fr)}.footer-actions{flex-direction:column}.footer-actions .btn{width:100%}.actions .btn{flex:1}}
+
+/* iPad / touch-screen refinements */
+html { -webkit-text-size-adjust: 100%; }
+body { min-height: 100vh; padding-bottom: env(safe-area-inset-bottom); }
+button, .option { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+button:focus-visible, .option:focus-within { outline: 3px solid #6e9ce5; outline-offset: 3px; }
+@media (max-width: 980px) {
+  .layout { grid-template-columns: 1fr; }
+  .side { position: static; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .navcard { grid-column: 1 / -1; }
+  .qnav { grid-template-columns: repeat(10, minmax(0, 1fr)); }
+}
+@media (pointer: coarse) {
+  .topbar { padding-top: max(26px, env(safe-area-inset-top)); }
+  .wrap { padding-left: max(16px, env(safe-area-inset-left)); padding-right: max(16px, env(safe-area-inset-right)); }
+  .option { min-height: 58px; padding: 16px; font-size: 1rem; align-items: center; }
+  .letter { flex-basis: 34px; height: 34px; font-size: .95rem; }
+  .btn { min-height: 48px; padding: 13px 18px; font-size: 1rem; }
+  .qnav button { min-height: 44px; font-size: .95rem; }
+  .reviewitem { min-height: 54px; padding: 14px; }
+  .sidecard { padding: 18px; }
+}
+@media (max-width: 640px) {
+  .side { grid-template-columns: 1fr; }
+  .howto { grid-template-columns: 1fr; }
+  .qnav { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .footer-actions { flex-direction: column; }
+  .footer-actions .btn { width: 100%; }
+  .actions .btn { flex: 1 1 100%; }
+  .topbar { padding-left: max(18px, env(safe-area-inset-left)); padding-right: max(18px, env(safe-area-inset-right)); }
+}
+@media (hover: hover) and (pointer: fine) {
+  .option:hover { border-color: #8eabd6; background: #f9fbff; }
+  .btn-primary:hover { background: #0c2c56; }
+}
+
+</style>
+</head>
+<body>
+<header class="topbar"><div class="topinner">
+  <div class="eyebrow">Hóa đại cương 1 · Chương 6</div>
+  <h1>30 câu trắc nghiệm: Thuyết VB – Lai hoá – Thuyết MO – Thuyết dãy</h1>
+  <p>Bộ câu hỏi được biên soạn theo hai tài liệu PDF bạn đã gửi. Câu hỏi có phân hoá mức độ và giải thích sau khi nộp đáp án.</p>
+  <div class="sourcechips"><span>Thuyết VB & Lai hoá · 4 trang</span><span>Thuyết MO & Thuyết dãy · 2 trang</span><span>30 câu · 4 lựa chọn</span></div>
+</div></header>
+<main class="wrap">
+  <section id="intro" class="panel intro">
+    <h2>Bắt đầu ôn tập</h2>
+    <p>Chọn một đáp án cho mỗi câu rồi nhấn <b>Kiểm tra đáp án</b>. Hệ thống sẽ hiện đáp án đúng, giải thích vì sao đúng và nhắc lại kiến thức dễ nhầm.</p>
+    <div class="howto">
+      <div><b>1. Làm lần lượt</b><span>Có thể chuyển câu bằng nút điều hướng hoặc bảng số câu.</span></div>
+      <div><b>2. Xem giải thích</b><span>Mỗi câu có phần phân tích và dẫn trang tài liệu tương ứng.</span></div>
+      <div><b>3. Ôn câu sai</b><span>Kết thúc bài, xem lại những câu sai và mở lại lời giải.</span></div>
+    </div>
+    <div class="sourcebox"><b>Lưu ý:</b> Ngay khi bắt đầu và mỗi lần bấm “Làm lại”, hệ thống sẽ xáo trộn thứ tự 30 câu; đáp án, giải thích và tài liệu tham khảo luôn đi kèm đúng câu hỏi.<br><b>Phân bố mức độ:</b> Nhận biết – thông hiểu – vận dụng. Nội dung gồm liên kết σ/π, tính bão hoà và định hướng, độ bền liên kết, lai hoá sp đến sp³d², MO liên kết/phản liên kết/không liên kết, bậc liên kết, thứ tự mức năng lượng và vùng năng lượng trong tinh thể.</div>
+    <div class="actions"><button class="btn btn-primary" id="startBtn">Bắt đầu làm bài <span aria-hidden="true">→</span></button></div>
+  </section>
+
+  <section id="quiz" class="layout hidden">
+    <div class="panel">
+      <div class="meta"><span id="levelTag" class="tag level-basic">Nhận biết</span><span id="topic" class="topic">Thuyết VB</span></div>
+      <div id="qCounter" class="tiny">Câu 1/30</div>
+      <h2 id="question" class="qtitle"></h2>
+      <div id="options" class="options"></div>
+      <div id="feedback" class="feedback" aria-live="polite"></div>
+      <div class="actions">
+        <button id="checkBtn" class="btn btn-primary">Kiểm tra đáp án</button>
+        <button id="clearBtn" class="btn btn-secondary">Bỏ chọn</button>
+      </div>
+      <div class="footer-actions">
+        <button id="prevBtn" class="btn btn-secondary">← Câu trước</button>
+        <button id="nextBtn" class="btn btn-primary">Câu tiếp theo →</button>
+      </div>
+    </div>
+    <aside class="side">
+      <div class="sidecard">
+        <h3>Tiến độ làm bài</h3>
+        <div class="stats"><div class="stat"><strong id="answeredCount">0</strong><small>Đã trả lời</small></div><div class="stat"><strong id="correctCount">0</strong><small>Đúng</small></div></div>
+        <div class="progressline"><div id="progressFill" class="progressfill"></div></div>
+        <div id="progressText" class="tiny">0/30 câu đã kiểm tra</div>
+      </div>
+      <div class="sidecard navcard">
+        <h3>Đi đến câu hỏi</h3>
+        <div id="qnav" class="qnav"></div>
+        <p class="tiny" style="margin:10px 0 0">Xanh: đã đúng · Đỏ: đã sai · Xanh đậm: câu hiện tại.</p>
+      </div>
+      <div class="sidecard">
+        <h3>Hoàn thành bài?</h3>
+        <p class="tiny">Bạn có thể kết thúc bất cứ lúc nào. Những câu chưa kiểm tra sẽ được tính là chưa trả lời.</p>
+        <button id="finishBtn" class="btn btn-secondary" style="width:100%">Nộp bài & xem kết quả</button>
+      </div>
+    </aside>
+  </section>
+
+  <section id="result" class="panel result hidden">
+    <h2>Kết quả ôn tập</h2>
+    <p id="resultMessage" class="tiny"></p>
+    <div class="scorecircle"><div><strong id="score">0/30</strong><div class="tiny">điểm đúng</div></div></div>
+    <div class="result-grid"><div><strong id="rightTotal">0</strong><span class="tiny">Câu đúng</span></div><div><strong id="wrongTotal">0</strong><span class="tiny">Câu sai</span></div><div><strong id="blankTotal">0</strong><span class="tiny">Chưa làm</span></div></div>
+    <h3>Những câu cần ôn lại</h3>
+    <div id="reviewList" class="reviewlist"></div>
+    <div class="actions"><button id="restartBtn" class="btn btn-primary">Làm lại · Đảo thứ tự câu</button><button id="backReviewBtn" class="btn btn-secondary">Quay lại câu hỏi</button></div>
+    <div class="sourcebox">Gợi ý: Với câu sai, hãy đọc phần giải thích rồi quay lại tài liệu gốc theo số trang ghi dưới mỗi lời giải.</div>
+  </section>
+</main>
+<script>
+const questions = [
+ {level:0,topic:'Thuyết VB · Nguyên tắc hình thành liên kết',q:'Theo thuyết VB, liên kết cộng hoá trị được hình thành chủ yếu do quá trình nào?',opts:['Sự chuyển hoàn toàn electron từ nguyên tử này sang nguyên tử khác.','Sự xen phủ các orbital hoá trị của những nguyên tử tham gia liên kết.','Sự hút tĩnh điện giữa các ion trái dấu trong mạng tinh thể.','Sự kết hợp các hạt nhân nguyên tử thành một hạt nhân mới.'],a:1,exp:'Thuyết VB xem liên kết hoá học là kết quả của sự xen phủ các orbital của các nguyên tử tham gia liên kết. Khi một liên kết cộng hoá trị hình thành, có 2 electron trong vùng xen phủ. Vì vậy, phương án B nêu đúng bản chất của mô hình VB; các phương án còn lại mô tả những quá trình khác.',src:'Tài liệu “Thuyết VB – Lai hoá”, trang 1.'},
+ {level:0,topic:'Thuyết VB · Liên kết σ và π',q:'Hai kiểu xen phủ orbital căn bản và loại liên kết tương ứng được ghép đúng ở phương án nào?',opts:['Xen phủ trục tạo liên kết π; xen phủ bên tạo liên kết σ.','Xen phủ trục tạo liên kết σ; xen phủ bên tạo liên kết π.','Cả xen phủ trục và xen phủ bên đều chỉ tạo liên kết σ.','Cả xen phủ trục và xen phủ bên đều chỉ tạo liên kết π.'],a:1,exp:'Xen phủ trục (axial overlap) tạo liên kết sigma (σ). Xen phủ bên (sideway overlap) tạo liên kết pi (π). Đây là cặp khái niệm cần nhớ chính xác vì rất dễ đảo ngược khi làm trắc nghiệm.',src:'Tài liệu “Thuyết VB – Lai hoá”, trang 1–2 (hình minh hoạ σ và π ở trang 2).'},
+ {level:1,topic:'Thuyết VB · Tính bão hoà',q:'Phát biểu nào diễn đạt chính xác nhất tính bão hoà của liên kết cộng hoá trị theo thuyết VB?',opts:['Một nguyên tử luôn tạo được số liên kết bằng số electron của nó.','Số liên kết cộng hoá trị tạo thành tối đa bằng số orbital hoá trị của nguyên tử; số liên kết thực tế còn có thể bị giới hạn bởi các yếu tố khác.','Mỗi nguyên tử luôn tạo được tối đa 8 liên kết cộng hoá trị.','Số liên kết chỉ phụ thuộc vào kích thước nguyên tử, không liên quan đến orbital.'],a:1,exp:'Theo tài liệu, số liên kết cộng hoá trị tạo thành tối đa bằng số orbital hoá trị của nguyên tử. Tuy nhiên, số liên kết quanh nguyên tử trung tâm còn bị giới hạn bởi số electron hoá trị của các nguyên tử tham gia liên kết và không gian chung quanh nguyên tử. Do đó, trong thực tế thường khó đạt tới số orbital hoá trị tối đa. Phương án B giữ đủ cả quy tắc và lưu ý này.',src:'Tài liệu “Thuyết VB – Lai hoá”, trang 2.'},
+ {level:0,topic:'Thuyết VB · Tính định hướng',q:'Vì sao liên kết cộng hoá trị có tính định hướng theo thuyết VB?',opts:['Vì orbital chỉ có thể xen phủ cực đại theo một số hướng nhất định trong không gian.','Vì electron luôn chuyển động trên những đường tròn cố định.','Vì mọi liên kết cộng hoá trị đều tạo góc 180°.','Vì các nguyên tử trong phân tử luôn nằm trên cùng một mặt phẳng.'],a:0,exp:'Thuyết VB cho rằng liên kết bền cần sự xen phủ orbital cực đại. Sự xen phủ cực đại chỉ xảy ra theo những hướng nhất định, nên liên kết cộng hoá trị có tính định hướng. Tính định hướng góp phần quyết định dạng hình học xác định của phân tử; không phải mọi phân tử đều có góc 180° hay cùng phẳng.',src:'Tài liệu “Thuyết VB – Lai hoá”, trang 2.'},
+ {level:2,topic:'Thuyết VB · Độ bền liên kết',q:'Xét theo các tiêu chí trong tài liệu, liên kết cộng hoá trị sẽ bền hơn khi tập hợp điều kiện nào được thoả mãn?',opts:['Hai orbital có năng lượng chênh lệch lớn, vùng xen phủ nhỏ và mật độ electron thấp.','Hai orbital có năng lượng gần nhau, thể tích vùng xen phủ lớn và mật độ electron trong vùng xen phủ cao.','Hai orbital có năng lượng gần nhau nhưng không cần xen phủ.','Chỉ cần orbital có kích thước giống nhau, không phụ thuộc mật độ electron.'],a:1,exp:'Tài liệu nêu ba yếu tố làm độ bền liên kết cộng hoá trị tăng: (1) năng lượng của hai orbital liên kết càng gần nhau; (2) thể tích vùng xen phủ càng lớn; (3) mật độ electron trong vùng xen phủ càng cao. Có thể ghi nhớ bằng ba từ khoá: đồng năng – xen phủ – mật độ.',src:'Tài liệu “Thuyết VB – Lai hoá”, trang 2.'},
+ {level:0,topic:'Lai hoá orbital · Quy tắc số lượng',q:'Một nguyên tử có 4 orbital nguyên tử tham gia lai hoá. Theo thuyết lai hoá, số orbital lai hoá tạo thành là bao nhiêu?',opts:['2 orbital.','3 orbital.','4 orbital.','8 orbital.'],a:2,exp:'Quy tắc của thuyết lai hoá: có bao nhiêu orbital nguyên tử tham gia lai hoá thì có bấy nhiêu orbital lai hoá được tạo thành. Vì có 4 orbital nguyên tử tham gia nên tạo ra 4 orbital lai hoá; số lượng được bảo toàn trong quá trình lai hoá.',src:'Tài liệu “Thuyết VB – Lai hoá”, trang 3.'},
+ {level:1,topic:'Lai hoá orbital · Đặc điểm orbital lai hoá',q:'Đặc điểm nào sau đây phù hợp với các orbital lai hoá được tạo thành theo tài liệu?',opts:['Có hình dạng và năng lượng khác nhau hoàn toàn, phân bố ngẫu nhiên.','Có hình dạng và năng lượng giống nhau, phân bố đối xứng trong không gian phù hợp với góc liên kết.','Luôn có năng lượng cao hơn mọi orbital nguyên tử ban đầu.','Chỉ có thể phân bố trên một đường thẳng.'],a:1,exp:'Các orbital lai hoá tạo thành có hình dạng và năng lượng giống nhau. Chúng phân bố đối xứng trong không gian sao cho phù hợp với góc liên kết của phân tử. Không nên nhầm đặc điểm này với các orbital nguyên tử ban đầu vốn có thể khác dạng và khác định hướng.',src:'Tài liệu “Thuyết VB – Lai hoá”, trang 3.'},
+ {level:1,topic:'Lai hoá orbital · Bản chất toán học',q:'Về mặt toán học, orbital lai hoá được mô tả như thế nào?',opts:['Là tổng số electron của nguyên tử.','Là tổ hợp tuyến tính của các orbital nguyên tử.','Là một orbital mới được tạo ra từ sự kết hợp của các hạt nhân.','Là orbital phản liên kết của phân tử.'],a:1,exp:'Tài liệu nêu rõ: về mặt toán học, các orbital lai hoá là tổ hợp tuyến tính của các orbital nguyên tử (AO). Lai hoá là sự tổ hợp các AO hoá trị trong cùng một nguyên tử, không phải sự kết hợp hạt nhân và cũng không đồng nghĩa với orbital phản liên kết của thuyết MO.',src:'Tài liệu “Thuyết VB – Lai hoá”, trang 3.'},
+ {level:0,topic:'Lai hoá orbital · sp',q:'Bộ thông tin nào mô tả đúng kiểu lai hoá sp theo bảng tổng hợp ở tài liệu?',opts:['Tạo 2 orbital lai hoá, dạng thẳng, góc 180°, ví dụ BeCl₂.','Tạo 3 orbital lai hoá, tam giác phẳng, góc 120°, ví dụ BF₃.','Tạo 4 orbital lai hoá, tứ diện, góc 109,5°, ví dụ CH₄.','Tạo 6 orbital lai hoá, bát diện, góc 90°, ví dụ SF₆.'],a:0,exp:'Lai hoá sp hình thành từ 1 orbital s và 1 orbital p, tạo 2 orbital lai hoá. Chúng phân bố theo dạng thẳng với góc 180°. Tài liệu dùng BeCl₂ làm ví dụ. Các lựa chọn còn lại lần lượt mô tả sp², sp³ và sp³d².',src:'Tài liệu “Thuyết VB – Lai hoá”, trang 4.'},
+ {level:1,topic:'Lai hoá orbital · sp²',q:'Nguyên tử trung tâm có trạng thái lai hoá sp² sẽ có đặc trưng nào?',opts:['2 orbital lai hoá, dạng thẳng, 180°.','3 orbital lai hoá, tam giác phẳng, 120°.','4 orbital lai hoá, tứ diện, 109,5°.','5 orbital lai hoá, lưỡng tháp tam giác.'],a:1,exp:'sp² gồm 1 orbital s và 2 orbital p tham gia lai hoá, tạo 3 orbital lai hoá. Theo bảng trang 4, chúng phân bố theo dạng tam giác phẳng với góc 120°; ví dụ minh hoạ là BF₃.',src:'Tài liệu “Thuyết VB – Lai hoá”, trang 4.'},
+ {level:1,topic:'Lai hoá orbital · sp³',q:'Cặp thông tin nào đúng với trạng thái lai hoá sp³?',opts:['3 orbital lai hoá – tam giác phẳng – 120° – BF₃.','4 orbital lai hoá – tứ diện – 109,5° – CH₄ hoặc NH₄⁺.','5 orbital lai hoá – lưỡng tháp tam giác – PCl₅.','6 orbital lai hoá – bát diện – SF₆.'],a:1,exp:'sp³ được tạo bởi 1 orbital s và 3 orbital p, tạo thành 4 orbital lai hoá tương đương. Chúng định hướng theo hình tứ diện với góc khoảng 109,5°. Tài liệu nêu CH₄ và NH₄⁺ làm ví dụ. Hãy phân biệt sp³ với sp² (3 orbital, 120°) và sp³d (5 orbital).',src:'Tài liệu “Thuyết VB – Lai hoá”, trang 4.'},
+ {level:2,topic:'Lai hoá orbital · sp³d và sp³d²',q:'Phương án nào ghép đúng cả hai kiểu lai hoá mở rộng?',opts:['sp³d: 6 orbital, bát diện, SF₆; sp³d²: 5 orbital, lưỡng tháp tam giác, PCl₅.','sp³d: 5 orbital, lưỡng tháp tam giác, PCl₅; sp³d²: 6 orbital, bát diện, SF₆.','sp³d: 4 orbital, tứ diện, CH₄; sp³d²: 3 orbital, tam giác phẳng, BF₃.','sp³d: 2 orbital, thẳng, BeCl₂; sp³d²: 4 orbital, tứ diện, NH₄⁺.'],a:1,exp:'sp³d có 5 orbital lai hoá, hình lưỡng tháp tam giác; ví dụ PCl₅. sp³d² có 6 orbital lai hoá, hình bát diện; ví dụ SF₆. Chú ý không đảo số lượng 5 và 6 cũng như hai dạng hình học tương ứng.',src:'Tài liệu “Thuyết VB – Lai hoá”, trang 4.'},
+ {level:2,topic:'Lai hoá orbital · Nguyên tử trung tâm',q:'Khi xác định trạng thái lai hoá để giải thích góc nối và dạng hình học phân tử, theo tài liệu thông thường cần tập trung vào đâu?',opts:['Tất cả nguyên tử biên, không cần xét nguyên tử trung tâm.','Chỉ các nguyên tử có khối lượng lớn nhất.','Nguyên tử trung tâm, không cần xét dạng lai hoá của nguyên tử biên trong cách xét thông thường này.','Chỉ nguyên tử hydrogen vì có orbital 1s.'],a:2,exp:'Tài liệu lưu ý thông thường chỉ quan tâm trạng thái lai hoá của nguyên tử trung tâm, không quan tâm dạng lai hoá của các nguyên tử biên vì chúng không ảnh hưởng đến góc nối và dạng hình học phân tử theo cách trình bày ở đây. Đây là lưu ý về phạm vi xét lai hoá trong chương.',src:'Tài liệu “Thuyết VB – Lai hoá”, trang 3.'},
+ {level:0,topic:'Thuyết MO · Mô hình phân tử',q:'Theo thuyết MO, phân tử được xem như thế nào?',opts:['Là tập hợp các nguyên tử độc lập, electron chỉ thuộc riêng từng nguyên tử.','Là một “hệ nguyên tử phức tạp” gồm các hạt nhân và các electron thuộc về phân tử.','Là một mạng chỉ gồm các ion dương.','Là một hệ chỉ có electron, không có hạt nhân.'],a:1,exp:'Thuyết MO xem phân tử như một hệ nguyên tử phức tạp gồm các hạt nhân và electron thuộc về toàn phân tử. Đây là điểm khác với cách mô tả liên kết định chỗ trong thuyết VB: thuyết MO xét các orbital phân tử và electron thuộc hệ phân tử.',src:'Tài liệu “Thuyết MO – Thuyết dãy”, trang 1.'},
+ {level:0,topic:'Thuyết MO · LCAO',q:'Theo nguyên tắc kết hợp tuyến tính các AO để tạo MO, nếu có 5 AO tham gia kết hợp thì có bao nhiêu MO được tạo thành?',opts:['2 MO.','3 MO.','5 MO.','10 MO.'],a:2,exp:'Các MO được tạo thành từ sự kết hợp tuyến tính của các AO. Quy tắc được nêu trực tiếp trong tài liệu: có bao nhiêu AO tham gia kết hợp thì có bấy nhiêu MO tạo thành. Vì vậy 5 AO tạo thành 5 MO.',src:'Tài liệu “Thuyết MO – Thuyết dãy”, trang 1.'},
+ {level:1,topic:'Thuyết MO · MO liên kết và phản liên kết',q:'Khi hai AO kết hợp tuyến tính trong trường hợp đơn giản nhất, kết quả nào được mô tả đúng?',opts:['Chỉ tạo một MO liên kết.','Tạo hai MO: một MO liên kết và một MO phản liên kết, ứng với hai hàm sóng ngược nhau.','Tạo ba MO liên kết có năng lượng bằng nhau.','Không tạo MO vì chỉ có hai AO.'],a:1,exp:'Hai AO kết hợp tuyến tính tạo ra hai MO có hai hàm sóng ngược nhau. Sự kết hợp tạo MO⁺ được gọi là xen phủ dương, tạo MO liên kết; sự kết hợp tạo MO⁻ được gọi là xen phủ âm, tạo MO phản liên kết. Đây là cặp MO cơ bản cần phân biệt.',src:'Tài liệu “Thuyết MO – Thuyết dãy”, trang 1.'},
+ {level:0,topic:'Thuyết MO · Mức năng lượng',q:'So với các AO ban đầu, mối quan hệ năng lượng nào đúng?',opts:['MO liên kết có năng lượng cao hơn; MO phản liên kết có năng lượng thấp hơn.','Cả MO liên kết và phản liên kết đều có năng lượng bằng AO ban đầu.','MO liên kết có năng lượng thấp hơn; MO phản liên kết có năng lượng cao hơn.','MO liên kết và phản liên kết luôn có cùng năng lượng.'],a:2,exp:'MO liên kết (bonding) có năng lượng thấp hơn các AO ban đầu, còn MO phản liên kết (antibonding) có năng lượng cao hơn các AO ban đầu. Có thể nhớ: liên kết làm hệ ổn định hơn về năng lượng; phản liên kết làm năng lượng tăng.',src:'Tài liệu “Thuyết MO – Thuyết dãy”, trang 1.'},
+ {level:2,topic:'Thuyết MO · MO không liên kết',q:'Trường hợp nào có thể dẫn đến sự hình thành MO không liên kết theo tài liệu?',opts:['Các AO tham gia có năng lượng xấp xỉ nhau và xen phủ hiệu quả.','Các AO có năng lượng không phù hợp, không tạo liên kết hiệu quả và có thể chuyển thẳng vào phân tử.','Hai AO luôn kết hợp thành một MO phản liên kết duy nhất.','Các AO phải có số electron giống nhau.'],a:1,exp:'Để tạo liên kết hiệu quả, các AO tham gia xen phủ cần có năng lượng xấp xỉ nhau. Nếu năng lượng không phù hợp, chúng có thể không tạo liên kết và chuyển thẳng vào phân tử; MO này được gọi là MO không liên kết, ký hiệu σ° hoặc π°. Năng lượng của MO không liên kết bằng năng lượng AO ban đầu.',src:'Tài liệu “Thuyết MO – Thuyết dãy”, trang 1.'},
+ {level:1,topic:'Thuyết MO · Phân bố electron',q:'Khi viết cấu hình electron theo MO ở trạng thái cơ bản, nguyên tắc điền electron nào phải được tuân thủ?',opts:['Điền vào MO năng lượng cao trước, không cần xét spin.','Điền vào MO năng lượng thấp đến cao để năng lượng phân tử thấp nhất; đồng thời tuân thủ quy tắc Hund và Pauli.','Mỗi MO chỉ chứa tối đa một electron trong mọi trường hợp.','Electron luôn ghép đôi trước khi điền vào các MO suy biến.'],a:1,exp:'Ở trạng thái cơ bản, electron phân bố vào các MO có năng lượng từ thấp đến cao sao cho năng lượng phân tử thấp nhất. Khi điền electron phải tuân thủ quy tắc Hund và nguyên lý Pauli. Vì vậy, không thể chỉ xếp electron tuỳ ý hoặc bỏ qua các quy tắc spin.',src:'Tài liệu “Thuyết MO – Thuyết dãy”, trang 1.'},
+ {level:1,topic:'Thuyết MO · Bậc liên kết',q:'Công thức tính bậc liên kết theo thuyết MO là công thức nào? (e: số electron ở MO liên kết; e*: số electron ở MO phản liên kết)',opts:['BO = e + e*.','BO = (e − e*)/2.','BO = 2(e + e*).','BO = e*/e.'],a:1,exp:'Bậc liên kết (bond order) được tính bằng hiệu giữa số electron ở MO liên kết và số electron ở MO phản liên kết, rồi chia 2: BO = (e − e*)/2. Electron ở MO liên kết làm tăng bậc liên kết; electron ở MO phản liên kết làm giảm bậc liên kết.',src:'Tài liệu “Thuyết MO – Thuyết dãy”, trang 1.'},
+ {level:0,topic:'Thuyết MO · Ý nghĩa bậc liên kết',q:'Theo tài liệu, nhận định nào đúng về ý nghĩa của bậc liên kết đối với phân tử nhị nguyên tử?',opts:['Bậc liên kết càng cao thì phân tử càng bền; bậc liên kết bằng 0 thì phân tử không tồn tại.','Bậc liên kết càng thấp thì phân tử càng bền.','Bậc liên kết bằng 0 là trạng thái bền nhất.','Bậc liên kết không liên quan đến độ bền phân tử.'],a:0,exp:'Tài liệu dùng bậc liên kết để đánh giá độ bền liên kết của phân tử nhị nguyên tử: bậc liên kết càng cao thì phân tử càng bền; khi bậc liên kết bằng 0 thì phân tử không tồn tại. Do đó, đáp án A đúng.',src:'Tài liệu “Thuyết MO – Thuyết dãy”, trang 1.'},
+ {level:2,topic:'Thuyết MO · Thứ tự mức năng lượng H và He',q:'Đối với phân tử nhị nguyên tử mà cả A và B đều thuộc H hoặc He, thứ tự mức năng lượng được nêu trong tài liệu là phương án nào?',opts:['σ₁s < σ₁s*.','σ₁s* < σ₁s.','π₁s < σ₁s < π₁s*.','σ₂s < σ₁s < σ₂s*.'],a:0,exp:'Với A và B thuộc nhóm H, He, tài liệu cho thứ tự đơn giản: σ₁s < σ₁s*. Nghĩa là MO liên kết σ₁s có năng lượng thấp hơn MO phản liên kết σ₁s*. Dấu * biểu thị MO phản liên kết.',src:'Tài liệu “Thuyết MO – Thuyết dãy”, trang 1.'},
+ {level:2,topic:'Thuyết MO · Thứ tự mức năng lượng Li đến N',q:'Nếu A hoặc B thuộc Li, Be, B, C, N, thứ tự nào giữa các MO 2p là đúng theo tài liệu?',opts:['σ₂pₓ < π₂pᵧ = π₂p_z.','π₂pᵧ = π₂p_z < σ₂pₓ.','π₂pᵧ* = π₂p_z* < σ₂pₓ < π₂pᵧ.','σ₂pₓ* < π₂pᵧ* = π₂p_z*.'],a:1,exp:'Với trường hợp A hoặc B thuộc Li, Be, B, C, N, thứ tự ở nhóm MO 2p là π₂pᵧ = π₂p_z < σ₂pₓ. Toàn bộ dãy theo tài liệu: σ₁s < σ₁s* < σ₂s < σ₂s* < π₂pᵧ = π₂p_z < σ₂pₓ < π₂pᵧ* = π₂p_z* < σ₂pₓ*.',src:'Tài liệu “Thuyết MO – Thuyết dãy”, trang 1.'},
+ {level:2,topic:'Thuyết MO · Thứ tự mức năng lượng O, F, Ne',q:'Nếu cả A và B thuộc O, F, Ne, thứ tự nào giữa các MO 2p là đúng theo tài liệu?',opts:['π₂pᵧ = π₂p_z < σ₂pₓ.','σ₂pₓ < π₂pᵧ = π₂p_z.','σ₂pₓ* < π₂pᵧ* = π₂p_z*.','π₂pᵧ* = π₂p_z* < σ₂pₓ < σ₂pₓ*.'],a:1,exp:'Với A và B thuộc O, F, Ne, thứ tự nhóm MO 2p thay đổi: σ₂pₓ < π₂pᵧ = π₂p_z. Toàn bộ dãy theo tài liệu: σ₁s < σ₁s* < σ₂s < σ₂s* < σ₂pₓ < π₂pᵧ = π₂p_z < π₂pᵧ* = π₂p_z* < σ₂pₓ*.',src:'Tài liệu “Thuyết MO – Thuyết dãy”, trang 1.'},
+ {level:2,topic:'Thuyết MO · So sánh hai sơ đồ năng lượng',q:'Điểm khác biệt quan trọng giữa thứ tự MO 2p của nhóm Li–N và nhóm O–Ne trong tài liệu là gì?',opts:['Ở cả hai nhóm, π₂p luôn thấp hơn σ₂pₓ.','Ở cả hai nhóm, σ₂pₓ luôn thấp hơn π₂p.','Nhóm Li–N có π₂p thấp hơn σ₂pₓ, còn nhóm O–Ne có σ₂pₓ thấp hơn π₂p.','Nhóm Li–N không có MO 2p; nhóm O–Ne chỉ có MO phản liên kết.'],a:2,exp:'Đây là điểm phân biệt dễ ra câu hỏi lý thuyết: với Li, Be, B, C, N, mức π₂pᵧ = π₂p_z nằm thấp hơn σ₂pₓ; với O, F, Ne, σ₂pₓ lại nằm thấp hơn cặp π₂p. Vì vậy cần xác định đúng nhóm nguyên tử trước khi điền electron theo MO.',src:'Tài liệu “Thuyết MO – Thuyết dãy”, trang 1.'},
+ {level:1,topic:'Thuyết MO · Tính bậc liên kết',q:'Một phân tử có 10 electron ở các MO liên kết và 4 electron ở các MO phản liên kết. Bậc liên kết của phân tử là bao nhiêu?',opts:['2.','3.','5.','7.'],a:1,exp:'Áp dụng BO = (e − e*)/2 = (10 − 4)/2 = 6/2 = 3. Cần trừ số electron phản liên kết khỏi số electron liên kết trước, sau đó mới chia 2. Không lấy tổng hai loại electron để tính bậc liên kết.',src:'Công thức và ý nghĩa bậc liên kết trong tài liệu “Thuyết MO – Thuyết dãy”, trang 1.'},
+ {level:2,topic:'Thuyết MO · So sánh độ bền',q:'Hai phân tử X và Y có bậc liên kết lần lượt là 2,5 và 1,5. Chỉ dựa trên tiêu chí bậc liên kết trong tài liệu, kết luận nào phù hợp?',opts:['Y bền hơn X vì bậc liên kết nhỏ hơn.','X bền hơn Y vì bậc liên kết lớn hơn.','X và Y có độ bền bằng nhau vì đều có bậc liên kết dương.','Không thể so sánh vì bậc liên kết không phản ánh độ bền.'],a:1,exp:'Theo tài liệu, bậc liên kết càng cao thì phân tử càng bền. Vì BO(X) = 2,5 lớn hơn BO(Y) = 1,5 nên có thể kết luận X bền hơn Y theo tiêu chí được cung cấp. Lưu ý câu hỏi yêu cầu chỉ xét bậc liên kết, không đưa thêm tiêu chí khác.',src:'Tài liệu “Thuyết MO – Thuyết dãy”, trang 1.'},
+ {level:1,topic:'Thuyết dãy · Sự hình thành dải năng lượng',q:'Theo thuyết dãy, vì sao các mức năng lượng của tinh thể có thể được xem như tạo thành một dải năng lượng liên tục?',opts:['Vì tinh thể chỉ chứa một nguyên tử nên chỉ có một mức năng lượng.','Vì rất nhiều nguyên tử ở gần nhau làm các mức năng lượng phân bố rất sát nhau, hiệu năng lượng giữa hai mức kế cận rất nhỏ.','Vì electron trong tinh thể không có năng lượng.','Vì các orbital hoá trị biến mất hoàn toàn khi tạo tinh thể.'],a:1,exp:'Thuyết dãy dựa trên sự xen phủ orbital hoá trị khi các nguyên tử ở gần nhau trong mạng tinh thể. Với số nguyên tử rất lớn, số mức năng lượng phân tử rất nhiều và các mức nằm sát nhau; tài liệu nêu hiệu năng lượng giữa hai mức kế cận khoảng 10⁻²² eV, nên có thể xem như một dải năng lượng liên tục.',src:'Tài liệu “Thuyết MO – Thuyết dãy”, trang 2.'},
+ {level:1,topic:'Thuyết dãy · Vùng hoá trị và vùng dẫn',q:'Cách mô tả nào phù hợp với sơ đồ phân loại chất dẫn điện, chất bán dẫn và chất cách điện trong tài liệu?',opts:['Chất dẫn điện có vùng hoá trị và vùng dẫn chồng lấp; chất bán dẫn có vùng cấm hẹp; chất cách điện có vùng cấm rộng.','Chất dẫn điện có vùng cấm rộng nhất; chất cách điện không có vùng hoá trị.','Chất bán dẫn có hai vùng luôn chồng lấp hoàn toàn; chất dẫn điện có vùng cấm lớn.','Cả ba loại đều có vùng cấm bằng nhau.'],a:0,exp:'Sơ đồ ở trang 2 thể hiện: chất dẫn điện có vùng hoá trị và vùng dẫn chồng lấp; chất bán dẫn có vùng cấm nhỏ/hẹp giữa hai vùng; chất cách điện có vùng cấm lớn/rộng. Vì vậy, đáp án A mô tả đúng sự khác nhau chính trong sơ đồ.',src:'Tài liệu “Thuyết MO – Thuyết dãy”, trang 2 (sơ đồ các dải năng lượng).'},
+ {level:2,topic:'Thuyết dãy · Bài tập vùng cấm',q:'Tài liệu cho biết vùng cấm của kim cương (C) là 501 kJ/mol và yêu cầu dự đoán vùng cấm của Si, Ge, Sn theo đúng thứ tự. Bộ giá trị nào khớp với đáp án của bài tập?',opts:['104,6; 58,6; 7,5 kJ/mol.','58,6; 104,6; 7,5 kJ/mol.','7,5; 58,6; 104,6 kJ/mol.','104,6; 7,5; 58,6 kJ/mol.'],a:0,exp:'Đối chiếu đúng thứ tự Si, Ge, Sn trong các lựa chọn của bài tập, bộ giá trị phù hợp là 104,6; 58,6; 7,5 kJ/mol (phương án A). Cần chú ý thứ tự nguyên tố được hỏi là Si → Ge → Sn, không phải sắp xếp các số theo thứ tự tăng dần.',src:'Tài liệu “Thuyết MO – Thuyết dãy”, trang 2, câu EX4.'}
+];
+
+function shuffleQuestions(){
+  for(let i=questions.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [questions[i],questions[j]]=[questions[j],questions[i]];
+  }
+}
+
+let current=0;
+let selected=Array(questions.length).fill(null);
+let checked=Array(questions.length).fill(false);
+let results=Array(questions.length).fill(null);
+const $=id=>document.getElementById(id);
+const letters=['A','B','C','D'];
+function start(){ shuffleQuestions();current=0;selected=Array(questions.length).fill(null);checked=Array(questions.length).fill(false);results=Array(questions.length).fill(null);$('intro').classList.add('hidden');$('result').classList.add('hidden');$('quiz').classList.remove('hidden');render(); }
+function render(){
+ const item=questions[current];
+ $('qCounter').textContent=`Câu ${current+1}/${questions.length}`;
+ $('topic').textContent=item.topic;
+ $('question').textContent=item.q;
+ const levelNames=['Nhận biết','Thông hiểu','Vận dụng'];
+ $('levelTag').textContent=levelNames[item.level];
+ $('levelTag').className='tag '+(['level-basic','level-mid','level-hard'][item.level]);
+ $('options').innerHTML='';
+ item.opts.forEach((opt,i)=>{
+  const label=document.createElement('label');
+  label.className='option'+(selected[current]===i?' selected':'');
+  if(checked[current]){if(i===item.a)label.classList.add('correct');else if(selected[current]===i)label.classList.add('incorrect');}
+  label.innerHTML=`<span class="letter">${letters[i]}</span><span class="option-text"></span>`;
+  label.querySelector('.option-text').textContent=opt;
+  label.addEventListener('click',()=>{if(checked[current])return;selected[current]=i;render();});
+  $('options').appendChild(label);
+ });
+ const fb=$('feedback');
+ if(checked[current]){
+  const ok=results[current];fb.className='feedback show '+(ok?'good':'bad');
+  fb.innerHTML=`<h3>${ok?'✓ Chính xác!':'✕ Chưa chính xác'}</h3><p class="answerline">Đáp án đúng: ${letters[item.a]}. ${escapeHtml(item.opts[item.a])}</p><p class="explain">${escapeHtml(item.exp)}</p><p class="source-ref">📖 ${escapeHtml(item.src)}</p>`;
+ }else{fb.className='feedback';fb.innerHTML='';}
+ $('checkBtn').disabled=checked[current]||selected[current]===null;
+ $('checkBtn').textContent=checked[current]?'Đã kiểm tra':'Kiểm tra đáp án';
+ $('clearBtn').disabled=checked[current]||selected[current]===null;
+ $('prevBtn').disabled=current===0;
+ $('nextBtn').textContent=current===questions.length-1?'Xem kết quả →':'Câu tiếp theo →';
+ $('nextBtn').disabled=!checked[current]&&current!==questions.length-1;
+ updateStats();renderNav();
+}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function check(){if(selected[current]===null||checked[current])return;checked[current]=true;results[current]=selected[current]===questions[current].a;render();}
+function updateStats(){const n=checked.filter(Boolean).length;const c=results.filter(v=>v===true).length;$('answeredCount').textContent=n;$('correctCount').textContent=c;$('progressFill').style.width=(n/questions.length*100)+'%';$('progressText').textContent=`${n}/${questions.length} câu đã kiểm tra`;}
+function renderNav(){const nav=$('qnav');nav.innerHTML='';questions.forEach((q,i)=>{const b=document.createElement('button');b.textContent=i+1;if(i===current)b.classList.add('current');else if(checked[i])b.classList.add(results[i]?'done':'wrong');b.title=`Đi đến câu ${i+1}`;b.addEventListener('click',()=>{current=i;render();});nav.appendChild(b);});}
+function finish(){const right=results.filter(v=>v===true).length;const wrong=results.filter(v=>v===false).length;const blank=questions.length-checked.filter(Boolean).length;$('quiz').classList.add('hidden');$('intro').classList.add('hidden');$('result').classList.remove('hidden');$('score').textContent=`${right}/${questions.length}`;$('rightTotal').textContent=right;$('wrongTotal').textContent=wrong;$('blankTotal').textContent=blank;const pct=Math.round(right/questions.length*100);$('resultMessage').textContent=`Bạn đạt ${pct}%. ${pct>=85?'Rất tốt! Hãy xem lại các câu sai để củng cố kiến thức.':pct>=65?'Bạn đã nắm được phần lớn nội dung. Hãy tập trung ôn những câu còn sai.':'Hãy đọc kỹ phần giải thích và ôn lại các trang tài liệu được dẫn ở từng câu.'}`;
+ const list=$('reviewList');list.innerHTML='';let any=false;questions.forEach((q,i)=>{if(!checked[i]||results[i]===false){any=true;const div=document.createElement('button');div.className='reviewitem';const status=checked[i]?'Trả lời sai':'Chưa làm';div.innerHTML=`<b>Câu ${i+1} · ${status}</b><small>${escapeHtml(q.topic)}</small>`;div.addEventListener('click',()=>{current=i;$('result').classList.add('hidden');$('quiz').classList.remove('hidden');render();});list.appendChild(div);}});if(!any)list.innerHTML='<p class="tiny">Bạn đã trả lời đúng toàn bộ 30 câu. Rất tốt!</p>';}
+$('startBtn').addEventListener('click',start);
+$('checkBtn').addEventListener('click',check);
+$('clearBtn').addEventListener('click',()=>{if(!checked[current]){selected[current]=null;render();}});
+$('prevBtn').addEventListener('click',()=>{if(current>0){current--;render();}});
+$('nextBtn').addEventListener('click',()=>{if(current===questions.length-1)finish();else if(checked[current]){current++;render();}});
+$('finishBtn').addEventListener('click',finish);
+$('restartBtn').addEventListener('click',()=>{shuffleQuestions();current=0;selected=Array(questions.length).fill(null);checked=Array(questions.length).fill(false);results=Array(questions.length).fill(null);$('result').classList.add('hidden');$('quiz').classList.remove('hidden');render();});
+$('backReviewBtn').addEventListener('click',()=>{$('result').classList.add('hidden');$('quiz').classList.remove('hidden');render();});
+</script>
+</body>
+</html>

@@ -226,12 +226,12 @@ function buildOptionReview(item) {
   return '<div class="option-review"><h4>Giải thích cả 4 phương án</h4>' +
     item.opts.map((option, i) => {
       const correct = i === item.a;
-      const letter = LETTERS[i];
+      const letter = letters[i];
       const status = correct ? 'ĐÚNG – đáp án chính xác' : 'CHƯA ĐÚNG – không chọn phương án này';
       const reason = correct
         ? item.exp
         : 'Phương án này không phù hợp với yêu cầu của câu hỏi. Đối chiếu kiến thức: ' + item.exp +
-          ' Vì vậy, đáp án phù hợp nhất là ' + LETTERS[item.a] + '.';
+          ' Vì vậy, đáp án phù hợp nhất là ' + letters[item.a] + '.';
       return '<div class="option-explain ' + (correct ? 'is-correct' : 'is-wrong') + '">' +
         '<span class="option-mark">' + letter + '.</span><p><strong>' + status + '</strong>' +
         escapeHtml(option) + '<br>' + escapeHtml(reason) + '</p></div>';

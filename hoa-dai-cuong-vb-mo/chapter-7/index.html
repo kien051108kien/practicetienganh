@@ -85,11 +85,11 @@ a:focus-visible,button:focus-visible{outline:3px solid #f1b94b;outline-offset:3p
 <main class="wrap">
   <section id="intro" class="panel intro">
     <h2>Bắt đầu ôn tập Chương 7</h2>
-    <p>Chọn một đáp án cho mỗi câu rồi nhấn <b>Ghi nhận lựa chọn</b>. Sau khi kiểm tra, hệ thống hiển thị đáp án đúng, lời giải và trang PDF liên quan.</p>
+    <p>Chọn một đáp án cho mỗi câu rồi nhấn <b>Ghi nhận lựa chọn</b>. Hệ thống chỉ công bố điểm, đáp án đúng và giải thích cả 4 phương án sau khi bạn ghi nhận đủ 30 câu và nộp bài.</p>
     <div class="howto">
       <div><b>1. Chọn đáp án</b><span>Mỗi câu có 4 phương án. Có thể chuyển câu bằng nút trước/sau hoặc bảng số câu.</span></div>
-      <div><b>2. Xem lời giải</b><span>Giải thích nêu công thức hoặc lập luận chính và chỉ rõ trang tài liệu tham khảo.</span></div>
-      <div><b>3. Ôn lại phần sai</b><span>Kết thúc bài, mở lại câu sai hoặc chưa làm để luyện tập thêm.</span></div>
+      <div><b>2. Ghi nhận đủ 30 câu</b><span>Trong lúc làm bài, hệ thống không báo đúng hay sai và không hiện đáp án.</span></div>
+      <div><b>3. Nộp bài và xem lời giải</b><span>Sau khi ghi nhận đủ 30 câu, bạn sẽ xem điểm và giải thích riêng cho A, B, C, D.</span></div>
     </div>
     <div class="sourcebox"><b>Nội dung theo PDF:</b> 7.1 Tính chất và đơn vị áp suất (trang 1); 7.2 Phương trình khí lí tưởng (trang 2–3); 7.3 Hỗn hợp khí và Dalton (trang 4); 7.4 Thuyết động học và phân bố tốc độ (trang 5–7); 7.5 Định luật Graham (trang 7–8); 7.6 Khí thực và van der Waals (trang 9–10).</div>
     <div class="sourcebox"><b>Thêm vào Màn hình chính iPad:</b> Mở bằng Safari → nhấn <b>Chia sẻ</b> → chọn <b>Thêm vào Màn hình chính</b> (Add to Home Screen) → nhấn <b>Thêm</b>.</div>
@@ -103,7 +103,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #f1b94b;outline-offset:3p
       <h2 id="question" class="qtitle"></h2>
       <div id="options" class="options"></div>
       <div id="feedback" class="feedback" aria-live="polite"></div>
-      <div class="actions"><button id="checkBtn" class="btn btn-primary" disabled>Kiểm tra đáp án</button><button id="clearBtn" class="btn btn-secondary" disabled>Bỏ chọn</button></div>
+      <div class="actions"><button id="checkBtn" class="btn btn-primary" disabled>Ghi nhận lựa chọn</button><button id="clearBtn" class="btn btn-secondary" disabled>Bỏ chọn</button></div>
       <div class="footer-actions"><button id="prevBtn" class="btn btn-secondary" disabled>← Câu trước</button><button id="nextBtn" class="btn btn-primary">Câu tiếp theo →</button></div>
     </div>
     <aside class="side">
@@ -111,7 +111,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #f1b94b;outline-offset:3p
         <h3>Tiến độ làm bài</h3>
         <div class="stats"><div class="stat"><strong id="answeredCount">0</strong><small>Đã ghi nhận</small></div><div class="stat"><strong id="correctCount">0</strong><small>Đúng sau khi nộp</small></div></div>
         <div class="progressline"><div id="progressFill" class="progressfill"></div></div>
-        <div id="progressText" class="tiny">0/30 câu đã kiểm tra</div>
+        <div id="progressText" class="tiny">0/30 câu đã ghi nhận</div>
       </div>
       <div class="sidecard navcard"><h3>Đi đến câu hỏi</h3><div id="qnav" class="qnav"></div><p class="tiny" style="margin:10px 0 0">Xanh nhạt: đã ghi nhận · Xanh đậm: câu hiện tại.</p></div>
       <div class="sidecard"><h3>Nộp bài</h3><p class="tiny">Hãy ghi nhận lựa chọn cho tất cả câu hỏi. Đáp án và giải thích chỉ hiện sau khi hoàn thành đủ bài.</p><button id="finishBtn" class="btn btn-secondary" style="width:100%">Nộp bài & xem kết quả</button></div>

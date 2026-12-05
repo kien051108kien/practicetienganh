@@ -23,7 +23,7 @@ h2{margin:0 0 8px}.muted{color:var(--muted)}.btn{border:0;border-radius:11px;pad
 <section class="card hidden" id="quiz"><div class="qtop"><span id="counter"></span><span id="topic"></span></div><div class="progress"><div class="fill" id="fill"></div></div><div class="small" id="progressText"></div><div class="question" id="question"></div><div class="options" id="options"></div><div class="notice hidden" id="notice">Đã ghi nhận lựa chọn. Đáp án và giải thích sẽ chỉ xuất hiện sau khi nộp bài.</div><div class="actions"><button class="btn secondary" id="prev">← Câu trước</button><button class="btn secondary" id="save">Ghi nhận lựa chọn</button><button class="btn primary" id="next">Câu tiếp theo →</button></div><div class="small" style="margin-top:12px">Danh sách câu hỏi: câu đã ghi nhận được đánh dấu màu xanh.</div><div class="qgrid" id="qgrid"></div></section>
 <section class="card hidden" id="results"><h2>Kết quả bài làm</h2><div class="stats"><span class="pill" id="score"></span><span class="pill" id="accuracy"></span></div><p id="summary"></p><div class="review" id="review"></div><button class="btn primary" id="again">Làm lại bài kiểm tra</button></section>
 </main>
-<script src="questions.js"></script><script>
+<script src="questions-part1.js"></script><script src="questions-part2.js"></script><script src="questions-part3.js"></script><script src="questions-part4.js"></script><script src="questions.js"></script><script>
 const $=id=>document.getElementById(id), LETTERS=["A","B","C","D","E"];
 let order=[],at=0,state={};
 function shuffle(a){let x=[...a];for(let i=x.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]]}return x}

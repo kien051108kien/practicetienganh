@@ -71,6 +71,8 @@ jobs:
             echo "No generated-document changes to commit."
           else
             git commit -m "Publish three-chapter chemistry quiz booklet"
+            git fetch origin main
+            git rebase origin/main
             git push origin HEAD:main
           fi
 

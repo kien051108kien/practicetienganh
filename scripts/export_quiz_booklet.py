@@ -27,7 +27,7 @@ CHAPTERS = [
     {
         "number": 6,
         "title": "Thuyết VB - Lai hoá orbital - Thuyết MO - Thuyết dãy",
-        "path": SITE / "index.html",
+        "path": SITE / "chapter-6" / "index.html",
         "marker": "const questions = [",
         "source_note": "Tài liệu Thuyết VB - Lai hoá và UNIT 6 P2 MO",
     },

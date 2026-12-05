@@ -44,14 +44,14 @@ button{font:inherit;touch-action:manipulation}
 .option.selected .letter{background:var(--blue);color:#fff}.option.correct .letter{background:var(--green);color:#fff}.option.incorrect .letter{background:var(--red);color:#fff}
 .option-text{padding-top:3px;min-width:0;overflow-wrap:anywhere}
 .feedback{display:none;margin-top:17px;border-radius:14px;padding:16px;border:1px solid}
-.feedback.show{display:block}.feedback.good{background:var(--greenbg);border-color:#b8dfc9}.feedback.bad{background:var(--redbg);border-color:#f1c2bd}
+.feedback.show{display:block}.feedback.neutral{background:#f5f8fc;border-color:var(--line)}.feedback.good{background:var(--greenbg);border-color:#b8dfc9}.feedback.bad{background:var(--redbg);border-color:#f1c2bd}
 .feedback h3{margin:0 0 7px;font-size:1rem}.feedback p{margin:7px 0}.answerline{font-weight:850}.explain{font-size:.95rem}.source-ref{font-size:.8rem;color:var(--muted);margin-top:10px!important;border-top:1px solid #00000012;padding-top:8px}
 .footer-actions{display:flex;justify-content:space-between;gap:10px;margin-top:20px}
 .progressline{height:9px;border-radius:99px;background:#e7edf5;overflow:hidden;margin:11px 0 6px}.progressfill{height:100%;width:0;background:linear-gradient(90deg,#2457a6,#4f83d0);transition:width .2s}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:9px}.stat{background:#f5f8fc;border-radius:12px;padding:10px}.stat strong{display:block;font-size:1.35rem;color:var(--navy);font-variant-numeric:tabular-nums}.stat small{color:var(--muted)}.tiny{font-size:.83rem;color:var(--muted)}
 .qnav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}.qnav button{min-height:44px;border:1px solid var(--line);background:#fff;border-radius:9px;font-weight:800;color:#526176;cursor:pointer}
 .qnav button.current{background:var(--navy);border-color:var(--navy);color:#fff}.qnav button.done{background:var(--greenbg);border-color:#b8dfc9;color:var(--green)}.qnav button.wrong{background:var(--redbg);border-color:#f1c2bd;color:var(--red)}
-.result-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:15px 0}.result-grid div{background:#f5f8fc;padding:12px;border-radius:12px}.result-grid strong{display:block;font-size:1.35rem;color:var(--navy)}.reviewlist{display:grid;gap:8px;margin-top:16px}.reviewitem{width:100%;min-height:48px;border:1px solid var(--line);border-radius:11px;padding:11px 13px;background:#fff;text-align:left;cursor:pointer}.reviewitem b{display:block}.reviewitem small{color:var(--muted)}
+.result-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:15px 0}.result-grid div{background:#f5f8fc;padding:12px;border-radius:12px}.result-grid strong{display:block;font-size:1.35rem;color:var(--navy)}.reviewlist{display:grid;gap:8px;margin-top:16px}.reviewitem{width:100%;min-height:48px;border:1px solid var(--line);border-radius:11px;padding:11px 13px;background:#fff;text-align:left;cursor:pointer}.reviewitem b{display:block}.reviewitem small{color:var(--muted)}.review-detail{cursor:default}.review-detail p{margin:8px 0}.review-answerline{font-weight:750;color:var(--navy)}
 .scorecircle{width:118px;height:118px;border-radius:50%;border:9px solid #d9e5f5;display:grid;place-items:center;margin:18px 0;color:var(--navy)}.scorecircle strong{font-size:1.8rem;line-height:1}
 a:focus-visible,button:focus-visible{outline:3px solid #f1b94b;outline-offset:3px}
 @media(max-width:850px){.layout{grid-template-columns:1fr}.side{position:static;grid-template-columns:repeat(2,minmax(0,1fr))}.navcard{grid-column:1/-1}.qnav{grid-template-columns:repeat(10,minmax(0,1fr))}}
@@ -85,7 +85,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #f1b94b;outline-offset:3p
 <main class="wrap">
   <section id="intro" class="panel intro">
     <h2>Bắt đầu ôn tập Chương 7</h2>
-    <p>Chọn một đáp án cho mỗi câu rồi nhấn <b>Kiểm tra đáp án</b>. Sau khi kiểm tra, hệ thống hiển thị đáp án đúng, lời giải và trang PDF liên quan.</p>
+    <p>Chọn một đáp án cho mỗi câu rồi nhấn <b>Ghi nhận lựa chọn</b>. Sau khi kiểm tra, hệ thống hiển thị đáp án đúng, lời giải và trang PDF liên quan.</p>
     <div class="howto">
       <div><b>1. Chọn đáp án</b><span>Mỗi câu có 4 phương án. Có thể chuyển câu bằng nút trước/sau hoặc bảng số câu.</span></div>
       <div><b>2. Xem lời giải</b><span>Giải thích nêu công thức hoặc lập luận chính và chỉ rõ trang tài liệu tham khảo.</span></div>
@@ -109,12 +109,12 @@ a:focus-visible,button:focus-visible{outline:3px solid #f1b94b;outline-offset:3p
     <aside class="side">
       <div class="sidecard">
         <h3>Tiến độ làm bài</h3>
-        <div class="stats"><div class="stat"><strong id="answeredCount">0</strong><small>Đã kiểm tra</small></div><div class="stat"><strong id="correctCount">0</strong><small>Trả lời đúng</small></div></div>
+        <div class="stats"><div class="stat"><strong id="answeredCount">0</strong><small>Đã ghi nhận</small></div><div class="stat"><strong id="correctCount">0</strong><small>Đúng sau khi nộp</small></div></div>
         <div class="progressline"><div id="progressFill" class="progressfill"></div></div>
         <div id="progressText" class="tiny">0/30 câu đã kiểm tra</div>
       </div>
-      <div class="sidecard navcard"><h3>Đi đến câu hỏi</h3><div id="qnav" class="qnav"></div><p class="tiny" style="margin:10px 0 0">Xanh: đúng · Đỏ: sai · Xanh đậm: câu hiện tại.</p></div>
-      <div class="sidecard"><h3>Nộp bài</h3><p class="tiny">Bạn có thể nộp bài bất cứ lúc nào. Câu chưa kiểm tra sẽ được tính là chưa làm.</p><button id="finishBtn" class="btn btn-secondary" style="width:100%">Nộp bài & xem kết quả</button></div>
+      <div class="sidecard navcard"><h3>Đi đến câu hỏi</h3><div id="qnav" class="qnav"></div><p class="tiny" style="margin:10px 0 0">Xanh nhạt: đã ghi nhận · Xanh đậm: câu hiện tại.</p></div>
+      <div class="sidecard"><h3>Nộp bài</h3><p class="tiny">Hãy ghi nhận lựa chọn cho tất cả câu hỏi. Đáp án và giải thích chỉ hiện sau khi hoàn thành đủ bài.</p><button id="finishBtn" class="btn btn-secondary" style="width:100%">Nộp bài & xem kết quả</button></div>
     </aside>
   </section>
 
@@ -122,7 +122,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #f1b94b;outline-offset:3p
     <h2>Kết quả ôn tập Chương 7</h2><p id="resultMessage" class="tiny"></p>
     <div class="scorecircle"><div><strong id="score">0/30</strong><div class="tiny">câu đúng</div></div></div>
     <div class="result-grid"><div><strong id="rightTotal">0</strong><span class="tiny">Câu đúng</span></div><div><strong id="wrongTotal">0</strong><span class="tiny">Câu sai</span></div><div><strong id="blankTotal">0</strong><span class="tiny">Chưa làm</span></div></div>
-    <h3>Những câu cần ôn lại</h3><div id="reviewList" class="reviewlist"></div>
+    <h3>Đáp án và giải thích cả 4 phương án</h3><div id="reviewList" class="reviewlist"></div>
     <div class="actions"><button id="restartBtn" class="btn btn-primary">Làm lại · Đảo thứ tự câu</button><button id="backReviewBtn" class="btn btn-secondary">Quay lại bài làm</button><a class="btn btn-secondary" href="../">Về danh mục chương</a></div>
     <div class="sourcebox">Mỗi lời giải có dẫn trang của PDF UNIT 7 GAS để bạn đối chiếu kiến thức trong tài liệu gốc.</div>
   </section>
@@ -796,10 +796,6 @@ function render() {
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'option' + (answerState.selected === i ? ' selected' : '');
-    if (answerState.checked) {
-      if (i === item.a) button.classList.add('correct');
-      else if (answerState.selected === i) button.classList.add('incorrect');
-    }
     button.disabled = answerState.checked;
     const letter = document.createElement('span'); letter.className = 'letter'; letter.textContent = LETTERS[i];
     const text = document.createElement('span'); text.className = 'option-text'; text.textContent = opt;
@@ -809,14 +805,14 @@ function render() {
   });
   const feedback = $('feedback');
   if (answerState.checked) {
-    feedback.className = 'feedback show ' + (answerState.correct ? 'good' : 'bad');
-    feedback.innerHTML = `<h3>${answerState.correct ? '✓ Chính xác!' : '✕ Chưa chính xác'}</h3><p class="answerline">Đáp án đúng: ${LETTERS[item.a]}. ${escapeHtml(item.opts[item.a])}</p><p class="explain">${escapeHtml(item.exp)}</p><p class="source-ref">📖 ${escapeHtml(item.src)}</p>` + buildOptionReview(item, answerState.selected);
+    feedback.className = 'feedback show neutral';
+    feedback.innerHTML = '<h3>Đã ghi nhận lựa chọn</h3><p>Hệ thống chưa công bố đúng hay sai. Đáp án và giải thích sẽ chỉ xuất hiện sau khi bạn hoàn thành toàn bộ câu hỏi và nộp bài.</p>';
   } else { feedback.className = 'feedback'; feedback.innerHTML = ''; }
   $('checkBtn').disabled = answerState.checked || answerState.selected === null;
-  $('checkBtn').textContent = answerState.checked ? 'Đã kiểm tra' : 'Kiểm tra đáp án';
+  $('checkBtn').textContent = answerState.checked ? 'Đã ghi nhận' : 'Ghi nhận lựa chọn';
   $('clearBtn').disabled = answerState.checked || answerState.selected === null;
   $('prevBtn').disabled = current === 0;
-  $('nextBtn').textContent = current === order.length - 1 ? 'Xem kết quả →' : 'Câu tiếp theo →';
+  $('nextBtn').textContent = current === order.length - 1 ? 'Nộp bài & xem kết quả →' : 'Câu tiếp theo →';
   $('nextBtn').disabled = current < order.length - 1 && !answerState.checked;
   updateStats(); renderNav();
 }
@@ -849,53 +845,72 @@ function buildOptionReview(item, selectedIndex) {
 function checkAnswer() {
   const item = order[current]; const s = state[item.id];
   if (s.selected === null || s.checked) return;
-  s.checked = true; s.correct = s.selected === item.a; render();
+  s.checked = true;
+  s.correct = null;
+  render();
 }
 function updateStats() {
   const values = Object.values(state);
   const checked = values.filter(s => s.checked).length;
-  const correct = values.filter(s => s.checked && s.correct).length;
-  $('answeredCount').textContent = checked; $('correctCount').textContent = correct;
+  const revealed = values.some(s => s.correct !== null);
+  const correct = values.filter(s => s.correct === true).length;
+  $('answeredCount').textContent = checked;
+  $('correctCount').textContent = revealed ? correct : '—';
   $('progressFill').style.width = `${checked / QUESTIONS.length * 100}%`;
-  $('progressText').textContent = `${checked}/${QUESTIONS.length} câu đã kiểm tra`;
+  $('progressText').textContent = `${checked}/${QUESTIONS.length} câu đã ghi nhận`;
 }
 function renderNav() {
   const nav = $('qnav'); nav.innerHTML = '';
   order.forEach((item, i) => {
     const button = document.createElement('button'); button.type = 'button'; button.textContent = i + 1;
     if (i === current) button.classList.add('current');
-    else if (state[item.id].checked) button.classList.add(state[item.id].correct ? 'done' : 'wrong');
+    else if (state[item.id].checked) button.classList.add('done');
     button.setAttribute('aria-label', `Đi đến câu ${i + 1}`);
     button.addEventListener('click', () => { current = i; render(); });
     nav.appendChild(button);
   });
 }
 function finish() {
-  const values = Object.values(state);
-  const right = values.filter(s => s.checked && s.correct).length;
-  const wrong = values.filter(s => s.checked && !s.correct).length;
-  const blank = QUESTIONS.length - values.filter(s => s.checked).length;
+  const missing = order.findIndex(item => !state[item.id].checked || state[item.id].selected === null);
+  if (missing !== -1) {
+    current = missing;
+    render();
+    const unanswered = order.filter(item => !state[item.id].checked || state[item.id].selected === null).length;
+    const feedback = $('feedback');
+    feedback.className = 'feedback show bad';
+    feedback.innerHTML = `<h3>Chưa thể nộp bài</h3><p>Bạn còn ${unanswered} câu chưa ghi nhận lựa chọn. Hãy hoàn thành các câu còn thiếu; đáp án vẫn được giữ kín cho đến khi nộp đủ bài.</p>`;
+    return;
+  }
+  const values = order.map(item => {
+    const s = state[item.id];
+    s.correct = s.selected === item.a;
+    return s;
+  });
+  const right = values.filter(s => s.correct).length;
+  const wrong = values.filter(s => !s.correct).length;
+  const blank = 0;
   $('quiz').classList.add('hidden'); $('intro').classList.add('hidden'); $('result').classList.remove('hidden');
   $('score').textContent = `${right}/${QUESTIONS.length}`;
   $('rightTotal').textContent = right; $('wrongTotal').textContent = wrong; $('blankTotal').textContent = blank;
   const pct = Math.round(right / QUESTIONS.length * 100);
-  $('resultMessage').textContent = `Bạn đạt ${pct}%. ` + (pct >= 85 ? 'Rất tốt! Hãy xem lại những câu còn sai để củng cố kiến thức.' : pct >= 65 ? 'Bạn đã nắm được một phần nội dung. Hãy tập trung ôn những câu sai.' : 'Hãy đọc lời giải và đối chiếu lại các trang tài liệu được dẫn.');
+  $('resultMessage').textContent = `Bạn đạt ${pct}%. ` + (pct >= 85 ? 'Rất tốt! Hãy tiếp tục củng cố kiến thức bằng phần giải thích bên dưới.' : pct >= 65 ? 'Bạn đã nắm được một phần nội dung. Hãy đọc kỹ giải thích ở những câu chưa chính xác.' : 'Hãy đối chiếu phần giải thích của từng lựa chọn với tài liệu để củng cố kiến thức.');
   const list = $('reviewList'); list.innerHTML = '';
-  let hasReview = false;
   order.forEach((item, i) => {
     const s = state[item.id];
-    if (!s.checked || !s.correct) {
-      hasReview = true;
-      const button = document.createElement('button'); button.type = 'button'; button.className = 'reviewitem';
-      const title = document.createElement('b'); title.textContent = `Câu ${i + 1} · ${s.checked ? 'Trả lời sai' : 'Chưa làm'}`;
-      const sub = document.createElement('small'); sub.textContent = item.topic;
-      button.append(title, sub); button.addEventListener('click', () => { current = i; $('result').classList.add('hidden'); $('quiz').classList.remove('hidden'); render(); });
-      list.appendChild(button);
-    }
+    const card = document.createElement('article'); card.className = 'reviewitem review-detail';
+    const title = document.createElement('b'); title.textContent = `Câu ${i + 1} · ${s.correct ? 'Trả lời đúng' : 'Trả lời chưa đúng'}`;
+    const topic = document.createElement('small'); topic.textContent = item.topic + ' · ' + item.level;
+    const question = document.createElement('p'); question.textContent = item.q;
+    const chosen = document.createElement('p'); chosen.className = 'review-answerline'; chosen.textContent = `Bạn chọn: ${LETTERS[s.selected]}. ${item.opts[s.selected]}`;
+    const answer = document.createElement('p'); answer.className = 'review-answerline'; answer.textContent = `Đáp án đúng: ${LETTERS[item.a]}. ${item.opts[item.a]}`;
+    const explanation = document.createElement('p'); explanation.className = 'tiny'; explanation.textContent = item.exp;
+    const source = document.createElement('p'); source.className = 'source-ref'; source.textContent = 'Nguồn: ' + item.src;
+    const details = document.createElement('div'); details.innerHTML = buildOptionReview(item, s.selected);
+    card.append(title, topic, question, chosen, answer, explanation, source, details);
+    list.appendChild(card);
   });
-  if (!hasReview) list.textContent = 'Bạn đã trả lời đúng toàn bộ 30 câu. Rất tốt!';
 }
-$('startBtn').addEventListener('click', start);
+('startBtn').addEventListener('click', start);
 $('checkBtn').addEventListener('click', checkAnswer);
 $('clearBtn').addEventListener('click', () => { const s = state[order[current].id]; if (!s.checked) { s.selected = null; render(); } });
 $('prevBtn').addEventListener('click', () => { if (current > 0) { current--; render(); } });

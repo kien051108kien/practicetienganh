@@ -38,7 +38,7 @@ jobs:
               path = Path(name)
               html = path.read_text(encoding="utf-8")
               assert html.count('"id": "c' + name.split("chapter-")[-1].split("/")[0] + '_') == expected, f"{name}: wrong question count"
-              scripts = re.findall(r'<script(?![^>]*\\bsrc=)[^>]*>([\\s\\S]*?)</script>', html)
+              scripts = re.findall(r'<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)</script>', html)
               assert scripts, f"{name}: inline quiz script missing"
               before_result = html.split("function finish", 1)[0]
               render_fn = before_result.split("function render", 1)[1].split("function escapeHtml", 1)[0]

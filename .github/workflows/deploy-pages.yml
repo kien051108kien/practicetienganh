@@ -24,6 +24,35 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
 
+      - name: Validate quiz scripts and subject pages
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import re
+          pages = {
+              "hoa-dai-cuong-vb-mo/chapter-5/index.html": 60,
+              "hoa-dai-cuong-vb-mo/chapter-6/index.html": 30,
+              "hoa-dai-cuong-vb-mo/chapter-7/index.html": 30,
+          }
+          for name, expected in pages.items():
+              path = Path(name)
+              html = path.read_text(encoding="utf-8")
+              assert html.count('"id": "c' + name.split("chapter-")[-1].split("/")[0] + '_') == expected, f"{name}: wrong question count"
+              scripts = re.findall(r'<script(?![^>]*\\bsrc=)[^>]*>([\\s\\S]*?)</script>', html)
+              assert scripts, f"{name}: inline quiz script missing"
+              before_result = html.split("function finish", 1)[0]
+              render_fn = before_result.split("function render", 1)[1].split("function escapeHtml", 1)[0]
+              assert "Đáp án đúng:" not in render_fn, f"{name}: answer exposed before submission"
+              Path("/tmp/" + path.parent.name + ".js").write_text(scripts[-1], encoding="utf-8")
+              print(f"Validated content: {name} ({expected} questions)")
+          PY
+          node --check /tmp/chapter-5.js
+          node --check /tmp/chapter-6.js
+          node --check /tmp/chapter-7.js
+          test -s hoa-dai-cuong-vb-mo/index.html
+          test -s sinh-dai-cuong/index.html
+          test -s luyen-tieng-anh/index.html
+
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
 

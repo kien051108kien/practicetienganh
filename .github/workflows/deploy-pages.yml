@@ -52,6 +52,26 @@ jobs:
           test -s hoa-dai-cuong-vb-mo/index.html
           test -s sinh-dai-cuong/index.html
           test -s luyen-tieng-anh/index.html
+          node - <<'JS'
+          const fs = require('fs');
+          const zlib = require('zlib');
+          const parts = [1,2,3,4].map(i => {
+            const source = fs.readFileSync(`sinh-dai-cuong/questions-part${i}.js`, 'utf8');
+            const match = source.match(/=\"([^\"]+)\"/);
+            if (!match) throw new Error(`Missing Biology data part ${i}`);
+            return match[1];
+          });
+          const encoded = parts.join('');
+          if (encoded.length !== 31740) throw new Error(`Biology data length mismatch: ${encoded.length}`);
+          const questions = JSON.parse(zlib.inflateSync(Buffer.from(encoded, 'base64')).toString('utf8'));
+          if (questions.length !== 111) throw new Error(`Expected 111 Biology questions, got ${questions.length}`);
+          for (const q of questions) {
+            if (!q.q || !Array.isArray(q.opts) || ![3,4].includes(q.opts.length) || q.a < 0 || q.a >= q.opts.length) {
+              throw new Error(`Invalid Biology question ${q.id}`);
+            }
+          }
+          console.log('Validated Biology question bank: 111 questions');
+          JS
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5

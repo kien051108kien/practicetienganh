@@ -87,11 +87,11 @@ button:focus-visible, .option:focus-within { outline: 3px solid #6e9ce5; outline
 <main class="wrap">
   <section id="intro" class="panel intro">
     <h2>Bắt đầu ôn tập</h2>
-    <p>Chọn một đáp án cho mỗi câu rồi nhấn <b>Ghi nhận lựa chọn</b>. Hệ thống sẽ hiện đáp án đúng, giải thích vì sao đúng và nhắc lại kiến thức dễ nhầm.</p>
+    <p>Chọn một đáp án cho mỗi câu rồi nhấn <b>Ghi nhận lựa chọn</b>. Đáp án và giải thích chỉ được hiển thị sau khi bạn ghi nhận đủ 30 câu và nộp bài.</p>
     <div class="howto">
       <div><b>1. Làm lần lượt</b><span>Có thể chuyển câu bằng nút điều hướng hoặc bảng số câu.</span></div>
-      <div><b>2. Xem giải thích</b><span>Mỗi câu có phần phân tích và dẫn trang tài liệu tương ứng.</span></div>
-      <div><b>3. Ôn câu sai</b><span>Kết thúc bài, xem lại những câu sai và mở lại lời giải.</span></div>
+      <div><b>2. Ghi nhận đủ 30 câu</b><span>Trong lúc làm bài, hệ thống không báo đúng hay sai và không hiện đáp án.</span></div>
+      <div><b>3. Nộp bài và xem lời giải</b><span>Sau khi ghi nhận đủ 30 câu, bạn sẽ xem điểm và giải thích riêng cho A, B, C, D.</span></div>
     </div>
     <div class="sourcebox"><b>Lưu ý:</b> Ngay khi bắt đầu và mỗi lần bấm “Làm lại”, hệ thống sẽ xáo trộn thứ tự 30 câu; đáp án, giải thích và tài liệu tham khảo luôn đi kèm đúng câu hỏi.<br><b>Phân bố mức độ:</b> Nhận biết – thông hiểu – vận dụng. Nội dung gồm liên kết σ/π, tính bão hoà và định hướng, độ bền liên kết, lai hoá sp đến sp³d², MO liên kết/phản liên kết/không liên kết, bậc liên kết, thứ tự mức năng lượng và vùng năng lượng trong tinh thể.</div>
     <div class="sourcebox"><b>Dùng trên iPad:</b> Mở trang này bằng Safari → nhấn nút <b>Chia sẻ</b> (biểu tượng ô vuông có mũi tên lên) → chọn <b>Thêm vào Màn hình chính</b> (Add to Home Screen) → nhấn <b>Thêm</b>. Sau đó, bạn có thể mở bài trắc nghiệm từ biểu tượng trên Màn hình chính.</div>
@@ -106,7 +106,7 @@ button:focus-visible, .option:focus-within { outline: 3px solid #6e9ce5; outline
       <div id="options" class="options"></div>
       <div id="feedback" class="feedback" aria-live="polite"></div>
       <div class="actions">
-        <button id="checkBtn" class="btn btn-primary">Kiểm tra đáp án</button>
+        <button id="checkBtn" class="btn btn-primary">Ghi nhận lựa chọn</button>
         <button id="clearBtn" class="btn btn-secondary">Bỏ chọn</button>
       </div>
       <div class="footer-actions">
@@ -119,7 +119,7 @@ button:focus-visible, .option:focus-within { outline: 3px solid #6e9ce5; outline
         <h3>Tiến độ làm bài</h3>
         <div class="stats"><div class="stat"><strong id="answeredCount">0</strong><small>Đã ghi nhận</small></div><div class="stat"><strong id="correctCount">0</strong><small>Đúng sau khi nộp</small></div></div>
         <div class="progressline"><div id="progressFill" class="progressfill"></div></div>
-        <div id="progressText" class="tiny">0/30 câu đã kiểm tra</div>
+        <div id="progressText" class="tiny">0/30 câu đã ghi nhận</div>
       </div>
       <div class="sidecard navcard">
         <h3>Đi đến câu hỏi</h3>

@@ -19,7 +19,7 @@ h2{margin:0 0 8px}.muted{color:var(--muted)}.btn{border:0;border-radius:11px;pad
 <body>
 <header><div class="inner"><div class="eyebrow">MÔN HỌC · 02</div><h1>SINH ĐẠI CƯƠNG</h1><p>Bài tập hoàn chỉnh – Di truyền học phân tử · 111 câu hỏi trắc nghiệm</p></div></header>
 <main><a class="back" href="../">← Về danh sách môn học</a>
-<section class="card" id="intro"><h2>Bài tập 2 – Di truyền học phân tử</h2><p class="muted">Bộ câu hỏi gồm 111 câu về nhân đôi DNA, phiên mã, dịch mã, sửa chữa DNA, chu kỳ tế bào, nguyên phân, giảm phân, di truyền và sinh học phân tử.</p><div class="stats"><span class="pill">111 câu</span><span class="pill">4 lựa chọn (một số câu có 3 lựa chọn theo PDF)</span><span class="pill">Đáp án chỉ hiện sau khi nộp</span></div><div class="notice">Cách làm: chọn đáp án (hệ thống tự lưu) → có thể chuyển sang câu khác bất cứ lúc nào → hoàn thành tất cả câu → nộp bài. Tiến độ vẫn được giữ khi bạn thoát trang và quay lại trên cùng thiết bị/trình duyệt.</div><button class="btn primary" id="start">Bắt đầu làm bài</button></section>
+<section class="card" id="intro"><h2>Bài tập 2 – Di truyền học phân tử</h2><p class="muted">Bộ câu hỏi gồm 111 câu về nhân đôi DNA, phiên mã, dịch mã, sửa chữa DNA, chu kỳ tế bào, nguyên phân, giảm phân, di truyền và sinh học phân tử.</p><div class="stats"><span class="pill">111 câu</span><span class="pill">4 lựa chọn (một số câu có 3 lựa chọn theo PDF)</span><span class="pill">Đáp án chỉ hiện sau khi nộp</span></div><div class="notice">Cách làm: chọn đáp án (hệ thống tự lưu) → có thể chuyển sang câu khác bất cứ lúc nào → hoàn thành tất cả câu → nộp bài. Tiến độ vẫn được giữ khi bạn thoát trang và quay lại trên cùng thiết bị/trình duyệt.</div><button class="btn primary" id="start">Bắt đầu làm bài</button><button class="btn secondary" type="button" id="exportPdfBtn" style="margin-left:8px">📄 Xuất PDF câu hỏi + đáp án</button></section>
 <section class="card hidden" id="quiz"><div class="qtop"><span id="counter"></span><span id="topic"></span></div><div class="progress"><div class="fill" id="fill"></div></div><div class="small" id="progressText"></div><div class="question" id="question"></div><div class="options" id="options"></div><div class="notice hidden" id="notice">Lựa chọn đã được tự động lưu trên thiết bị. Đáp án và giải thích chỉ xuất hiện sau khi nộp bài.</div><div class="actions"><button class="btn secondary" id="prev">← Câu trước</button><button class="btn secondary" id="save">Ghi nhận lựa chọn</button><button class="btn primary" id="next">Câu tiếp theo →</button></div><div class="small" style="margin-top:12px">Danh sách câu hỏi: câu đã ghi nhận được đánh dấu màu xanh.</div><div class="qgrid" id="qgrid"></div></section>
 <section class="card hidden" id="results"><h2>Kết quả bài làm</h2><div class="stats"><span class="pill" id="score"></span><span class="pill" id="accuracy"></span></div><p id="summary"></p><div class="review" id="review"></div><button class="btn primary" id="again">Làm lại bài kiểm tra</button></section>
 </main>
@@ -40,4 +40,11 @@ $("next").onclick=()=>{if(at===order.length-1)finish();else{at++;persist();draw(
 window.addEventListener("pagehide",persist);
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")persist()});
 const savedOnLoad=readSaved();if(savedOnLoad)$("start").textContent="Tiếp tục bài làm đã lưu";
-</script></body></html>
+</script><script src="../pdf-export.js"></script><script>
+document.getElementById("exportPdfBtn").addEventListener("click",()=>{
+ const qs=window.SINH_QUESTIONS;
+ if(!Array.isArray(qs)||qs.length!==111){alert("Bộ 111 câu Sinh đại cương chưa tải xong. Hãy đợi trang tải hoàn tất rồi thử lại.");return;}
+ window.exportQuestionPdf({title:"Sinh đại cương – Di truyền học phân tử (111 câu)",groups:[{title:"Di truyền học phân tử",questions:qs}]});
+});
+</script>
+</body></html>

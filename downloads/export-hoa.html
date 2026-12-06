@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#123b73"><title>Xuất PDF – Hóa đại cương</title>
+<style>
+:root{--ink:#172235;--muted:#65748a;--line:#dce4ef;--bg:#f4f7fb;--navy:#123b73;--blue:#2457a6;--green:#18794e}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:linear-gradient(120deg,#102f5c,#2457a6);color:white;padding:28px 18px}main{max-width:760px;margin:28px auto;padding:0 16px}.card{background:white;border:1px solid var(--line);border-radius:17px;padding:24px;box-shadow:0 12px 35px #142d5010}
+h1{margin:0 0 8px;font-size:clamp(1.6rem,4vw,2.2rem)}.muted{color:var(--muted)}.btn{border:0;border-radius:11px;padding:13px 18px;min-height:48px;background:var(--navy);color:white;font:inherit;font-weight:800;cursor:pointer;width:100%;margin-top:14px}.back{display:inline-block;color:var(--navy);text-decoration:none;font-weight:800;margin-bottom:15px}
+.stats{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.pill{background:#eaf1fc;border-radius:99px;padding:5px 11px;color:var(--navy);font-size:.86rem;font-weight:800}
+</style>
+</head>
+<body>
+<header><h1>Xuất PDF – Hóa đại cương 1</h1><p style="margin:0;color:#e6efff">Tổng hợp trọn bộ 120 câu hỏi và đáp án của 3 chương</p></header>
+<main><a class="back" href="../hoa-dai-cuong-vb-mo/">← Về Hóa đại cương</a>
+<section class="card">
+<h2>PDF câu hỏi và đáp án</h2>
+<p class="muted">Tài liệu được sắp xếp thành hai phần: Phần I gồm toàn bộ câu hỏi và lựa chọn; Phần II gồm đáp án đúng, giải thích và lời giải từng phương án theo chương.</p>
+<div class="stats"><span class="pill">120 câu</span><span class="pill">Chương 5 · 60 câu</span><span class="pill">Chương 6 · 30 câu</span><span class="pill">Chương 7 · 30 câu</span></div>
+<button class="btn" id="exportAll">📄 Xuất PDF toàn bộ Hóa đại cương</button>
+<p class="muted" id="status" aria-live="polite"></p>
+</section></main>
+<script src="../pdf-export.js"></script><script src="chemistry-question-bank.js"></script>
+<script>
+document.getElementById("exportAll").addEventListener("click",()=>{
+ if(!window.CHEMISTRY_CHAPTERS||window.CHEMISTRY_CHAPTERS.length!==3){document.getElementById("status").textContent="Chưa tải được bộ câu hỏi. Hãy tải lại trang.";return;}
+ window.exportQuestionPdf({title:"Hóa đại cương 1 – Bộ 120 câu hỏi và đáp án",groups:window.CHEMISTRY_CHAPTERS});
+});
+</script>
+</body></html>

@@ -93,7 +93,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #f1b94b;outline-offset:3p
     </div>
     <div class="sourcebox"><b>Phạm vi theo tài liệu:</b> Liên kết kim loại và ion (UNIT 5 CHEMICAL BONDING P1, trang 1–5); Lewis, điện tích hình thức, cộng hưởng, ngoại lệ octet, hoá trị và số phối trí (UNIT 5 CHEMICAL BONDING P2, trang 1–8); VSEPR và moment lưỡng cực (VSEPR–LƯỠNG CỰC, trang 1–4).</div>
     <div class="sourcebox"><b>Dùng trên iPad:</b> Mở trang bằng Safari → nhấn <b>Chia sẻ</b> → chọn <b>Thêm vào Màn hình chính</b> (Add to Home Screen) → nhấn <b>Thêm</b>.</div>
-    <div class="actions"><button class="btn btn-primary" id="startBtn">Bắt đầu làm bài <span aria-hidden="true">→</span></button></div>
+    <div class="actions"><button class="btn btn-primary" id="startBtn">Bắt đầu làm bài <span aria-hidden="true">→</span></button><button class="btn btn-secondary" type="button" id="exportPdfBtn">📄 Xuất PDF câu hỏi + đáp án</button></div>
   </section>
 
   <section id="quiz" class="layout hidden">
@@ -1548,6 +1548,12 @@ $('nextBtn').addEventListener('click', () => { if (current === order.length - 1)
 $('finishBtn').addEventListener('click', finish);
 $('restartBtn').addEventListener('click', start);
 $('backReviewBtn').addEventListener('click', () => { $('result').classList.add('hidden'); $('quiz').classList.remove('hidden'); render(); });
+</script>
+<script src="../../../pdf-export.js"></script><script>
+document.getElementById("exportPdfBtn").addEventListener("click",()=>{
+ if(typeof window.exportQuestionPdf!=="function"){alert("Không tải được chức năng xuất PDF. Hãy tải lại trang.");return;}
+ window.exportQuestionPdf({title:"Hóa đại cương 1 – Chương 5: Liên kết hoá học",groups:[{title:"Chương 5 – Liên kết hoá học",questions:QUESTIONS}]});
+});
 </script>
 </body>
 </html>

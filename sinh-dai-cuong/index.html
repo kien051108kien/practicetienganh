@@ -24,7 +24,7 @@ h2{margin:0 0 8px}.muted{color:var(--muted)}.btn{border:0;border-radius:11px;pad
 <section class="card hidden" id="results"><h2>Kết quả bài làm</h2><div class="stats"><span class="pill" id="score"></span><span class="pill" id="accuracy"></span></div><p id="summary"></p><div class="review" id="review"></div><button class="btn primary" id="again">Làm lại bài kiểm tra</button></section>
 </main>
 <script src="questions-part1.js"></script><script src="questions-part2.js"></script><script src="questions-part3.js"></script><script src="questions-part4.js"></script><script src="questions.js"></script><script>
-const $=id=>document.getElementById, LETTERS=["A","B","C","D","E"], STORAGE_KEY="sinh-dai-cuong-attempt-v2";
+const $=id=>document.getElementById(id), LETTERS=["A","B","C","D","E"], STORAGE_KEY="sinh-dai-cuong-attempt-v2";
 let order=[],at=0,state={},submitted=false;
 function shuffle(a){let x=[...a];for(let i=x.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]]}return x}
 function readSaved(){try{const x=JSON.parse(localStorage.getItem(STORAGE_KEY)||"null");if(!x||!Array.isArray(x.order)||!x.answers||(x.status&&x.status!=="in_progress"))return null;return x}catch(e){return null}}

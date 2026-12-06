@@ -95,7 +95,7 @@ button:focus-visible, .option:focus-within { outline: 3px solid #6e9ce5; outline
     </div>
     <div class="sourcebox"><b>Lưu ý:</b> Ngay khi bắt đầu và mỗi lần bấm “Làm lại”, hệ thống sẽ xáo trộn thứ tự 30 câu; đáp án, giải thích và tài liệu tham khảo luôn đi kèm đúng câu hỏi.<br><b>Phân bố mức độ:</b> Nhận biết – thông hiểu – vận dụng. Nội dung gồm liên kết σ/π, tính bão hoà và định hướng, độ bền liên kết, lai hoá sp đến sp³d², MO liên kết/phản liên kết/không liên kết, bậc liên kết, thứ tự mức năng lượng và vùng năng lượng trong tinh thể.</div>
     <div class="sourcebox"><b>Dùng trên iPad:</b> Mở trang này bằng Safari → nhấn nút <b>Chia sẻ</b> (biểu tượng ô vuông có mũi tên lên) → chọn <b>Thêm vào Màn hình chính</b> (Add to Home Screen) → nhấn <b>Thêm</b>. Sau đó, bạn có thể mở bài trắc nghiệm từ biểu tượng trên Màn hình chính.</div>
-    <div class="actions"><button class="btn btn-primary" id="startBtn">Bắt đầu làm bài <span aria-hidden="true">→</span></button></div>
+    <div class="actions"><button class="btn btn-primary" id="startBtn">Bắt đầu làm bài <span aria-hidden="true">→</span></button><button class="btn btn-secondary" type="button" id="exportPdfBtn">📄 Xuất PDF câu hỏi + đáp án</button></div>
   </section>
 
   <section id="quiz" class="layout hidden">
@@ -909,6 +909,12 @@ $('nextBtn').addEventListener('click',()=>{if(current===questions.length-1)finis
 $('finishBtn').addEventListener('click',finish);
 $('restartBtn').addEventListener('click',()=>{shuffleQuestions();current=0;selected=Array(questions.length).fill(null);checked=Array(questions.length).fill(false);results=Array(questions.length).fill(null);$('result').classList.add('hidden');$('quiz').classList.remove('hidden');render();});
 $('backReviewBtn').addEventListener('click',()=>{$('result').classList.add('hidden');$('quiz').classList.remove('hidden');render();});
+</script>
+<script src="../../../pdf-export.js"></script><script>
+document.getElementById("exportPdfBtn").addEventListener("click",()=>{
+ if(typeof window.exportQuestionPdf!=="function"){alert("Không tải được chức năng xuất PDF. Hãy tải lại trang.");return;}
+ window.exportQuestionPdf({title:"Hóa đại cương 1 – Chương 6: Thuyết VB, lai hoá, MO và thuyết dãy",groups:[{title:"Chương 6 – Thuyết VB, lai hoá, MO và thuyết dãy",questions:questions}]});
+});
 </script>
 </body>
 </html>

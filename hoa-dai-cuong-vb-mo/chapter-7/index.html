@@ -910,7 +910,7 @@ function finish() {
     list.appendChild(card);
   });
 }
-('startBtn').addEventListener('click', start);
+$('startBtn').addEventListener('click', start);
 $('checkBtn').addEventListener('click', checkAnswer);
 $('clearBtn').addEventListener('click', () => { const s = state[order[current].id]; if (!s.checked) { s.selected = null; render(); } });
 $('prevBtn').addEventListener('click', () => { if (current > 0) { current--; render(); } });
@@ -919,7 +919,7 @@ $('finishBtn').addEventListener('click', finish);
 $('restartBtn').addEventListener('click', start);
 $('backReviewBtn').addEventListener('click', () => { $('result').classList.add('hidden'); $('quiz').classList.remove('hidden'); render(); });
 </script>
-<script src="../../../pdf-export.js"></script><script>
+<script src="../../pdf-export.js"></script><script>
 document.getElementById("exportPdfBtn").addEventListener("click",()=>{
  if(typeof window.exportQuestionPdf!=="function"){alert("Không tải được chức năng xuất PDF. Hãy tải lại trang.");return;}
  window.exportQuestionPdf({title:"Hóa đại cương 1 – Chương 7: Chất khí",groups:[{title:"Chương 7 – Chất khí",questions:QUESTIONS}]});

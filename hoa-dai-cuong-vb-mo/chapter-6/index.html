@@ -901,7 +901,7 @@ function finish(){
   card.append(title,topic,prompt,chosen,answer,explanation,source,details);list.appendChild(card);
  });
 }
-('startBtn').addEventListener('click',start);
+$('startBtn').addEventListener('click',start);
 $('checkBtn').addEventListener('click',check);
 $('clearBtn').addEventListener('click',()=>{if(!checked[current]){selected[current]=null;render();}});
 $('prevBtn').addEventListener('click',()=>{if(current>0){current--;render();}});
@@ -910,7 +910,7 @@ $('finishBtn').addEventListener('click',finish);
 $('restartBtn').addEventListener('click',()=>{shuffleQuestions();current=0;selected=Array(questions.length).fill(null);checked=Array(questions.length).fill(false);results=Array(questions.length).fill(null);$('result').classList.add('hidden');$('quiz').classList.remove('hidden');render();});
 $('backReviewBtn').addEventListener('click',()=>{$('result').classList.add('hidden');$('quiz').classList.remove('hidden');render();});
 </script>
-<script src="../../../pdf-export.js"></script><script>
+<script src="../../pdf-export.js"></script><script>
 document.getElementById("exportPdfBtn").addEventListener("click",()=>{
  if(typeof window.exportQuestionPdf!=="function"){alert("Không tải được chức năng xuất PDF. Hãy tải lại trang.");return;}
  window.exportQuestionPdf({title:"Hóa đại cương 1 – Chương 6: Thuyết VB, lai hoá, MO và thuyết dãy",groups:[{title:"Chương 6 – Thuyết VB, lai hoá, MO và thuyết dãy",questions:questions}]});

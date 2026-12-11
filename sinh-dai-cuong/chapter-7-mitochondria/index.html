@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#17684b">
+<title>Sinh đại cương – Ty thể và hô hấp tế bào</title>
+<style>
+:root{--ink:#1d3329;--muted:#687d71;--line:#dbe9df;--bg:#f3f8f5;--green:#17684b;--pale:#eaf7f0;--white:#fff;--red:#b42318}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:linear-gradient(120deg,#164c38,#2a805d);color:#fff;padding:27px 18px 32px}.inner,main{max-width:980px;margin:auto}header h1{margin:8px 0;font-size:clamp(1.55rem,4vw,2.25rem);line-height:1.25}header p{margin:0;color:#e5f3eb}.eyebrow{font-size:.76rem;letter-spacing:.13em;font-weight:800}
+main{padding:22px 16px 55px}.back{display:inline-block;color:var(--green);font-weight:800;text-decoration:none;margin-bottom:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:17px;padding:clamp(16px,3vw,25px);box-shadow:0 10px 26px #164c3810;margin-bottom:15px}
+h2{margin:0 0 8px}.muted{color:var(--muted)}.btn{border:0;border-radius:11px;padding:12px 17px;min-height:46px;font:inherit;font-weight:800;cursor:pointer}.primary{background:var(--green);color:#fff}.secondary{background:#edf4ef;color:var(--green)}.btn:disabled{opacity:.45;cursor:not-allowed}
+.hidden{display:none!important}.stats{display:flex;gap:9px;flex-wrap:wrap;margin:15px 0}.pill{background:var(--pale);color:var(--green);border-radius:99px;padding:5px 11px;font-size:.84rem;font-weight:800}
+.progress{height:9px;background:#e5eee8;border-radius:99px;overflow:hidden;margin:12px 0}.fill{height:100%;width:0;background:var(--green)}
+.qtop{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;color:var(--muted);font-size:.9rem;font-weight:750}.question{font-size:1.14rem;font-weight:780;line-height:1.5;margin:12px 0 18px;white-space:pre-wrap}
+.options{display:grid;gap:9px}.opt{display:flex;gap:11px;align-items:flex-start;text-align:left;width:100%;background:white;border:1.5px solid var(--line);border-radius:12px;padding:13px;min-height:52px;color:var(--ink);font:inherit;cursor:pointer}.opt.sel{border-color:var(--green);background:var(--pale)}.letter{font-weight:900;color:var(--green);min-width:24px}
+.actions{display:flex;gap:9px;justify-content:space-between;flex-wrap:wrap;margin-top:18px}.notice{padding:12px;background:#f4f8f5;border:1px solid var(--line);border-radius:11px;margin-top:13px;color:#4b6255}
+.qgrid{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin-top:10px}.qgrid button{border:1px solid var(--line);background:white;border-radius:8px;min-height:38px;font-weight:800;color:var(--muted);cursor:pointer}.qgrid button.done{background:var(--pale);color:var(--green);border-color:#b8dfc9}
+.review{margin-top:18px}.review details{background:white;border:1px solid var(--line);border-radius:10px;padding:11px 13px;margin:8px 0}.review summary{font-weight:800;cursor:pointer}.small{font-size:.86rem;color:var(--muted)}.error{color:var(--red);font-weight:700}
+@media(max-width:560px){.actions .btn{flex:1}.qgrid{grid-template-columns:repeat(6,1fr)}}
+</style>
+</head>
+<body>
+<header><div class="inner"><div class="eyebrow">SINH ĐẠI CƯƠNG · BÀI TẬP 3</div><h1>Mitochondria and Cellular Respiration</h1><p>Ty thể và hô hấp tế bào · 60 multiple-choice questions with detailed answers</p></div></header>
+<main><a class="back" href="../">← Về danh sách bài tập Sinh đại cương</a>
+<section class="card" id="intro">
+<h2>Chapter 7 – Mitochondria and Cellular Respiration</h2>
+<p class="muted">Bài tập gồm 60 câu hỏi tiếng Anh, đáp án và giải thích chi tiết theo tài liệu Word gốc, được chia thành 7 phần nội dung.</p>
+<div class="stats"><span class="pill">60 câu</span><span class="pill">7 phần nội dung</span><span class="pill">4 lựa chọn/câu</span><span class="pill">Đáp án sau khi nộp bài</span></div>
+<div class="notice" id="loadStatus">Đang tải bộ câu hỏi…</div>
+<div class="actions"><button class="btn primary" id="start" disabled>Bắt đầu làm bài</button><button class="btn secondary" id="exportPdf" disabled>📄 Xuất PDF câu hỏi + đáp án</button></div>
+</section>
+<section class="card hidden" id="quiz">
+<div class="qtop"><span id="counter"></span><span id="topic"></span></div>
+<div class="progress"><div class="fill" id="fill"></div></div><div class="small" id="progressText"></div>
+<div class="question" id="question"></div><div class="options" id="options"></div>
+<div class="notice hidden" id="notice">Lựa chọn đã được tự động lưu trên thiết bị. Đáp án và giải thích chỉ xuất hiện sau khi nộp bài.</div>
+<div class="actions"><button class="btn secondary" id="prev">← Câu trước</button><button class="btn primary" id="next">Câu tiếp theo →</button></div>
+<div class="small" style="margin-top:12px">Có thể chuyển đến bất kỳ câu nào. Các câu đã chọn được đánh dấu màu xanh.</div><div class="qgrid" id="qgrid"></div>
+</section>
+<section class="card hidden" id="results">
+<h2>Kết quả bài làm</h2><div class="stats"><span class="pill" id="score"></span><span class="pill" id="accuracy"></span></div>
+<p id="summary"></p><div class="review" id="review"></div><button class="btn primary" id="again">Làm lại bài kiểm tra</button>
+</section>
+</main>
+<script src="questions-part1.js"></script><script src="questions-part2.js"></script><script src="questions.js"></script>
+<script>
+const $=id=>document.getElementById(id),LETTERS=["A","B","C","D"],STORE="sinh-mitochondria-attempt-v1";
+let questions=[],order=[],at=0,answers={},submitted=false;
+function saved(){try{const v=JSON.parse(localStorage.getItem(STORE)||"null");return v&&Array.isArray(v.order)&&v.answers?v:null}catch(e){return null}}
+function persist(){if(submitted||!order.length)return;try{localStorage.setItem(STORE,JSON.stringify({status:"in_progress",order:order.map(q=>q.id),at,answers,savedAt:Date.now()}))}catch(e){console.warn("Unable to save quiz progress",e)}}
+function fresh(){order=[...questions];at=0;answers=Object.fromEntries(order.map(q=>[q.id,null]))}
+function begin(resume){submitted=false;const old=resume?saved():null;if(old&&old.order.length===questions.length){const byId=new Map(questions.map(q=>[q.id,q]));const restored=old.order.map(id=>byId.get(id));if(restored.every(Boolean)){order=restored;answers=Object.fromEntries(order.map(q=>[q.id,Number.isInteger(old.answers[q.id])&&old.answers[q.id]>=0&&old.answers[q.id]<q.opts.length?old.answers[q.id]:null]));at=Math.min(Math.max(0,Number(old.at)||0),order.length-1)}else fresh()}else fresh();$("intro").classList.add("hidden");$("results").classList.add("hidden");$("quiz").classList.remove("hidden");persist();draw()}
+function draw(){const q=order[at],sel=answers[q.id];$("counter").textContent="Question "+(at+1)+"/"+order.length;$("topic").textContent=q.topic;$("question").textContent=q.q;$("options").innerHTML="";q.opts.forEach((value,i)=>{const b=document.createElement("button");b.type="button";b.className="opt"+(sel===i?" sel":"");const l=document.createElement("span");l.className="letter";l.textContent=LETTERS[i]+".";const v=document.createElement("span");v.textContent=value;b.append(l,v);b.onclick=()=>{answers[q.id]=i;persist();draw()};$("options").append(b)});$("notice").classList.toggle("hidden",sel===null);$("prev").disabled=at===0;$("next").textContent=at===order.length-1?"Nộp bài & xem đáp án →":"Câu tiếp theo →";$("fill").style.width=(Object.values(answers).filter(x=>x!==null).length/order.length*100)+"%";const count=Object.values(answers).filter(x=>x!==null).length;$("progressText").textContent=count+"/"+order.length+" câu đã chọn · Tự động lưu tiến độ";$("qgrid").innerHTML="";order.forEach((item,i)=>{const b=document.createElement("button");b.textContent=i+1;b.className=answers[item.id]!==null?"done":"";b.title="Đi đến câu "+(i+1);b.onclick=()=>{at=i;persist();draw()};$("qgrid").append(b)})}
+function finish(){const missing=order.filter(q=>answers[q.id]===null).length;if(missing){alert("Bạn còn "+missing+" câu chưa chọn đáp án. Hãy hoàn thành trước khi nộp bài.");return}submitted=true;const right=order.filter(q=>answers[q.id]===q.a).length;try{localStorage.removeItem(STORE)}catch(e){}$("quiz").classList.add("hidden");$("results").classList.remove("hidden");$("score").textContent="Điểm: "+right+"/"+order.length;$("accuracy").textContent="Tỉ lệ đúng: "+(right/order.length*100).toFixed(1)+"%";$("summary").textContent="Đã hoàn thành 60 câu. Đáp án và giải thích chi tiết được sắp xếp theo từng phần nội dung bên dưới.";const wrap=$("review");wrap.innerHTML="";let partNo=0,lastTopic="";order.forEach((q,i)=>{if(q.topic!==lastTopic){lastTopic=q.topic;partNo++;const h=document.createElement("h3");h.textContent="PART "+partNo+": "+q.topic;wrap.append(h)}const ok=answers[q.id]===q.a,d=document.createElement("details"),sum=document.createElement("summary");sum.textContent="Question "+(i+1)+" · "+(ok?"Correct":"Incorrect")+" · Answer "+LETTERS[q.a];d.append(sum);const body=document.createElement("div"),prompt=document.createElement("p");prompt.textContent=q.q;body.append(prompt);q.opts.forEach((v,j)=>{const p=document.createElement("p");p.textContent=LETTERS[j]+". "+v+(j===q.a?" ✓ CORRECT ANSWER":j===answers[q.id]?" · Your answer":"");body.append(p)});const exp=document.createElement("p");exp.textContent="Why it is correct: "+q.exp;body.append(exp);q.optionExp.forEach((text,j)=>{if(j!==q.a&&text){const p=document.createElement("p");p.textContent="Why "+LETTERS[j]+" is incorrect: "+text;body.append(p)}});const src=document.createElement("p");src.className="small";src.textContent=q.src;body.append(src);d.append(body);wrap.append(d)})}
+$("start").onclick=()=>begin(!!saved());$("again").onclick=()=>{submitted=true;try{localStorage.removeItem(STORE)}catch(e){}begin(false)};$("prev").onclick=()=>{at=Math.max(0,at-1);persist();draw()};$("next").onclick=()=>{if(at===order.length-1)finish();else{at++;persist();draw()}};window.addEventListener("pagehide",persist);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")persist()});
+$("exportPdf").onclick=()=>{if(typeof window.exportQuestionPdf!=="function"){alert("Chức năng xuất PDF chưa tải được.");return}const groups=[];questions.forEach(q=>{let g=groups.find(x=>x.title===q.topic);if(!g){g={title:q.topic,questions:[]};groups.push(g)}g.questions.push(q)});window.exportQuestionPdf({title:"Chapter 7 – Mitochondria and Cellular Respiration",groups})};
+window.MITO_READY.then(data=>{questions=data;$("loadStatus").textContent="Đã tải đủ 60 câu hỏi và đáp án. Lựa chọn của bạn được tự động lưu khi làm bài.";$("start").disabled=false;$("exportPdf").disabled=false;if(saved())$("start").textContent="Tiếp tục bài làm đã lưu"}).catch(error=>{$("loadStatus").textContent="Không tải được bộ câu hỏi: "+error.message;$("loadStatus").classList.add("error")});
+</script>
+<script src="../../pdf-export.js"></script>
+</body></html>

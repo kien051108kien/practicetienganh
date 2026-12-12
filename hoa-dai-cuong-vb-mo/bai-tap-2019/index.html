@@ -19,10 +19,10 @@
 </style>
 </head>
 <body>
-<header class="topbar"><div class="topinner"><div class="eyebrow">HÓA ĐẠI CƯƠNG 1 · BÀI TẬP GỐC 2019</div><h1>Phần trắc nghiệm · 143 câu</h1><p>Luyện tập theo đúng hai nhóm nội dung trong tài liệu gốc. Hệ thống chỉ ghi nhận phương án bạn chọn; không tính điểm, không báo đúng/sai và không hiển thị đáp án.</p><div class="chips"><span>60 câu · Cấu tạo nguyên tử</span><span>83 câu · Liên kết – trạng thái – dung dịch</span><span>Tự động lưu tiến độ</span><span>Xuất file bài làm khi hoàn thành</span></div></div></header>
+<header class="topbar"><div class="topinner"><div class="eyebrow">HÓA ĐẠI CƯƠNG 1 · BÀI TẬP GỐC 2019</div><h1>Phần trắc nghiệm · 143 câu</h1><p>Luyện tập theo đúng hai nhóm nội dung trong tài liệu gốc. Hệ thống chỉ ghi nhận phương án bạn chọn; không tính điểm, không báo đúng/sai và không hiển thị đáp án.</p><div class="chips"><span>60 câu · Cấu tạo nguyên tử</span><span>83 câu · Liên kết – trạng thái – dung dịch</span><span>Tự động lưu tiến độ</span><span>Đảo câu ngẫu nhiên theo từng lượt</span></div></div></header>
 <main class="wrap site-ui">
 <a class="back" href="../">← Danh mục Hóa đại cương</a>
-<section class="panel intro" id="intro"><h2>Bắt đầu hoặc tiếp tục bài làm</h2><p>Chọn một phần để làm. Bạn có thể chuyển qua lại giữa hai phần; các lựa chọn đã chọn sẽ tự động được lưu trên trình duyệt và thiết bị này.</p><div class="howto"><div><b>1. Chọn phương án</b><span>Chọn một đáp án cho mỗi câu. Không có phản hồi đúng/sai.</span></div><div><b>2. Hoàn thành 143 câu</b><span>Tiến độ được lưu tự động để bạn có thể quay lại sau.</span></div><div><b>3. Xuất bài làm</b><span>Khi đủ 143 câu, tải CSV hoặc in/lưu thành PDF.</span></div></div><div class="notice"><b>Lưu ý về nguồn:</b> Bản PDF gốc có một vài nhãn phương án bị lặp hoặc thiếu và một số lựa chọn là hình cấu trúc. Trang giữ thứ tự lựa chọn theo nguồn; file xuất ghi cả số thứ tự và nhãn gốc khi có.</div><div class="tabs" id="groupTabs"></div><div class="actions"><button class="btn" id="continueBtn">Bắt đầu làm bài →</button><button class="btn secondary" id="resetBtn">Xóa toàn bộ lựa chọn</button></div><p class="subtle" id="storageNote">Bài làm lưu trên trình duyệt này, không tự gửi lên máy chủ.</p></section>
+<section class="panel intro" id="intro"><h2>Bắt đầu hoặc tiếp tục bài làm</h2><p>Thứ tự câu hỏi trong từng phần đã được đảo ngẫu nhiên. Bạn có thể chuyển qua lại giữa hai phần; thứ tự và các lựa chọn sẽ được lưu trên trình duyệt để bạn có thể tiếp tục ở lần mở sau.</p><div class="howto"><div><b>1. Câu hỏi đã đảo thứ tự</b><span>Mỗi lượt có thứ tự câu ngẫu nhiên riêng; các phương án A–D vẫn giữ nguyên.</span></div><div><b>2. Làm theo thứ tự mới</b><span>Tiến độ và thứ tự câu được lưu tự động để bạn tiếp tục sau.</span></div><div><b>3. Xuất bài làm</b><span>Khi đủ 143 câu, tải CSV hoặc in/lưu PDF theo thứ tự đã đảo.</span></div></div><div class="notice"><b>Lưu ý về nguồn:</b> Bản PDF gốc có một vài nhãn phương án bị lặp hoặc thiếu và một số lựa chọn là hình cấu trúc. Thứ tự câu hỏi được xáo trộn trong từng phần; các lựa chọn A–D giữ nguyên như tài liệu. File xuất ghi số thứ tự làm bài và số câu gốc để đối chiếu PDF.</div><div class="tabs" id="groupTabs"></div><div class="actions"><button class="btn" id="continueBtn">Bắt đầu làm bài →</button><button class="btn secondary" id="resetBtn">Xóa toàn bộ lựa chọn</button></div><p class="subtle" id="storageNote">Bài làm lưu trên trình duyệt này, không tự gửi lên máy chủ.</p></section>
 <section id="quizArea" class="hidden">
 <div class="tabs" id="quizTabs"></div>
 <div class="layout">
@@ -42,9 +42,22 @@
 <script>
 const DATA_URL = './questions.deflate.b64';
 const STORAGE_KEY = 'hdc1_original_mcq_2019_v1';
+const ORDER_KEY = 'hdc1_original_mcq_2019_order_v1';
 const $ = (id) => document.getElementById(id);
 let data = null, answers = {}, groupIndex = 0, questionIndex = 0, storageAvailable = true;
 function loadAnswers(){try{answers=JSON.parse(localStorage.getItem(STORAGE_KEY)||'{}')||{};}catch(e){answers={};storageAvailable=false;}}
+function shuffleQuestions(regenerate=false){
+ let saved=null;
+ if(!regenerate){try{saved=JSON.parse(localStorage.getItem(ORDER_KEY)||'null');}catch(e){saved=null;}}
+ data.groups.forEach(g=>{
+   const original=[...g.questions], ids=saved&&Array.isArray(saved[g.id])?saved[g.id]:null;
+   const valid=ids&&ids.length===original.length&&new Set(ids).size===original.length&&ids.every(id=>original.some(q=>q.number===id));
+   if(valid){const byId=new Map(original.map(q=>[q.number,q]));g.questions=ids.map(id=>byId.get(id));}
+   else{const shuffled=[...original];for(let i=shuffled.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[shuffled[i],shuffled[j]]=[shuffled[j],shuffled[i]];}g.questions=shuffled;}
+ });
+ try{const order={};data.groups.forEach(g=>order[g.id]=g.questions.map(q=>q.number));localStorage.setItem(ORDER_KEY,JSON.stringify(order));}
+ catch(e){storageAvailable=false;}
+}
 function saveAnswers(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(answers));$('saveStatus').textContent='Đã lưu tự động';}catch(e){storageAvailable=false;$('saveStatus').textContent='Không thể lưu tự động trong trình duyệt';}updateProgress();}
 function answeredInGroup(g){return g.questions.filter(q=>Number.isInteger(answers[g.id+'_'+q.number])&&answers[g.id+'_'+q.number]>=0).length;}
 function totalAnswered(){return data.groups.reduce((sum,g)=>sum+answeredInGroup(g),0);}
@@ -71,22 +84,22 @@ function renderQuestion(){
 function openQuiz(){$('intro').classList.add('hidden');$('quizArea').classList.remove('hidden');renderTabs('quizTabs');renderQuestion();window.scrollTo({top:0,behavior:'smooth'});}
 function goNext(){const g=data.groups[groupIndex];if(questionIndex<g.questions.length-1){questionIndex++;renderQuestion();return;}switchGroup(groupIndex===0?1:0);window.scrollTo({top:0,behavior:'smooth'});}
 function exportCSV(){
- if(!isComplete())return;const rows=[['Phần','Câu số','Nội dung câu hỏi','Số thứ tự lựa chọn','Nhãn gốc','Nội dung phương án đã chọn']];
- data.groups.forEach((g,gi)=>g.questions.forEach(q=>{const n=answers[g.id+'_'+q.number],label=(q.source_labels&&q.source_labels[n])?q.source_labels[n]:String.fromCharCode(97+n);rows.push([gi===0?'Phần I - '+g.title:'Phần II - '+g.title,q.number,q.stem,n+1,label,q.options[n]]);}));
+ if(!isComplete())return;const rows=[['Phần','STT trong lượt làm','Số câu gốc trong PDF','Nội dung câu hỏi','Số thứ tự lựa chọn','Nhãn gốc','Nội dung phương án đã chọn']];
+ data.groups.forEach((g,gi)=>g.questions.forEach((q,i)=>{const n=answers[g.id+'_'+q.number],label=(q.source_labels&&q.source_labels[n])?q.source_labels[n]:String.fromCharCode(97+n);rows.push([gi===0?'Phần I - '+g.title:'Phần II - '+g.title,i+1,q.number,q.stem,n+1,label,q.options[n]]);}));
  const csv='\ufeff'+rows.map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='Bai_lam_Hoa_dai_cuong_1_143_cau.csv';document.body.append(a);a.click();a.remove();URL.revokeObjectURL(url);
 }
 function buildPrintSheet(){
  const root=$('printSheet');root.replaceChildren();const h=document.createElement('h1');h.textContent='BÀI LÀM TRẮC NGHIỆM HÓA ĐẠI CƯƠNG 1';root.append(h);
  const meta=document.createElement('p');meta.className='print-meta';meta.textContent='Tài liệu gốc: Bài tập Hóa Đại cương 1 (2019) · Số câu: 143 · Ngày xuất: '+new Date().toLocaleString('vi-VN');root.append(meta);
- data.groups.forEach((g,gi)=>{const section=document.createElement('section');const head=document.createElement('h2');head.textContent='PHẦN '+(gi===0?'I':'II')+' · '+g.title;section.append(head);g.questions.forEach(q=>{const n=answers[g.id+'_'+q.number],label=(q.source_labels&&q.source_labels[n])?q.source_labels[n]:String.fromCharCode(97+n);const article=document.createElement('article');const p=document.createElement('p');p.textContent='Câu '+q.number+'. '+q.stem;const picked=document.createElement('p');picked.className='chosen picked';picked.textContent='Đã chọn: phương án '+(n+1)+' (nhãn gốc '+label+'): '+q.options[n];article.append(p,picked);section.append(article);});root.append(section);});
+ data.groups.forEach((g,gi)=>{const section=document.createElement('section');const head=document.createElement('h2');head.textContent='PHẦN '+(gi===0?'I':'II')+' · '+g.title;section.append(head);g.questions.forEach((q,i)=>{const n=answers[g.id+'_'+q.number],label=(q.source_labels&&q.source_labels[n])?q.source_labels[n]:String.fromCharCode(97+n);const article=document.createElement('article');const p=document.createElement('p');p.textContent='Câu '+(i+1)+' (số câu gốc '+q.number+'). '+q.stem;const picked=document.createElement('p');picked.className='chosen picked';picked.textContent='Đã chọn: phương án '+(n+1)+' (nhãn gốc '+label+'): '+q.options[n];article.append(p,picked);section.append(article);});root.append(section);});
 }
 function printAnswers(){if(!isComplete())return;buildPrintSheet();window.print();}
 $('continueBtn').addEventListener('click',()=>{const g=data.groups[groupIndex],next=g.questions.findIndex(q=>!Number.isInteger(answers[g.id+'_'+q.number]));questionIndex=next<0?0:next;openQuiz();});
 $('prevBtn').addEventListener('click',()=>{if(questionIndex>0){questionIndex--;renderQuestion();}});$('nextBtn').addEventListener('click',goNext);
 $('exportBtn').addEventListener('click',exportCSV);$('exportBtnSide').addEventListener('click',exportCSV);$('printBtn').addEventListener('click',printAnswers);$('printBtnSide').addEventListener('click',printAnswers);
-$('resetBtn').addEventListener('click',()=>{if(!confirm('Xóa toàn bộ 143 lựa chọn đã lưu trên trình duyệt này?'))return;answers={};saveAnswers();$('storageNote').textContent='Đã xóa toàn bộ lựa chọn.';});
+$('resetBtn').addEventListener('click',()=>{if(!confirm('Xóa toàn bộ 143 lựa chọn và tạo thứ tự câu hỏi mới?'))return;answers={};try{localStorage.removeItem(STORAGE_KEY);localStorage.removeItem(ORDER_KEY);}catch(e){storageAvailable=false;}shuffleQuestions(true);groupIndex=0;questionIndex=0;saveAnswers();renderTabs('groupTabs');$('storageNote').textContent='Đã xóa lựa chọn và tạo thứ tự câu hỏi mới.';});
 async function init(){
- loadAnswers();try{const response=await fetch(DATA_URL,{cache:'no-store'});if(!response.ok)throw new Error('Không tải được dữ liệu câu hỏi');if(typeof DecompressionStream==='undefined')throw new Error('Trình duyệt này chưa hỗ trợ giải nén dữ liệu. Hãy mở bằng Chrome, Edge hoặc Safari phiên bản mới.');const encoded=(await response.text()).trim();const binary=atob(encoded);const bytes=Uint8Array.from(binary,c=>c.charCodeAt(0));const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate'));data=await new Response(stream).json();if(!data.groups||data.groups.length!==2)throw new Error('Dữ liệu câu hỏi không đúng cấu trúc');renderTabs('groupTabs');updateProgress();if(!storageAvailable)$('storageNote').textContent='Trình duyệt không cho phép lưu tự động. Hãy hoàn thành và xuất file trước khi đóng trang.';}catch(e){document.body.innerHTML='<main style="max-width:700px;margin:40px auto;padding:20px;font-family:Arial"><h2>Không tải được bộ câu hỏi</h2><p>Hãy tải lại trang sau ít phút.</p><p>'+String(e.message)+'</p></main>';}
+ loadAnswers();try{const response=await fetch(DATA_URL,{cache:'no-store'});if(!response.ok)throw new Error('Không tải được dữ liệu câu hỏi');if(typeof DecompressionStream==='undefined')throw new Error('Trình duyệt này chưa hỗ trợ giải nén dữ liệu. Hãy mở bằng Chrome, Edge hoặc Safari phiên bản mới.');const encoded=(await response.text()).trim();const binary=atob(encoded);const bytes=Uint8Array.from(binary,c=>c.charCodeAt(0));const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate'));data=await new Response(stream).json();if(!data.groups||data.groups.length!==2)throw new Error('Dữ liệu câu hỏi không đúng cấu trúc');shuffleQuestions();renderTabs('groupTabs');updateProgress();if(!storageAvailable)$('storageNote').textContent='Trình duyệt không cho phép lưu tự động. Hãy hoàn thành và xuất file trước khi đóng trang.';}catch(e){document.body.innerHTML='<main style="max-width:700px;margin:40px auto;padding:20px;font-family:Arial"><h2>Không tải được bộ câu hỏi</h2><p>Hãy tải lại trang sau ít phút.</p><p>'+String(e.message)+'</p></main>';}
 }
 init();
 </script>

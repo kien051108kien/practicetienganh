@@ -29,13 +29,13 @@
 <div class="panel mainpanel">
 <div class="meta"><span class="tag" id="sectionTag"></span><span class="subtle" id="saveStatus">Tự động lưu</span></div><div class="counter" id="counter"></div><h2 class="qtitle" id="questionText"></h2><div class="options" id="options"></div>
 <div class="footer-actions"><button class="btn secondary" id="prevBtn">← Câu trước</button><button class="btn" id="nextBtn">Câu tiếp theo →</button></div>
-<div class="completion hidden" id="finishNotice"><h2>Đã chọn đủ câu hỏi</h2><p>Bạn đã hoàn thành toàn bộ 143 câu. Bài làm chưa được chấm điểm; bạn có thể xuất lựa chọn đã lưu thành file.</p><div class="actions"><button class="btn success" id="exportBtn">Tải file bài làm (.csv)</button><button class="btn secondary" id="printBtn">In / lưu PDF</button></div></div>
+<div class="completion hidden" id="finishNotice"><h2 id="finishTitle">Đã hoàn thành phần này</h2><p id="finishMessage">Bạn đã hoàn thành phần đang làm. Bài làm không được chấm điểm; bạn có thể xuất riêng phần này ngay.</p><div class="actions"><button class="btn success" id="exportCurrentBtn">Tải bài làm phần này (.csv)</button><button class="btn secondary" id="printCurrentBtn">In / lưu PDF phần này</button></div><div class="actions hidden" id="exportAllInline"><button class="btn success" id="exportAllInlineBtn">Tải toàn bộ bài làm (.csv)</button><button class="btn secondary" id="printAllInlineBtn">In / lưu PDF toàn bộ</button></div></div>
 </div>
 <aside class="side">
 <div class="sidecard"><h3>Tiến độ tổng</h3><div class="statrow"><div class="stat"><strong id="answeredTotal">0</strong><small>Đã chọn</small></div><div class="stat"><strong id="questionTotal">143</strong><small>Tổng câu</small></div></div><div class="counterline"><div class="fill" id="overallFill"></div></div><p class="tiny" id="overallText">0/143 câu đã chọn</p></div>
 <div class="sidecard"><h3>Tiến độ phần này</h3><div class="statrow"><div class="stat"><strong id="groupAnswered">0</strong><small>Đã chọn</small></div><div class="stat"><strong id="groupTotal">60</strong><small>Tổng câu</small></div></div><div class="counterline"><div class="fill" id="groupFill"></div></div><p class="tiny" id="groupText"></p></div>
 <div class="sidecard navcard"><h3>Đi đến câu hỏi</h3><div class="qnav" id="questionNav"></div><p class="tiny">Xanh nhạt: đã chọn · Xanh đậm: câu đang xem.</p></div>
-<div class="sidecard"><h3>Hoàn thành và xuất file</h3><p class="tiny" id="exportHint">Nút xuất file sẽ mở khi bạn đã chọn đủ 143 câu ở cả hai phần.</p><button class="btn success" id="exportBtnSide" disabled style="width:100%">Tải file bài làm (.csv)</button><button class="btn secondary" id="printBtnSide" disabled style="width:100%;margin-top:8px">In / lưu PDF</button></div>
+<div class="sidecard"><h3>Xuất bài làm theo phần</h3><p class="tiny">Mỗi phần sẽ mở nút xuất ngay khi bạn hoàn thành phần đó.</p><p class="tiny" id="exportHint">Chưa hoàn thành phần nào.</p><div class="tiny"><b>Phần I · 60 câu</b></div><button class="btn success" id="exportPart1Btn" disabled style="width:100%;margin-top:6px">Tải CSV Phần I</button><button class="btn secondary" id="printPart1Btn" disabled style="width:100%;margin-top:7px">In / lưu PDF Phần I</button><div class="tiny" style="margin-top:14px"><b>Phần II · 83 câu</b></div><button class="btn success" id="exportPart2Btn" disabled style="width:100%;margin-top:6px">Tải CSV Phần II</button><button class="btn secondary" id="printPart2Btn" disabled style="width:100%;margin-top:7px">In / lưu PDF Phần II</button><div class="tiny" style="margin-top:14px"><b>Toàn bộ bài làm · 143 câu</b></div><button class="btn success" id="exportAllBtn" disabled style="width:100%;margin-top:6px">Tải CSV toàn bộ</button><button class="btn secondary" id="printAllBtn" disabled style="width:100%;margin-top:7px">In / lưu PDF toàn bộ</button></div>
 </aside></div></section>
 </main>
 <div id="printSheet"></div>
@@ -69,10 +69,26 @@ function renderTabs(targetId){
 }
 function switchGroup(i){groupIndex=i;questionIndex=0;renderTabs('quizTabs');renderQuestion();}
 function updateProgress(){
- if(!data)return;const total=data.groups.reduce((s,g)=>s+g.questions.length,0),done=totalAnswered(),pct=total?done/total*100:0;
+ if(!data)return;
+ const total=data.groups.reduce((sum,g)=>sum+g.questions.length,0),done=totalAnswered(),pct=total?done/total*100:0;
  $('answeredTotal').textContent=done;$('overallFill').style.width=pct+'%';$('overallText').textContent=done+'/'+total+' câu đã chọn';
- data.groups.forEach((g,i)=>{if(i===groupIndex){const n=answeredInGroup(g);$('groupAnswered').textContent=n;$('groupTotal').textContent=g.questions.length;$('groupFill').style.width=(n/g.questions.length*100)+'%';$('groupText').textContent=(i===0?'Phần I':'Phần II')+' · '+n+'/'+g.questions.length+' câu đã chọn';}});
- renderTabs('groupTabs');renderTabs('quizTabs');const complete=isComplete();$('finishNotice').classList.toggle('hidden',!complete);$('exportBtnSide').disabled=!complete;$('printBtnSide').disabled=!complete;$('exportHint').textContent=complete?'Đã hoàn thành. Bạn có thể tải file CSV hoặc lưu bản PDF.':'Còn '+(total-done)+' câu chưa chọn. Nút xuất file sẽ mở khi hoàn thành đủ.';
+ data.groups.forEach((g,i)=>{
+   const n=answeredInGroup(g),partComplete=n===g.questions.length;
+   if(i===groupIndex){$('groupAnswered').textContent=n;$('groupTotal').textContent=g.questions.length;$('groupFill').style.width=(n/g.questions.length*100)+'%';$('groupText').textContent=(i===0?'Phần I':'Phần II')+' · '+n+'/'+g.questions.length+' câu đã chọn';}
+   const exportBtn=$('exportPart'+(i+1)+'Btn'),printBtn=$('printPart'+(i+1)+'Btn');
+   if(exportBtn)exportBtn.disabled=!partComplete;
+   if(printBtn)printBtn.disabled=!partComplete;
+ });
+ renderTabs('groupTabs');renderTabs('quizTabs');
+ const currentGroup=data.groups[groupIndex],currentComplete=answeredInGroup(currentGroup)===currentGroup.questions.length,allComplete=isComplete();
+ $('finishNotice').classList.toggle('hidden',!currentComplete);
+ if(currentComplete){
+   $('finishTitle').textContent='Đã hoàn thành '+(groupIndex===0?'Phần I':'Phần II');
+   $('finishMessage').textContent='Bạn đã chọn đủ '+currentGroup.questions.length+' câu của phần này. Có thể xuất riêng phần này ngay; hệ thống không chấm điểm và không hiện đáp án.';
+ }
+ $('exportAllInline').classList.toggle('hidden',!allComplete);
+ $('exportAllBtn').disabled=!allComplete;$('printAllBtn').disabled=!allComplete;
+ $('exportHint').textContent=data.groups.map((g,i)=>(i===0?'Phần I':'Phần II')+': '+answeredInGroup(g)+'/'+g.questions.length+(answeredInGroup(g)===g.questions.length?' · đã mở xuất file':' · chưa hoàn thành')).join(' | ');
 }
 function renderQuestion(){
  const g=data.groups[groupIndex],q=g.questions[questionIndex];$('sectionTag').textContent=(groupIndex===0?'PHẦN I · ':'PHẦN II · ')+g.title;$('counter').textContent='Câu đang làm '+(questionIndex+1)+'/'+g.questions.length+' · số câu gốc trong PDF: '+q.number;$('questionText').textContent=q.stem;
@@ -83,15 +99,24 @@ function renderQuestion(){
 }
 function openQuiz(){$('intro').classList.add('hidden');$('quizArea').classList.remove('hidden');renderTabs('quizTabs');renderQuestion();window.scrollTo({top:0,behavior:'smooth'});}
 function goNext(){const g=data.groups[groupIndex];if(questionIndex<g.questions.length-1){questionIndex++;renderQuestion();return;}switchGroup(groupIndex===0?1:0);window.scrollTo({top:0,behavior:'smooth'});}
-function exportCSV(){
- if(!isComplete())return;const rows=[['Phần','STT trong lượt làm','Số câu gốc trong PDF','Nội dung câu hỏi','Số thứ tự lựa chọn','Nhãn gốc','Nội dung phương án đã chọn']];
- data.groups.forEach((g,gi)=>g.questions.forEach((q,i)=>{const n=answers[g.id+'_'+q.number],label=(q.source_labels&&q.source_labels[n])?q.source_labels[n]:String.fromCharCode(97+n);rows.push([gi===0?'Phần I - '+g.title:'Phần II - '+g.title,i+1,q.number,q.stem,n+1,label,q.options[n]]);}));
- const csv='\ufeff'+rows.map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='Bai_lam_Hoa_dai_cuong_1_143_cau.csv';document.body.append(a);a.click();a.remove();URL.revokeObjectURL(url);
+function exportCSV(scopeIndex=null){
+ const groups=scopeIndex===null?data.groups:[data.groups[scopeIndex]];
+ if(!groups.length||groups.some(g=>answeredInGroup(g)!==g.questions.length))return;
+ const rows=[['Phần','STT trong lượt làm','Số câu gốc trong PDF','Nội dung câu hỏi','Số thứ tự lựa chọn','Nhãn gốc','Nội dung phương án đã chọn']];
+ groups.forEach(g=>g.questions.forEach((q,i)=>{
+   const n=answers[g.id+'_'+q.number],label=(q.source_labels&&q.source_labels[n])?q.source_labels[n]:String.fromCharCode(97+n),originalIndex=data.groups.indexOf(g);
+   rows.push([originalIndex===0?'Phần I - '+g.title:'Phần II - '+g.title,i+1,q.number,q.stem,n+1,label,q.options[n]]);
+ }));
+ const csv='\ufeff'+rows.map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');
+ const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;
+ a.download=scopeIndex===null?'Bai_lam_Hoa_dai_cuong_1_toan_bo_143_cau.csv':'Bai_lam_Hoa_dai_cuong_1_Phan_'+(scopeIndex+1)+'_'+groups[0].questions.length+'_cau.csv';
+ document.body.append(a);a.click();a.remove();URL.revokeObjectURL(url);
 }
 function buildPrintSheet(scopeIndex=null){
  const groups=scopeIndex===null?data.groups:[data.groups[scopeIndex]],root=$('printSheet');root.replaceChildren();
  const h=document.createElement('h1');h.textContent='BÀI LÀM TRẮC NGHIỆM HÓA ĐẠI CƯƠNG 1';root.append(h);
- const total=groups.reduce((n,g)=>n+g.questions.length,0);
+ const total=groups.reduce((sum,g)=>sum+g.questions.length,0);
  const meta=document.createElement('p');meta.className='print-meta';meta.textContent='Tài liệu gốc: Bài tập Hóa Đại cương 1 (2019) · Phạm vi: '+(scopeIndex===null?'Toàn bộ hai phần':'Phần '+(scopeIndex+1))+' · Số câu: '+total+' · Ngày xuất: '+new Date().toLocaleString('vi-VN');root.append(meta);
  groups.forEach(g=>{
    const originalIndex=data.groups.indexOf(g),section=document.createElement('section'),head=document.createElement('h2');
@@ -113,7 +138,11 @@ function printAnswers(scopeIndex=null){
 }
 $('continueBtn').addEventListener('click',()=>{const g=data.groups[groupIndex],next=g.questions.findIndex(q=>!Number.isInteger(answers[g.id+'_'+q.number]));questionIndex=next<0?0:next;openQuiz();});
 $('prevBtn').addEventListener('click',()=>{if(questionIndex>0){questionIndex--;renderQuestion();}});$('nextBtn').addEventListener('click',goNext);
-$('exportBtn').addEventListener('click',exportCSV);$('exportBtnSide').addEventListener('click',exportCSV);$('printBtn').addEventListener('click',printAnswers);$('printBtnSide').addEventListener('click',printAnswers);
+$('exportCurrentBtn').addEventListener('click',()=>exportCSV(groupIndex));$('printCurrentBtn').addEventListener('click',()=>printAnswers(groupIndex));
+$('exportAllInlineBtn').addEventListener('click',()=>exportCSV());$('printAllInlineBtn').addEventListener('click',()=>printAnswers());
+$('exportPart1Btn').addEventListener('click',()=>exportCSV(0));$('printPart1Btn').addEventListener('click',()=>printAnswers(0));
+$('exportPart2Btn').addEventListener('click',()=>exportCSV(1));$('printPart2Btn').addEventListener('click',()=>printAnswers(1));
+$('exportAllBtn').addEventListener('click',()=>exportCSV());$('printAllBtn').addEventListener('click',()=>printAnswers());
 $('resetBtn').addEventListener('click',()=>{if(!confirm('Xóa toàn bộ 143 lựa chọn và tạo thứ tự câu hỏi mới?'))return;answers={};try{localStorage.removeItem(STORAGE_KEY);localStorage.removeItem(ORDER_KEY);}catch(e){storageAvailable=false;}shuffleQuestions(true);groupIndex=0;questionIndex=0;saveAnswers();renderTabs('groupTabs');$('storageNote').textContent='Đã xóa lựa chọn và tạo thứ tự câu hỏi mới.';});
 async function init(){
  loadAnswers();try{const response=await fetch(DATA_URL,{cache:'no-store'});if(!response.ok)throw new Error('Không tải được dữ liệu câu hỏi');if(typeof DecompressionStream==='undefined')throw new Error('Trình duyệt này chưa hỗ trợ giải nén dữ liệu. Hãy mở bằng Chrome, Edge hoặc Safari phiên bản mới.');const encoded=(await response.text()).trim();const binary=atob(encoded);const bytes=Uint8Array.from(binary,c=>c.charCodeAt(0));const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate'));data=await new Response(stream).json();if(!data.groups||data.groups.length!==2)throw new Error('Dữ liệu câu hỏi không đúng cấu trúc');shuffleQuestions();renderTabs('groupTabs');updateProgress();if(!storageAvailable)$('storageNote').textContent='Trình duyệt không cho phép lưu tự động. Hãy hoàn thành và xuất file trước khi đóng trang.';}catch(e){document.body.innerHTML='<main style="max-width:700px;margin:40px auto;padding:20px;font-family:Arial"><h2>Không tải được bộ câu hỏi</h2><p>Hãy tải lại trang sau ít phút.</p><p>'+String(e.message)+'</p></main>';}

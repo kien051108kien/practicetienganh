@@ -88,12 +88,29 @@ function exportCSV(){
  data.groups.forEach((g,gi)=>g.questions.forEach((q,i)=>{const n=answers[g.id+'_'+q.number],label=(q.source_labels&&q.source_labels[n])?q.source_labels[n]:String.fromCharCode(97+n);rows.push([gi===0?'Phần I - '+g.title:'Phần II - '+g.title,i+1,q.number,q.stem,n+1,label,q.options[n]]);}));
  const csv='\ufeff'+rows.map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='Bai_lam_Hoa_dai_cuong_1_143_cau.csv';document.body.append(a);a.click();a.remove();URL.revokeObjectURL(url);
 }
-function buildPrintSheet(){
- const root=$('printSheet');root.replaceChildren();const h=document.createElement('h1');h.textContent='BÀI LÀM TRẮC NGHIỆM HÓA ĐẠI CƯƠNG 1';root.append(h);
- const meta=document.createElement('p');meta.className='print-meta';meta.textContent='Tài liệu gốc: Bài tập Hóa Đại cương 1 (2019) · Số câu: 143 · Ngày xuất: '+new Date().toLocaleString('vi-VN');root.append(meta);
- data.groups.forEach((g,gi)=>{const section=document.createElement('section');const head=document.createElement('h2');head.textContent='PHẦN '+(gi===0?'I':'II')+' · '+g.title;section.append(head);g.questions.forEach((q,i)=>{const n=answers[g.id+'_'+q.number],label=(q.source_labels&&q.source_labels[n])?q.source_labels[n]:String.fromCharCode(97+n);const article=document.createElement('article');const p=document.createElement('p');p.textContent='Câu '+(i+1)+' (số câu gốc '+q.number+'). '+q.stem;const picked=document.createElement('p');picked.className='chosen picked';picked.textContent='Đã chọn: phương án '+(n+1)+' (nhãn gốc '+label+'): '+q.options[n];article.append(p,picked);section.append(article);});root.append(section);});
+function buildPrintSheet(scopeIndex=null){
+ const groups=scopeIndex===null?data.groups:[data.groups[scopeIndex]],root=$('printSheet');root.replaceChildren();
+ const h=document.createElement('h1');h.textContent='BÀI LÀM TRẮC NGHIỆM HÓA ĐẠI CƯƠNG 1';root.append(h);
+ const total=groups.reduce((n,g)=>n+g.questions.length,0);
+ const meta=document.createElement('p');meta.className='print-meta';meta.textContent='Tài liệu gốc: Bài tập Hóa Đại cương 1 (2019) · Phạm vi: '+(scopeIndex===null?'Toàn bộ hai phần':'Phần '+(scopeIndex+1))+' · Số câu: '+total+' · Ngày xuất: '+new Date().toLocaleString('vi-VN');root.append(meta);
+ groups.forEach(g=>{
+   const originalIndex=data.groups.indexOf(g),section=document.createElement('section'),head=document.createElement('h2');
+   head.textContent='PHẦN '+(originalIndex===0?'I':'II')+' · '+g.title;section.append(head);
+   g.questions.forEach((q,i)=>{
+     const n=answers[g.id+'_'+q.number],label=(q.source_labels&&q.source_labels[n])?q.source_labels[n]:String.fromCharCode(97+n);
+     const article=document.createElement('article'),p=document.createElement('p'),picked=document.createElement('p');
+     p.textContent='Câu '+(i+1)+' (số câu gốc '+q.number+'). '+q.stem;
+     picked.className='chosen picked';picked.textContent='Đã chọn: phương án '+(n+1)+' (nhãn gốc '+label+'): '+q.options[n];
+     article.append(p,picked);section.append(article);
+   });
+   root.append(section);
+ });
 }
-function printAnswers(){if(!isComplete())return;buildPrintSheet();window.print();}
+function printAnswers(scopeIndex=null){
+ const groups=scopeIndex===null?data.groups:[data.groups[scopeIndex]];
+ if(!groups.length||groups.some(g=>answeredInGroup(g)!==g.questions.length))return;
+ buildPrintSheet(scopeIndex);window.print();
+}
 $('continueBtn').addEventListener('click',()=>{const g=data.groups[groupIndex],next=g.questions.findIndex(q=>!Number.isInteger(answers[g.id+'_'+q.number]));questionIndex=next<0?0:next;openQuiz();});
 $('prevBtn').addEventListener('click',()=>{if(questionIndex>0){questionIndex--;renderQuestion();}});$('nextBtn').addEventListener('click',goNext);
 $('exportBtn').addEventListener('click',exportCSV);$('exportBtnSide').addEventListener('click',exportCSV);$('printBtn').addEventListener('click',printAnswers);$('printBtnSide').addEventListener('click',printAnswers);
